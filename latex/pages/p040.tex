@@ -1,0 +1,48 @@
+\OSEPage{40}
+\fontsize{9.6bp}{13.4bp}\selectfont
+\end{question}\begin{answer}{ose.p1.c06.calculation.015}{calculation}\OSEAnswer 本题分步解答如下。\par
+（1）80\%的访问的页表项在联想寄存器中，访问耗时$1\,\mu\mathrm s$。\par
+（2）18\%的访问的页表项不在联想寄存器中，但在内存中，访问耗时（$1\,\mu\mathrm s+1\,\mu\mathrm s$）。\par
+（3）2\%的访问产生缺页中断，访问耗时（$1\,\mu\mathrm s+1\,\mu\mathrm s+20\,\mathrm{ms}+1\,\mu\mathrm s$）。\par
+因此有效访问时间为
+\[
+80\%\times1+(1-80\%)\times[(1-10\%)\times1\times2]+2\%\times(1\times3+20\times1000)=401.22\,\mu\mathrm s
+\]
+\end{answer}\begin{question}{ose.p1.c06.calculation.016}{calculation}\OSEQuestion{16}{假定某 OS 存储器采用页式存储管理，一个进程在快表中的页表项如表1-6-1所示，在内存中的页表项如表1-6-2所示。}
+\noindent\begin{minipage}[t]{.44\linewidth}
+\OSETable{1-6-1}{快表中的页表项}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{1}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}页号&页帧号\\\hline
+0&f1\\\hline
+1&f2\\\hline
+2&f3\\\hline
+3&f4\\\hline
+\end{tabularx}\par}
+\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}
+\OSETable{1-6-2}{内存中的页表项}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{1}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}页号&页帧号\\\hline
+4&f5\\\hline
+5&f6\\\hline
+6&f7\\\hline
+7&f8\\\hline
+8&f9\\\hline
+9&f10\\\hline
+\end{tabularx}\par}
+{\scriptsize 注：只列出不在快表中的页表项。}
+\end{minipage}\par
+{\heiti 假定该进程长度为320B，每页32B。现有逻辑地址101、204、576（八进制），若这些逻辑地址能转换成物理地址，则说明转换的过程，并指出具体的物理地址；若不能转换，则说明原因。}
+\end{question}\begin{answer}{ose.p1.c06.calculation.016}{calculation}\OSEAnswer 1页的大小为32B，逻辑地址结构为：低5位为页内位移，其余高位为页号。\par
+101（八进制）=001 000 001（二进制），因此页号为2，在联想寄存器中，对应的块号为f3，即物理地址为（f3，1）。\par
+204（八进制）=010 000 100（二进制），因此页号为4，不在联想寄存器中，查找内存的页表得块号为f5，即物理地址为（f5，4），用其更新联想寄存器。\par
+576（八进制）=101 111 110（二进制），因此页号为11，已超出页表范围，即产生越界中断。
+\end{answer}\begin{question}{ose.p1.c06.calculation.017}{calculation}\OSEQuestion{17}{有一个矩阵 int A [100,100] 以行优先方式进行存储。计算机采用虚拟存储系统，物理内存共有3页，其中1页用来存放程序，其余2页用来存放数据。假设程序已在内存中占了1页，其余2页空闲。若每页可存放200个整数，则程序1、程序2执行的过程中各会发生多少次缺页？当每页只能存放100个整数时，又会发生多少次缺页？以上结果说明了什么问题？}
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+程序1：&程序2：\\
+for(i=0;i<100;i++)&for(j=0;j<100;j++)\\
+\hspace*{1.92em}for(j=0;j<100;j++)&\hspace*{1.92em}for(i=0;i<100;i++)\\
+\hspace*{3.84em}A[i,j]=0;&\hspace*{3.84em}A[i,j]=0;
+\end{tabularx}\end{minipage}}\par
+\end{question}\begin{answer}{ose.p1.c06.calculation.017}{calculation}\OSEAnswer 本题分步解答如下。\par
+（1）程序1按行优先的顺序访问数组元素，与数组在内存中存放的顺序一致，每个内存页面可存放200个数组元素。这样，程序每访问两行数组元素就会产生1次缺页中断，因此程序1在执行过程中会发生50次缺页。\par
+（2）程序2按列优先的顺序访问数组元素，由于每个内存页面存放两行数组元素，因此程

@@ -1,0 +1,30 @@
+\OSEPage{193}\input{pages/cn6-layout}\osesixstart
+\hfill 续表\par
+{\centering\small\begin{tabularx}{\linewidth}{p{4.5em}|p{6.7em}|X|X}\hline\rowcolor{black!15}&访问第$n$个记录&优点&缺点\\\hline
+链接组织&访问磁盘$n$次&可以解决外存的碎片问题，提高了外存空间的利用率，动态增长较方便&只能按照文件的指针链进行顺序访问，查找效率低，指针信息的存放会占用外存空间\\\hline
+索引组织&$m$级\newline 访问磁盘$m+1$次&可以随机访问，易于文件的增删&索引表会增加存储空间的开销；索引表查找策略对文件系统的效率影响比较大\\\hline
+混合索引组织&\multicolumn{3}{p{.81\linewidth}}{混合索引组织可以根据实际需求选择以上多种组织方式，进行优势互补，以达到高效快捷的目的}\\\hline\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c09.short.034}{short}%
+\osans{34}{因为$\lfloor\frac{1\,569}{512}\rfloor=3$，$1\,569\%512=33$，所以要访问字节的逻辑记录号为3，对应的物理盘块号为80，即应访问80号磁盘块。}
+\end{answer}%
+\OSESection{9.3.4}{综合应用题}
+\begin{answer}{ose.p2.c09.application.035}{application}%
+\osans{35}{}
+\par（1）$\frac{800\mathrm M}{1\mathrm K}=800\mathrm K$个盘块$=800\times2^{10}$个盘块，近似等于$1\,024\times2^{10}$个$=2^{10}\times2^{10}$个$=2^{20}$个。因此，用20位二进制位表示盘块号。由于1个字节是8位二进制位，因此半个字节是4位二进制位，20正好是4的整数倍。用$\frac{20}{8}=2.5$个字节表示一个盘块，即每个FAT表项的大小为2.5B，因此FAT占用的存储空间为$2.5\times800\times2^{10}=2\,000\mathrm{KB}$。
+\par（2）$2\mathrm{GB}=2^{31}$，$\frac{2^{31}}{2^{10}}=2^{21}$个盘块。21不是4的整数倍，因此，用24位二进制表示盘块，即FAT的表项占$\frac{24}{8}=3$B。因此FAT占用的存储空间为$2^{21}\times3=6\mathrm{MB}$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.036}{application}%
+\osans{36}{因为盘块的大小是2KB，每个盘块号占4B，所以每个盘块可以拥有的盘块号个数为$\frac{2\mathrm{KB}}{4\mathrm B}=512$。该文件系统有最多三级间接地址的表示方式，那么：}
+\par（1）直接地址支持的文件长度$\mathrm{Length0}=10\times2\mathrm{KB}$；
+\par（2）一级间接地址支持的文件长度$\mathrm{Length1}=512\times2\mathrm{KB}$；
+\par（3）二级间接地址支持的文件长度$\mathrm{Length2}=512\times512\times2\mathrm{KB}$；
+\par（4）三级间接地址支持的文件长度$\mathrm{Length3}=512\times512\times512\times2\mathrm{KB}$；
+\par 故而，最大的文件长度$\mathrm{Lengthmax}=\mathrm{Length0}+\mathrm{Length1}+\mathrm{Length2}+\mathrm{Length3} =10\times2\mathrm{KB}+512\times2\mathrm{KB}+512\times512\times2\mathrm{KB}+512\times512\times512\times2\mathrm{KB}=20\mathrm{KB}+1\mathrm{MB}+512\mathrm{MB}+256\mathrm{GB}$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.037}{application}%
+\osans{37}{盘块的大小为4KB，地址的大小为4B，每个盘块可存储$\frac{4\mathrm{KB}}{4\mathrm B}=1\,024$个地址。最大的文件长度为$(10+1\,024+10\,242+10\,243)\times4\mathrm{KB}=40\mathrm{KB}+4\mathrm{MB}+4\mathrm{GB}+4\mathrm{TB}$。长度为5K、40.5KB、$4\,138$KB的文件A、B、C所占的磁盘空间如下。}
+\par（1）A文件：因为每个物理块的大小是4KB，所以5KB需要2个物理块，使用2个直接地址，所需磁盘空间为$2\times4\mathrm{KB}=8\mathrm{KB}$。
+\par（2）B文件：$\frac{40.5\mathrm{KB}}{4\mathrm{KB}}=10.125$，需要11个盘块，因此要用到10个直接地址和1个一级间址索引块。一级间址索引块是单独的地址，因此所需磁盘空间为$40.5\mathrm{KB}+4\mathrm{KB}=44.5\mathrm{KB}$。
+\par（3）C文件：$\frac{4138\mathrm{KB}}{4\mathrm{KB}}=1\,035$，而$\frac{1\,035-10}{1\,024}=2$，故需要2个二级间址索引块。由于索引块需要$(1+2)\times4\mathrm{KB}=12\mathrm{KB}$，因此所需磁盘空间为$4\,138\mathrm{KB}+12\mathrm{KB}=4\,150\mathrm{KB}$。
+\end{answer}%

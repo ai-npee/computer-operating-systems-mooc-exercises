@@ -1,0 +1,36 @@
+\OSEPage{112}\OSERDense
+\OSERR{（2）计算这5个进程的平均带权周转时间。}
+\OSETable{2-3-7}{抢占式作业调度表（待完善）}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}进程&到达时间&要求运行时间&开始运行时间&完成时间\\\hline
+$\mathrm P_1$&0:00&4小时&&\\\hline
+$\mathrm P_2$&1:00&1小时&&\\\hline
+$\mathrm P_3$&3:00&2小时&&\\\hline
+$\mathrm P_4$&6:00&5小时&&\\\hline
+$\mathrm P_5$&8:00&2小时&&\\\hline
+\end{tabularx}\par}
+\end{question}%
+\begin{question}{ose.p2.c03.application.038}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{38}{119}}{（名校考研真题，综合应用题，10分）请回答下列问题：}
+\OSERR{（1）处理机的调度有哪3个层次？}
+\OSERR{（2）假设某OS以单道批处理方式运行，现有4道作业，它们进入系统的时间及运行时间如\OSEToPage{112}{表2-3-8}所示，试采用高响应比优先调度算法进行调度，请问这组作业的运行顺序、平均周转时间和平均带权周转时间分别是多少？并给出计算过程。}
+\OSETable{2-3-8}{作业运行时间表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}作业号&进入系统时间&运行时间（小时）\\\hline
+1&7:00&2.00\\\hline
+2&7:50&0.50\\\hline
+3&8:00&0.10\\\hline
+4&8:50&0.20\\\hline
+\end{tabularx}\par}
+\end{question}%
+\begin{question}{ose.p2.c03.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{39}{119}}{（名校考研真题，综合应用题，8分）5个进程$\mathrm P_1\text{、}P_2\text{、}P_3\text{、}P_4\text{、}P_5$几乎同时到达，它们预期的运行时间分别为10、6、2、4、8个时间单位。各进程的优先级分别为3、5、2、1、4（数值越大，优先级越高）。请按下列调度算法计算任务的平均周转时间（进程切换开销可忽略不计）。}
+\OSERR{（1）FCFS（按$\mathrm P_1\to P_2\to P_3\to P_4\to P_5$顺序）调度算法。}
+\OSERR{（2）RR调度算法，假定时间片大小为2个时间单位。}
+\OSERR{（3）优先级调度算法。}
+\end{question}%
+\begin{question}{ose.p2.c03.application.040}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{40}{120}}{（全国统考真题，综合应用题，10分）某进程调度程序采用基于优先数priority的调度策略，即选择优先数最小的进程优先运行，进程创建时由用户指定一个值nice作为静态优先数。为了动态调整优先数，引入运行时间cpuTime和等待时间waitTime，它们的初值均为0。进程处于执行状态时，cpuTime定时加1，且waitTime置0；进程处于就绪状态时，cpuTime置0，且waitTime定时加1。请回答下列问题。}
+\OSERR{（1）若进程调度程序只将nice的值作为进程的优先数，即priority=nice，则可能会出现饥饿现象。为什么？}
+\OSERR{（2）使用nice、cpuTime和waitTime设计一种动态优先数计算方法，以避免产生饥饿现象，并说明waitTime的作用。}
+\end{question}%
+\begin{question}{ose.p2.c03.application.041}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{41}{120}}{（名校考研真题，综合应用题，10分）假定系统中有5个进程$\mathrm P_0\text{、}P_1\text{、}P_2\text{、}P_3\text{、}P_4$和4种}

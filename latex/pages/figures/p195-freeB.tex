@@ -1,0 +1,6 @@
+{\centering\begin{tikzpicture}[x=.7cm,y=-.42cm,>=Stealth,font=\small]
+\draw(0,0)rectangle(1.25,8);\foreach \i/\lab/\v in {0/S.free/1,1/{free[0]}/163,2/{free[1]}/{},3/{$\vdots$}/{},4/{free[96]}/{},5/{free[97]}/{},6/{free[98]}/{},7/{free[99]}/{}}{\ifnum\i>0\draw(0,\i)--(1.25,\i);\fi\node[anchor=east]at(0,\i+.5){\lab};\node at(.625,\i+.5){\v};}
+\draw(2.7,0)rectangle(3.95,8);\foreach \i/\v in {0/100,1/50,2/52,3/{$\vdots$},4/80,5/155,6/182,7/191}{\ifnum\i>0\draw(2.7,\i)--(3.95,\i);\fi\node at(3.325,\i+.5){\v};}
+\draw(5,4)rectangle(6.25,8);\foreach \i/\v in {4/80,5/155,6/182,7/191}{\ifnum\i>4\draw(5,\i)--(6.25,\i);\fi\draw[->](3.95,\i+.5)--(5,\i+.5);\node[anchor=west]at(6.25,\i+.5){\v\#};}
+\draw(8.35,0)rectangle(9.6,6);\foreach \i/\v in {0/30,1/65,2/124,3/{$\vdots$},4/165,5/47}{\ifnum\i>0\draw(8.35,\i)--(9.6,\i);\fi\node at(8.975,\i+.5){\v};}
+\draw[->](1.25,1.5)--(1.9,1.5)--(1.9,0)--(2.7,0);\draw[->](3.95,1.5)--(6.8,1.5)--(6.8,0)--(8.35,0);\node[below]at(3.325,8){163\#};\node[below]at(8.975,6){50\#};\end{tikzpicture}\par}

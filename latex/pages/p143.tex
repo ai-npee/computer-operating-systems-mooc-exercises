@@ -1,0 +1,51 @@
+\OSEPage{143}\OSERDense
+\OSERSub{5.2.2}{填空题}
+\begin{question}{ose.p2.c05.fill.026}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{26}{147}}{（名校考研真题，填空题，1分）OS将一组目标模块链接起来形成装入模块的方式有3种，分别是静态链接、装入时动态链接和\OSERBlank 。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.027}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{27}{148}}{（名校考研真题，填空题，1分）OS将程序装入内存的方式有3种，分别是绝对装入、可重定位装入和\OSERBlank 。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{28}{148}}{（名校考研真题，填空题，1分）分页存储管理系统具有快表，内存访问时间为2\,$\mu$s，检索快表时间为0.5\,$\mu$s。若快表的命中率为80\%，且忽略快表更新时间，则有效访问时间是\OSERBlank \,$\mu$s。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.029}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{29}{148}}{在具有二级页表的分页存储管理系统中，CPU每次要存取一个数据时，必须访问\OSERBlank 次内存。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.030}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{30}{148}}{在某段式存储管理系统中，地址长度为32位，若允许的最大段长为64KB，则段号占\OSERBlank 位。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.031}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{31}{148}}{（名校考研真题，填空题，1分）在段页式存储管理系统中，若不考虑快表，则为了获得1条指令或数据，至少须访问\OSERBlank 次内存。}
+\end{question}%
+\begin{question}{ose.p2.c05.fill.032}{fill}%
+\OSERQ{\OSEPairNumber{q}{5}{32}{148}}{\OSEMF 在段页式存储管理系统中，面向\OSERBlank 的地址空间划分是段式划分，面向\OSERBlank 的地址空间划分是页式划分。}
+\end{question}%
+\OSERSub{5.2.3}{简答题}
+\begin{question}{ose.p2.c05.short.033}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{33}{148}}{采用可变分区方式管理内存时，引入紧凑技术有什么优点？在采用紧凑技术时应注意哪些问题？}
+\end{question}%
+\begin{question}{ose.p2.c05.short.034}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{34}{148}}{（名校考研真题，简答题，10分）在主流微机中，分页存储管理系统中页面的大小通常设定为1KB、2KB、4KB等。如果页面设置为更大或更小，则会带来哪些好处和问题？}
+\end{question}%
+\begin{question}{ose.p2.c05.short.035}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{35}{148}}{（名校考研真题，简答题，6分）在分页存储管理系统中，页表的主要作用是什么？现代大多数计算机系统都支持非常大的逻辑地址空间（$2^{32}\sim2^{64}$），这给页表设计带来了怎样的新问题？应如何解决？}
+\end{question}%
+\begin{question}{ose.p2.c05.short.036}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{36}{148}}{（名校考研真题，简答题，5分）比较分段和分页这两种存储管理方式的不同。}
+\end{question}%
+\begin{question}{ose.p2.c05.short.037}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{37}{149}}{为什么分段技术比分页技术更易实现程序或数据的共享与保护？}
+\end{question}%
+\begin{question}{ose.p2.c05.short.038}{short}%
+\OSERQ{\OSEPairNumber{q}{5}{38}{149}}{（名校考研真题，简答题，4分）在分区、分页、分段和段页式存储管理系统中，为什么说段页式存储管理系统的时间开销和空间开销最大？}
+\end{question}%
+\OSERSub{5.2.4}{综合应用题}
+\begin{question}{ose.p2.c05.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{5}{39}{149}}{（全国统考真题，综合应用题，9分）某计算机系统按字节编址，采用二级页表的分页存储管理方式，虚拟地址格式如下。}
+\par{\centering\begin{tabular}{|c|c|c|}\hline 10位&10位&12位\\\hline
+页目录号&页表索引&页内偏移量\\\hline\end{tabular}\par}
+\OSERR{请回答下列问题：}
+\OSERR{（1）页和页框的大小各为多少字节？进程的虚拟地址空间大小为多少页？}
+\OSERR{（2）假定页目录项和页表项均占4B，则进程的页目录和页表共占多少页？要求写出计算过程。}
+\OSERR{（3）若在某指令周期内访问的虚拟地址为0100 0000H和0111 2048H，则进行地址转换时共}

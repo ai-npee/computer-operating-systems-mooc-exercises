@@ -1,0 +1,30 @@
+\OSEPage{56}\fontsize{9.75bp}{14.35bp}\selectfont
+\noindent 因此，64K个指针的文件系统不能指引512\,MB的磁盘。
+\end{answer}\begin{question}{ose.p1.c09.short.005}{short}\OSEQuestion{5}{（考研真题）某文件系统为单级目录结构，文件的数据一次性写入磁盘，已写入的文件不可修改，但可多次创建新文件。请回答如下问题。\par
+（1）在连续、链式、索引这3种文件数据块组织方式中，哪种更合适？说明理由。为定位文件数据块，需要在FCB中设计哪些相关描述字段？\par
+（2）为快速找到文件，对于FCB，是集中存储好，还是与对应的文件数据块连续存储好？说明理由。}
+\end{question}\begin{answer}{ose.p1.c09.short.005}{short}\OSEAnswer\par
+（1）采用连续结构组织方式更合适。该方式组织文件所占磁盘块连续，因此寻道时间更短，文件随机访问效率更高。需要在FCB中加入$\langle\text{起始块号},\text{块数}\rangle$或$\langle\text{起始块号},\text{结束块号}\rangle$字段。\par
+（2）将所有的FCB集中存放更好。这样在随机查找文件名时，只需要访问FCB对应的块，因此可以减少磁头移动次数和磁盘I/O访问次数。
+\end{answer}\begin{question}{ose.p1.c09.short.006}{short}\OSEQuestion{6}{有一计算机系统利用图1-9-2所示的位示图（行号、列号都从0开始编号）来管理空闲盘块。如果盘块从1开始编号，每个盘块的大小为1\,KB，则请回答下列问题：}
+{\centering\fontsize{8.1bp}{10.4bp}\selectfont\setlength{\tabcolsep}{3.6pt}\begin{tabular}{|*{17}{c|}}\hline
+$i/j$&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+0&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1\\\hline
+1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1\\\hline
+2&1&1&1&0&1&1&1&1&1&1&1&1&1&1&1&1\\\hline
+3&1&1&1&1&1&1&0&1&1&1&1&0&1&1&1&1\\\hline
+4&0&0&0&0&0&0&0&0&0&0&0&0&0&0&0&0\\\hline
+$\cdots$&&&&&&&&&&&&&&&&\\\hline\end{tabular}\par}
+\OSEFigure{1-9-2}{位示图}
+{\heiti （1）现要为文件分配两个盘块，试具体说明分配过程；\par（2）若要释放磁盘的第300块，则应如何处理？}
+\end{question}\begin{answer}{ose.p1.c09.short.006}{short}\OSEAnswer\par
+（1）为某文件分配两个盘块的过程如下：\par
+\OSEPoint{①}顺序检索位示图，从中找到第一个值为0的二进制位，得到其行号$i=2$，列号$j=2$；\par
+\OSEPoint{②}计算出该位所对应的盘块号
+\[b=i\times16+j+1=2\times16+2+1=35;\]
+\OSEPoint{③}修改位示图，令$\operatorname{map}[2,2]=1$，并将对应的盘块35分配给文件。按照同样的方式，可找到第3行、第6列的值为0的位，将其转换为盘块号55；将位的值修改为1，并将55号盘块分配给文件。\par
+（2）释放磁盘的第300块时，应进行如下处理：\par
+\OSEPoint{①}计算出磁盘第300块所对应的二进制位的行号$i$和列号$j$，即
+\[i=(300-1)\operatorname{DIV}16=18,\qquad j=(300-1)\operatorname{MOD}16=11;\]
+\OSEPoint{②}修改位示图，令$\operatorname{map}[18,11]=0$，表示对应的盘块为空闲块。
+\end{answer}\begin{question}{ose.p1.c09.short.007}{short}\OSEQuestion{7}{（考研真题）某系统采用成组链接法管理磁盘的空闲空间，目前盘块的链接情况处于图1-9-3所示的状态，先由进程A释放物理块181、135、192，再由进程B申请4个物理块。试分别画图说明进程A释放物理块后和进程B申请物理块后的盘块链接情况。}

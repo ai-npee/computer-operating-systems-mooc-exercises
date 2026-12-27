@@ -1,0 +1,10 @@
+\newcommand{\OSEFrontTag}[3]{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+\ifnum#1=1
+\begin{scope}\clip(158,0)rectangle(185,22);\OSEDiamonds{160}{-.7}{.86}\end{scope}
+\draw[black!60,line width=.26pt](140,-1)rectangle(160,21.8);\draw[black!60,line width=.22pt](160,20.5)--(162,20.5)--(162,-1);
+\node[font=\heiti\bfseries\fontsize{15bp}{18bp}\selectfont]at(150,14.7){#3};\node[anchor=east,font=\sffamily\fontsize{9bp}{12bp}\selectfont]at(137.4,14.7){#2};
+\else\begin{scope}\clip(0,0)rectangle(24,22);\OSEDiamonds{0}{-1}{.85}\end{scope}
+\draw[black!60,line width=.26pt](25,-1)rectangle(45,21.8);\draw[black!60,line width=.22pt](25,20.5)--(23,20.5)--(23,-1);
+\node[font=\heiti\bfseries\fontsize{15bp}{18bp}\selectfont]at(35,14.7){#3};\node[anchor=west,font=\sffamily\fontsize{9bp}{12bp}\selectfont]at(47.6,14.7){#2};\fi
+\end{tikzpicture}}
+\newcommand{\OSEFrontCont}{\OSENext\thispagestyle{empty}\noindent}

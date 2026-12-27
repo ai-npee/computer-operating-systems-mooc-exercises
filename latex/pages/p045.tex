@@ -1,0 +1,15 @@
+\OSEPage{45}\fontsize{9.85bp}{14.5bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c07.short.007}{short}\OSEQuestion{7}{推动I/O控制方式发展的主要因素是什么？}
+\end{question}\begin{answer}{ose.p1.c07.short.007}{short}\OSEAnswer 推动I/O控制方式发展的主要因素包括：\OSEPoint{①}尽量减少CPU对I/O控制的干预，把CPU从繁杂的I/O控制中解脱出来，以便更多地去完成数据处理任务；\OSEPoint{②}缓和CPU的高速性和设备的低速性之间速度不匹配的矛盾，以提高CPU利用率和系统吞吐量；\OSEPoint{③}提高CPU和I/O设备操作的并行程度，使CPU和I/O设备都处于忙碌状态，提高整个系统的资源利用率和系统吞吐量。
+\end{answer}\begin{question}{ose.p1.c07.short.008}{short}\OSEQuestion{8}{请说明中断驱动I/O方式和DMA（direct memory access，直接存储器访问）方式有什么不同。}
+\end{question}\begin{answer}{ose.p1.c07.short.008}{short}\OSEAnswer 它们主要在以下两个方面有不同。\par
+（1）I/O中断频率。在中断驱动I/O方式中，每当输入数据缓冲寄存器中装满输入数据或将输出数据缓冲寄存器中的数据输出之后，设备控制器就会发生一次中断，由于设备控制器中配置的数据缓冲寄存器通常较小，如1个字节或1个字，因此中断比较频繁。而在DMA方式中，在DMA控制器的控制下，一次能完成一批连续数据的传输，并在整批数据传送完成后才发生一次中断，因此可大大减少CPU处理I/O中断的时间。\par
+（2）数据的传送方式。在中断驱动I/O方式中，由CPU直接将输出数据写入控制器的数据缓冲寄存器中以供设备输出，或在中断发生后直接从数据缓冲寄存器中取出输入数据以供进程处理，即数据的传送必须经过CPU；而在DMA方式中，数据传送是在DMA控制器的控制下直接在内存和I/O设备间进行的，CPU只须将磁盘地址、内存地址和字节数传给DMA控制器即可。
+\end{answer}\begin{question}{ose.p1.c07.short.009}{short}\OSEQuestion{9}{设备无关性的基本含义是什么？为什么要设置设备无关性软件？}
+\end{question}\begin{answer}{ose.p1.c07.short.009}{short}\OSEAnswer 为了提高OS的可适应性和可扩展性，在现代OS中都实现了设备无关性（设备独立性），其基本含义是应用程序独立于物理设备。为了实现设备无关性，引入了逻辑设备和物理设备这两个概念。在应用程序中，可通过逻辑设备名称请求使用某类设备；而系统在实际执行时，必须使用其对应的物理设备名称，应用程序应与实际使用的物理设备无关，由OS考虑因物理设备不同而需要使用不同的设备驱动程序等问题。\par
+设置设备无关性软件的目的是：\OSEPoint{①}增加设备分配的灵活性；\OSEPoint{②}实现I/O重定向。当I/O设备被更换时不必改变应用程序，即I/O重定向。
+\end{answer}\begin{question}{ose.p1.c07.short.010}{short}\OSEQuestion{10}{设备分配过程中可能会出现死锁吗？为什么？}
+\end{question}\begin{answer}{ose.p1.c07.short.010}{short}\OSEAnswer 在设备分配过程中，如果在进程发出I/O请求后，系统为其分配了I/O设备，则进程仍继续运行；运行中再次发出新的I/O请求，只有当某个请求不满足时，进程才会阻塞。这种情况下，一个进程可以同时使用多个设备。虽然进程推进迅速，但此时的资源分配方式是不安全的，可能会发生死锁。
+\end{answer}\begin{question}{ose.p1.c07.short.011}{short}\OSEQuestion{11}{SPOOLing（simultaneous peripheral operations on-line，假脱机）系统由哪几部分组成？以打印机为例，说明如何利用SPOOLing技术实现多个进程对打印机的共享？}
+\end{question}\begin{answer}{ose.p1.c07.short.011}{short}\OSEAnswer SPOOLing系统由磁盘上的输入井和输出井、内存中的输入缓冲区和输出缓冲区、输入进程和输出进程以及井管理程序组成。\par
+采用SPOOLing技术共享打印机时，对所有提出输出请求的用户进程，系统接受它们的请求时，并不真正分配打印机，而是由SPOOLing管理进程做两件事情：\OSEPoint{①}在输出井中为它申请一空闲缓冲区，并将要打印的数据送入其中；\OSEPoint{②}为用户进程申请一张空白的用户打印请求表，并将用户的打印请求填入该表中，再将该表挂到SPOOLing文件队列上。

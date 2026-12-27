@@ -1,0 +1,31 @@
+\OSEPage{102}\OSERDense
+\begin{answer}{ose.p2.c02.choice.014}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{14}{97}}{C}\OSERAnalysis 管道实际上是一种大小固定的缓冲区，它对于管道两端的进程而言，就是一个文件，但它只存在于内存中，因此容量大小不受磁盘容量大小的限制。一个管道可以实现双向数据传输，而同一时刻最多只能在一个方向上进行传输，不能在两个方向上同时进行传输。当管道满时，进程写管道会被阻塞，而当管道空时，进程读管道会被阻塞。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.015}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{15}{98}}{B}\OSERAnalysis 管道是指用于连接一个读进程和一个写进程并能实现读进程/写进程间通信的一个共享文件。写进程负责向管道输入数据，数据格式是自然字符流；读进程负责接收管道数据。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.016}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{16}{98}}{C}\OSERAnalysis 用信箱实现进程间互通信息的通信机制需要两个通信原语，它们是发送原语和接收原语。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.017}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{17}{98}}{A}\OSERAnalysis 每个进程都有独立的虚拟地址空间，同一进程中的各线程共享该进程的虚拟地址空间。属于同一进程的所有线程具有相同的地址空间。线程是系统调度的基本单位，进程是资源分配的基本单位；堆通常与进程相关，用于存储全局变量，同一进程中的各线程共享堆；栈是每个线程所独有的，用于存储运行状态和局部变量，同一进程中的各线程不能共享栈。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.018}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{18}{98}}{D}\OSERAnalysis 在传统的OS中，进程既作为拥有资源的基本单位，又作为调度和分派的基本单位。在引入线程的OS中，线程作为调度和分派的基本单位，而进程作为拥有资源的基本单位。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.019}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{19}{98}}{C}\OSERAnalysis 一个完整的进程实体应该由程序段、相关数据段、PCB这3部分组成。在引入线程的OS中，进程是独立分配资源的基本单位，但是可独立执行的基本单位是线程。线程拥有局部变量等，它们是同一个进程的其他线程所不能共享的。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.020}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{20}{98}}{B}\OSERAnalysis 应用程序中没有负责管理线程的代码，而只有一个对接内核支持线程的编程接口，内核为进程及其内部的每个线程维护上下文信息，调度也是在内核中由OS完成的；在多线程模型中，用户级线程和内核支持线程的连接方式分为多对一、一对一、多对多，“OS为每个用户级线程建立一个TCB”属于一对一模型；用户级线程的切换可以在用户空间完成，而内核支持线程的切换则需要OS帮助进行调度，因此用户级线程的切换效率更高；用户级线程的管理可以只在用户空间中进行，因此其可以在不支持内核支持线程的OS上实现。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.021}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{21}{98}}{D}\OSERAnalysis 进程中的线程共享进程内的全部资源，但进程中某线程的栈指针对其他线程是透明的，即不能被其他线程共享。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.022}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{22}{98}}{A}\OSERAnalysis 在引入线程后，进程依然是资源分配的基本单位，线程是调度的基本单位，同一进程中的各线程共享进程的地址空间。在用户级线程中，有关线程管理的所有工作都由应用程序完成，无须内核干预。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{23}{98}}{C}\OSERAnalysis 线程也称为轻型进程，创建一个新线程比创建一个新进程所需的工作量要小得多；同一进程中的多个线程具有相同的地址空间，因此同一进程中的线程间通信比不同进程中的线程间通信简单；在一些OS中，同一进程中的线程间切换、同步和通信都无须调用内核。
+\end{answer}%

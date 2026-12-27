@@ -1,0 +1,30 @@
+\OSEPage{155}\OSERDense\par
+\noindent\begin{minipage}[t]{.57\linewidth}\vspace{0pt}当该进程执行到装入时刻260时，要访问逻辑地址为17CAH的数据。回答下列问题。
+\OSERR{（1）该逻辑地址对应的页号是多少？}
+\OSERR{（2）若采用FIFO页面置换算法，则该逻辑地址对应的物理地址是多少？要求给出计算过程。若采用Clock页面置换算法，则该逻辑地址对应的物理地址是多少？要求给出计算过程。设搜索下一页的指针沿顺时针方向移动，且其当前指向2号页框，如\OSEToPage{155}{图2-6-3}所示。}
+\end{minipage}\hfill\begin{minipage}[t]{.41\linewidth}\vspace{0pt}\centering\resizebox{.98\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small]\draw(0,0) circle(1.7) (0,0) circle(.85);\foreach \a in {0,90,180,270}{\draw(\a:.85)--(\a:1.7);}\foreach \a/\p/\f in {45/2/2,135/3/9,225/0/7,315/1/4}{\node at (\a:1.23){\p 号页};\node at (\a:2.26){\f 号页框};}\draw[->](0,0)--(62:.84);\end{tikzpicture}}\OSEFigure{2-6-3}{页框页号图}\end{minipage}\par
+\end{question}%
+\begin{question}{ose.p2.c06.application.038}{application}%
+\OSERQ{\OSEPairNumber{q}{6}{38}{160}}{（名校考研真题，综合应用题，10分）某虚拟存储器的用户空间中共有32个页面，每页的长度是1KB，内存大小是16KB。假定某时刻系统为作业的0、1、2、3页分别分配的物理块号为5、10、4、7，试将CPU给出的虚拟地址0A5C和093C分别转换为物理地址。}
+\end{question}%
+\begin{question}{ose.p2.c06.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{6}{39}{160}}{（名校考研真题，综合应用题，10分）某OS采用请求分页存储管理方式，现有一个进程需要访问的地址序列（字节）是：115、228、120、88、446、102、321、432、260、167。假设该进程的第0页已被装入内存，并分配给该进程300B，页的大小为100B，试回答以下问题。}
+\OSERR{（1）采用LRU页面置换算法将发生多少次页面置换？依次淘汰的页面的页号是多少？页面置换率是多少？}
+\OSERR{（2）LRU页面置换算法的基本思想是什么？}
+\end{question}%
+\begin{question}{ose.p2.c06.application.040}{application}%
+\OSERQ{\OSEPairNumber{q}{6}{40}{161}}{（名校考研真题，计算与编程题，10分）某系统的页面大小是1KB，某程序的大小是4.9KB，依次装入如下逻辑地址访问存储器：756、897、1\,044、1\,950、235、4\,000、1\,504、2\,597、2\,896、4\,501、4\,890、3\,768。请根据所给信息，解决以下问题。}
+\OSERR{（1）写出程序的页面访问序列。}
+\OSERR{（2）假设系统只有2KB内存可供程序使用，程序加载采用预装入策略，若采用FIFO页面置换算法，则会发生多少次缺页中断？}
+\OSERR{（3）若将（2）中的页面置换算法改为LRU页面置换算法，则会发生多少次缺页中断？}
+\end{question}%
+\OSESection{6.3}{参考答案与解析}
+\OSERSub{6.3.1}{选择题}
+\begin{answer}{ose.p2.c06.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{1}{151}}{B}\OSERAnalysis 物理内存的扩充是通过硬件配置实现的，因此虚拟存储器的目的就是将外存的部分空间作为内存的扩充，向用户提供一个非常大的编程空间，然后通过程序不断地进行换进/换出，进而达到逻辑上扩充内存的目的。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{2}{151}}{B}\OSERAnalysis 在虚拟存储器中，作业不必全部装入内存，且在运行过程中也不必一直驻留在内存中，这是虚拟存储器和传统存储器的主要区别。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{3}{151}}{B}\OSERAnalysis 虚拟存储器只能基于离散分配技术。虚拟存储容量是虚拟的空间，与逻辑地址的

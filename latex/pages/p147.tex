@@ -1,0 +1,34 @@
+\OSEPage{147}\OSERDense
+\begin{answer}{ose.p2.c05.choice.017}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{17}{141}}{B}\OSERAnalysis 页大小为$2^{10}$B，页表项大小为2B，采用二级页表，1页可存放$\dfrac{2^{10}}2=2^9$个页表项，逻辑地址空间大小为$2^{16}$个页，要使表示整个逻辑地址空间的页目录表中包含的表项个数最少，则需要$\dfrac{2^{16}}{2^9}=2^7=128$个页面来保存表项，即页目录表中包含表项的个数最少为128。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.018}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{18}{142}}{A}\OSERAnalysis 根据地址结构转化而给出的虚地址的二进制数为：
+\[\mathtt{0010\ 0000\ 0101\ 0000\ 0001\ 0010\ 0010\ 0101}\]
+\noindent 其中，低址开始的0～11位为页内偏移，即0010 0010 0101；12～21位为页号，即01 0000 0001=101H；其余高址部分为页目录号，即00 1000 0001=081H。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.019}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{19}{142}}{D}\OSERAnalysis 采用多级页表会增加查页表的时间，减慢地址转换速度。如果在访问过程中多级页表都不在内存中，则会增加缺页中断次数。多级页表能够减少页表所占的连续内存空间，但不会减少页表项所占字节数。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.020}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{20}{142}}{A}\OSERAnalysis 分段存储管理方式是以段为单位来划分和连续存放的，为作业的每段分配一个连续存储区，而段与段之间不一定连续；每段不一定等长。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.021}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{21}{142}}{C}\OSERAnalysis 段地址为32位二进制数，其中，8位表示段号，段内偏移量占用$32-8=24$位，故最大段长为$2^{24}$B。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.022}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{22}{142}}{A}\OSERAnalysis 在连续分配方式中，要为装入程序分配连续的内存空间。如果在系统中有多个小的分区，则即使它们的容量总和大于要装入的程序，也无法把该程序装入内存。可采用紧凑技术（即移动内存中的所有作业）使它们相邻接，这样就可以把分散的多个小分区拼接成一个大分区，实现作业装入。对换技术，是指把内存中暂时不能运行的进程或者暂时不用的程序和数据调出到外存，腾出足够的内存空间，再把已具备运行条件的进程或进程所需要的程序和数据调入内存。SPOOLing技术是为了缓和CPU与I/O设备间速度不匹配的矛盾而被引入的。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{23}{142}}{D}\OSERAnalysis 段号为2的段，其段长为300，所给逻辑地址的段内地址400超过了本段的段长300，故会发生越界。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.024}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{24}{142}}{B}\OSERAnalysis 在分页存储管理方式中，最后1个页面往往会出现装不满的情况，进而即会产生内部碎片。只有分段存储管理方式不会产生内部碎片。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.025}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{25}{142}}{D}\OSERAnalysis 分页存储管理方式的优点是能很好地解决内存的外部碎片问题，内存利用率高；分段存储管理方式的优点是便于实现、分段可共享、便于保护、可动态链接等；段页式存储管理方式结合了上述两种管理方式的优点。
+\end{answer}%
+\OSERSub{5.3.2}{填空题}
+\begin{answer}{ose.p2.c05.fill.026}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{26}{143}}{运行时动态链接}\OSERAnalysis 根据进行链接的时间不同，可将链接分为3种：静态链接、装入时动态链接和运行时动态链接。
+\end{answer}%

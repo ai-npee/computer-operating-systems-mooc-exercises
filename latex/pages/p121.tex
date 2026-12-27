@@ -1,0 +1,12 @@
+\OSEPage{121}\OSERDense
+\OSERR{存在一个安全序列$\mathrm P_3$、$\mathrm P_0$、$\mathrm P_1$、$\mathrm P_4$、$\mathrm P_2$，由于该状态是安全的，因此可实施资源分配。}
+\end{answer}%
+\begin{answer}{ose.p2.c03.application.042}{application}%
+\OSERA{\OSEPairNumber{a}{3}{42}{113}}{（1）该时刻的进程资源分配图如图2-3-6所示。}
+\input{pages/figures/p121-r1}
+\OSERR{（2）系统状态$S$为死锁状态的充分条件：当且仅当状态$S$的进程资源分配图是不可完全简化的。该充分条件被称为死锁定理。对于本题所述情况，当前状态下系统的可用资源数为（0，0，1，0，0），可以满足$\mathrm P_4$的申请需求。在将$\mathrm P_4$申请的资源进行分配并且执行完毕$\mathrm P_4$后，系统的状态如图2-3-7所示。}
+\input{pages/figures/p121-r2}
+\OSERR{$\mathrm P_4$释放资源后，系统可用资源数变为（0，0，1，1，1），可以满足$\mathrm P_5$的申请需求。在将$\mathrm P_5$申请的资源进行分配并且执行完毕$\mathrm P_5$后，系统的状态如图2-3-8所示。}
+\input{pages/figures/p121-r3}
+\OSERR{$\mathrm P_5$释放资源后，系统可用资源数变为（0，0，2，1，1），已不能满足任何进程的申请需求，即系统当前的进程资源分配图已不能再简化，故系统处于死锁状态。}
+\end{answer}%

@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=7.9mm,y=8mm,font=\fontsize{7bp}{8bp}\selectfont,b/.style={draw,minimum width=5.2mm,inner ysep=1.4pt},f/.style={circle,draw,inner sep=1.5pt}]
+\node[b](R) at (3,0){根目录};\foreach \n/\x/\y in {A/0/-1,B/.85/-1,C/1.7/-1,D/5.1/-1,E/1/-1.93,F/2.25/-1.93,G/4.3/-1.93,H/6/-1.93,I/4.3/-2.86,J/3.8/-3.79,K/4.9/-3.79}{\node[b](\n) at (\x,\y){\n};}
+\foreach \n/\x/\y in {1/1/-3,2/5.6/-3,3/6.6/-3,4/3.8/-4.87}{\node[f](f\n) at (\x,\y){f\n};}
+\foreach \a/\b in {R/A,R/B,R/C,R/D,C/E,C/F,E/f1,D/G,D/H,H/f2,H/f3,G/I,I/J,I/K,J/f4}{\draw[-latex](\a.south)--(\b.north);}
+\draw[dashed,-latex](C.east) .. controls +(13mm,-2mm) and +(-12mm,8mm) .. (f4.west);\node[left] at (f4.west){Df4};\end{tikzpicture}

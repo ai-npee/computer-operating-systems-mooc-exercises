@@ -1,0 +1,32 @@
+\OSEPage{94}\OSERDense
+\noindent 理特性。
+\par（2）有效性，指系统资源利用率和系统吞吐量较高。例如，多道批处理系统有效地管理和分配软硬件资源，组织计算机的工作流程，使多个任务能够共享资源，并互不干扰地依次顺利完成，进而提高系统工作效率。
+\end{answer}%
+\begin{answer}{ose.p2.c01.short.035}{short}%
+\OSERA{\OSEPairNumber{a}{1}{35}{90}}{响应时间不超过2s，即在2s内必须响应所有进程。因此，时间片最大为 $\dfrac{2\,\mathrm{s}}{100}=20\,\mathrm{ms}$。}
+\end{answer}%
+\begin{answer}{ose.p2.c01.short.036}{short}%
+\OSERA{\OSEPairNumber{a}{1}{36}{90}}{因CPU、输入设备和输出设备都只有一个，因此各操作步骤不能重叠，作业执行时间关系图如\OSEToPage{94}{图2-1-2}所示，即执行完3个作业所需要的时间最少是17ms。}
+\begin{center}\input{pages/figures/p094-timeline}\end{center}
+\OSEFigure{2-1-2}{作业执行时间关系图}
+\end{answer}%
+\begin{answer}{ose.p2.c01.short.037}{short}%
+\OSERA{\OSEPairNumber{a}{1}{37}{90}}{本题分步解答如下。}
+（1）区分内核态和用户态的目的是保护OS程序。在多道程序环境下，为了保障计算机系统运行安全，将计算机系统中的指令分为两类：特权指令和非特权指令。能引起系统损害的机器指令称为特权指令，否则称为非特权指令。\par
+（2）在OS模式（内核态）下系统可执行特权指令和非特权指令，在用户模式（用户态）下系统只能执行非特权指令。当CPU处于用户态时系统只能执行非特权指令，并且只能访问当前运行进程（即当前运行的用户程序）的地址空间，这样才能有效地保护OS内核及内存中其他用户程序不受该运行进程（程序）的侵害。
+\end{answer}%
+\begin{answer}{ose.p2.c01.short.038}{short}%
+\OSERA{\OSEPairNumber{a}{1}{38}{90}}{\OSEPoint{①}系统调用也称为程序接口，是OS提供给用户的程序级接口。用户程序利用系统调用所提供的一组系统调用命令，去调用OS内核中的一个（或一组）过程（函数）来实现自己所需要的功能。\par\indent\OSEPoint{②}系统调用可视为OS内核和用户程序之间进行交互的接口，OS向用户程序提供系统调用的目的是对系统进行保护。当用户程序需要系统服务，即需要调用系统内核中的某些程序时，只能从规定的位置进入内核，这样才能保证系统的安全。}
+\end{answer}%
+\OSERSub{1.3.4}{综合应用题}
+\begin{answer}{ose.p2.c01.application.039}{application}%
+\OSERA{\OSEPairNumber{a}{1}{39}{90}}{}
+（1）CPU的利用率：
+\[
+\begin{aligned}
+&\dfrac{\text{程序A使用CPU的时间}+\text{程序B使用CPU的时间}}{\text{程序A总工作时间}+\text{程序B总工作时间}}\times100\%\\
+&=\dfrac{(10+5+10)+(10+5)}{(10+5+5+10+10)+(10+10+10+5+10)}\times100\%\approx47.1\%.
+\end{aligned}
+\]
+（2）在多道程序环境下，A、B程序执行过程示意如\OSEToPage{95}{图2-1-3}所示。由\OSEToPage{95}{图2-1-3}可知，系统处理A、B进程需要的时间是50s，其中使用CPU的时间是40s，故CPU的利用率$=\dfrac{40}{50}\times100\%=80\%$。\par
+（3）在多道批处理系统中，并不是并发的进程越多资源利用率越好。若系统中并发的进程过多，则会导致系统在多个进程之间频繁切换，造成系统性能下降，开销增大，从而降低资源利用率。

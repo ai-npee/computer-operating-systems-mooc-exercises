@@ -1,0 +1,24 @@
+\OSEPage{24}
+\fontsize{9.7bp}{13.85bp}\selectfont\par
+\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\small
+\hspace*{2em}\texttt{semaphore S=1;}\\
+\hspace*{4em}\begin{tabular}{@{}p{.4\linewidth}p{.4\linewidth}@{}}
+\texttt{A()\{}&\texttt{B()\{}\\
+\quad\texttt{while(1)\{}&\quad\texttt{while(1)\{}\\
+\qquad\texttt{P(S);}&\qquad\texttt{P(S);}\\
+\qquad 临界区；&\qquad 临界区；\\
+\qquad\texttt{V(S);}&\qquad\texttt{V(S);}\\
+\qquad 剩余区；&\qquad 剩余区；\\
+\quad\texttt{\}}&\quad\texttt{\}}\\
+\texttt{\}}&\texttt{\}}
+\end{tabular}\end{minipage}}\par
+若P、V操作不被设计成原语，则执行P、V操作时进程可以被中断。A、B并发执行，初始状态下，临界资源空闲，故应允许第一个申请临界资源的进程（假设为A进程）进入临界区而使用临界资源。但如果A执行到P操作的语句\texttt{S.value--}后（此时S.value的值为0）被B中断，B进程执行P操作，则当B进程执行语句\texttt{S.value--}且S.value的值变为$-1$时，由于$\mathrm{S.value}<0$，B会被阻塞，A进程再次获得CPU后，同样也会因为$\mathrm{S.value}<0$而被阻塞，这就出现了临界资源虽然空闲但进程申请不到的情况，即此时P、V操作无法满足同步机制中“空闲让进”的要求。同样，一个执行P操作的进程被中断后，另一个进程去执行V操作；或一个执行V操作的进程被中断后，另一个进程去执行P或V操作，都将发生混乱，难以实现进程同步。因此，P、V操作必须设计成原语的方式。
+\end{answer}\begin{question}{ose.p1.c04.short.009}{short}\OSEQuestion{9}{AND 信号量机制的基本思想是什么？它能解决什么问题？}
+\end{question}\begin{answer}{ose.p1.c04.short.009}{short}\OSEAnswer \OSEPoint{①}AND信号量机制的基本思想是将进程在整个运行过程中所需要的所有临界资源一次性全部分配给进程，待该进程使用完后再一起释放。只要尚有一个所需资源未能分配给该进程，则其他所有将为之分配的资源都不分配给它。亦即，对若干个临界资源的分配采取原子操作方式，要么全部分配到进程，要么一个也不分配。\OSEPoint{②}它能解决的问题是防止死锁的发生，因为该方法在资源分配过程中使产生的死锁必要条件中的“请求和保持”条件不被满足。
+\end{answer}\begin{question}{ose.p1.c04.short.010}{short}\OSEQuestion{10}{利用信号量机制实现进程互斥时，对互斥信号量的 wait() 和 signal() 操作为什么要成对出现？}
+\end{question}\begin{answer}{ose.p1.c04.short.010}{short}\OSEAnswer 利用信号量机制实现进程互斥时，对互斥信号量mutex的wait()和signal()操作必须成对出现，缺少wait(mutex)将会导致系统混乱，不能保证进程对临界资源的互斥访问；而缺少signal(mutex)则将会使临界资源永远不被释放，从而使因等待该资源而阻塞的进程不能被唤醒。
+\end{answer}\begin{question}{ose.p1.c04.short.011}{short}\OSEQuestion{11}{什么是管程？它有哪些特性？}
+\end{question}\begin{answer}{ose.p1.c04.short.011}{short}\OSEAnswer 由代表共享资源的数据结构以及由对该共享数据结构实施操作的一组过程所组成的资源管理程序共同构成的一个OS资源管理模块，称为管程。\par
+管程是一种程序设计语言结构成分，从语言的角度看，管程主要有以下特性：\OSEPoint{①}模块化，管程是一个基本程序单位，可以单独编译；\OSEPoint{②}抽象数据类型，管程中不仅有数据，而且有针对数据的操作；\OSEPoint{③}信息掩蔽，管程中的数据结构只能被管程中的过程访问，这些过程在管程内部被定义，供管程外的进程调用，而管程中的数据结构以及过程（函数）的具体实现在外部不可见。
+\end{answer}\begin{question}{ose.p1.c04.short.012}{short}\OSEQuestion{12}{试述管程中条件变量的含义和作用。}
+\end{question}\begin{answer}{ose.p1.c04.short.012}{short}\OSEAnswer 条件变量是管程内的一种数据结构，且只有在管程中才能被访问，它对于管程内的所有过程而言是全局变量，只能通过两个原语操作来控制它。\OSEPoint{①}x.wait()原语。调用

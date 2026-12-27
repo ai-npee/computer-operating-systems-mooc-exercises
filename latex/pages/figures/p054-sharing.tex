@@ -1,0 +1,3 @@
+\begin{tikzpicture}[x=9.5mm,y=8mm,font=\fontsize{7.5bp}{8.8bp}\selectfont,b/.style={draw,minimum width=9mm,inner ysep=2pt}]
+\foreach \n/\x/\y in {A/0/0,B/0/-1,Wang/-1.75/-2.15,Zhang/0/-2.15,C/1.8/-2.15,D/-1.75/-3.2,E/0/-4.38}{\node[b](\n) at (\x,\y){\n};}
+\foreach \a/\b in {A/B,B/Wang,B/Zhang,B/C,Wang/D,D/E,Zhang/E,C/E}{\draw[-latex](\a.south)--(\b.north);}\end{tikzpicture}

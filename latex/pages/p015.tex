@@ -1,0 +1,16 @@
+\OSEPage{15}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\noindent 根据作业类型，将其插入相应的后备队列中等待调度。调度程序依据一定的调度算法来调度它们，被调度到的作业将被装入内存。在作业运行期间，系统会按照JCB中的信息和作业说明书来对作业进行控制。当一个作业执行结束并进入完成状态时，系统负责回收已分配给它的资源，并撤销其JCB。\par
+JCB包含的内容通常有作业标志、用户名称、用户账户、作业类型（CPU繁忙型、I/O繁忙型、批量型、终端型）、作业状态、调度信息（优先级、作业已运行）、资源要求、入系统时间、开始处理时间、作业完成时间、作业退出时间、资源使用情况等。
+\end{answer}\begin{question}{ose.p1.c03.short.004}{short}\OSEQuestion{4}{在作业调度中应如何确定接纳多少个作业和接纳哪些作业？}
+\end{question}\begin{answer}{ose.p1.c03.short.004}{short}\OSEAnswer 作业调度每次接纳进入内存的作业数取决于多道程序度，即取决于系统允许多少个作业同时在内存中运行。应选择哪些作业从外存调入内存，取决于所采用的作业调度算法，最简单的是FCFS（first come first served，先来先服务）调度算法，较常用的是SJF（short job first，短作业优先）调度算法和基于优先级的调度算法。
+\end{answer}\begin{question}{ose.p1.c03.short.005}{short}\OSEQuestion{5}{试说明低级调度的主要功能。}
+\end{question}\begin{answer}{ose.p1.c03.short.005}{short}\OSEAnswer 低级调度是在就绪队列中选择某个进程，由分派程序把CPU分配给该进程。低级调度的主要功能有：\OSEPoint{①}保存当前进程的CPU现场信息；\OSEPoint{②}按某种算法选择投入执行的新进程；\OSEPoint{③}恢复新进程的CPU现场，从而将CPU分配给新进程。
+\end{answer}\begin{question}{ose.p1.c03.short.006}{short}\OSEQuestion{6}{（考研真题）简述引起进程调度的原因。}
+\end{question}\begin{answer}{ose.p1.c03.short.006}{short}\OSEAnswer 引起进程调度的常见原因有：\OSEPoint{①}正在执行的进程正常终止或异常终止；\OSEPoint{②}正在执行的进程因某种原因而阻塞，如提出I/O请求后被阻塞、在调用wait操作时因资源不足而阻塞、因其他原因执行block原语而阻塞等；\OSEPoint{③}在引入时间片的系统中，时间片用完；\OSEPoint{④}在抢占式调度方式中，就绪队列中某进程的优先级比当前正在执行进程的高，或者有优先级更高的进程进入就绪队列。
+\end{answer}\begin{question}{ose.p1.c03.short.007}{short}\OSEQuestion{7}{在抢占式调度算法中，抢占的原则是什么？}
+\end{question}\begin{answer}{ose.p1.c03.short.007}{short}\OSEAnswer 抢占的原则有：\OSEPoint{①}优先级原则，指允许优先级高的新到进程抢占当前进程的处理机；\OSEPoint{②}短进程优先原则，指允许新到的短进程抢占当前长进程的处理机；\OSEPoint{③}时间片原则，即各进程按时间片轮转运行时，当正在执行的进程的一个时间片用完后，便停止该进程的执行而重新进行调度。
+\end{answer}\begin{question}{ose.p1.c03.short.008}{short}\OSEQuestion{8}{在选择调度方式和调度算法时，应遵循哪些准则？}
+\end{question}\begin{answer}{ose.p1.c03.short.008}{short}\OSEAnswer 一般而言，在设计一个OS时，应如何选择调度方式和调度算法，很大程度上取决于OS的类型及其设计目标。在批处理系统、分时系统和实时系统中，通常会采用不同的调度方式和调度算法。遵循的准则包括：\OSEPoint{①}处理机调度算法的共同目标，即资源利用率高、保证公平性与平衡性以及策略强制执行；\OSEPoint{②}批处理系统的目标，即平均周转时间短、系统吞吐量大、处理机利用率高；\OSEPoint{③}分时系统的目标，即响应时间快、保证均衡性；\OSEPoint{④}实时系统的目标，即保证截至时间和可预测性。
+\end{answer}\begin{question}{ose.p1.c03.short.009}{short}\OSEQuestion{9}{何谓静态优先级和动态优先级？确定进程优先级的依据是什么？}
+\end{question}\begin{answer}{ose.p1.c03.short.009}{short}\OSEAnswer \OSEPoint{①}静态优先级是指在创建进程时确定的、在进程的整个运行期间保持不变的优先级。\OSEPoint{②}动态优先级是指在创建进程之初，先赋予进程一个优先级，然后其值会随进程的推进或等待时间的增加而改变，如此而为的目的是获得更好的调度性能。此外，确定进程优先级

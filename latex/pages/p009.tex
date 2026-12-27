@@ -1,0 +1,21 @@
+\OSEPage{9}
+\fontsize{9.5bp}{13.4bp}\selectfont
+\end{answer}\OSEChapter{2}{进程的描述与控制}
+\OSESection{2.1}{简答题参考答案}
+\begin{question}{ose.p1.c02.short.001}{short}\OSEQuestion{1}{什么是前趋图？请画出下列4条语句的前趋图。}
+\noindent\begin{minipage}[c]{.705\linewidth}\setlength{\parindent}{2em}\indent
+S$_1$：$a=x+y$；S$_2$：$b=z+1$；S$_3$：$c=a-b$；S$_4$：$w=c+1$；\par
+\end{question}\begin{answer}{ose.p1.c02.short.001}{short}\OSEAnswer 本题分步解答如下。\par
+（1）前趋图（precedence graph）是一个有向无环图，记为DAG（directed acyclic graph），用于描述进程间执行的前后关系。\par
+（2）题中4条语句对应的前趋图如图1-2-1所示。
+\end{minipage}\hfill\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[x=7.3mm,y=6mm,>=Stealth,font=\scriptsize,proc/.style={circle,draw,minimum size=4.8mm,inner sep=0pt}]
+\node[proc](a)at(0,.55){S$_1$};\node[proc](b)at(0,-.55){S$_2$};\node[proc](c)at(2,0){S$_3$};\node[proc](d)at(4,0){S$_4$};\draw[->](a)--(c);\draw[->](b)--(c);\draw[->](c)--(d);\end{tikzpicture}\OSEFigure{1-2-1}{前趋图}
+\end{minipage}\par
+\end{answer}\begin{question}{ose.p1.c02.short.002}{short}\OSEQuestion{2}{什么是进程？OS 中为什么要引入进程？它会产生什么样的影响？}
+\end{question}\begin{answer}{ose.p1.c02.short.002}{short}\OSEAnswer \OSEPoint{①}进程是一段可并发执行的具有独立功能的程序，是关于某个数据集的一次执行过程，也是OS进行资源分配和保护的基本单位。\OSEPoint{②}在OS中引入进程，是为了实现多个程序的并发执行。传统的程序与其他程序并发执行时，执行结果不可再现，因此，传统的程序不能与其他程序并发执行，只有在为之创建进程后，其才能与其他程序（进程）并发执行。这是因为并发执行的程序“停停走走”地执行，只有在为它创建进程后，在它停下时，方能将其CPU现场信息保存在它的PCB（processing control block，进程控制块）中，待下次被调度执行时再从PCB中恢复CPU现场而继续执行，但传统的程序却无法满足上述要求。\OSEPoint{③}建立进程所带来的好处是多个程序能并发执行，这极大地提高了资源利用率和系统吞吐量。但管理进程也须付出一定的代价，包括PCB及协调各运行机构所占用的内存空间开销，以及为进行进程间的切换、同步与通信等所付出的时间开销。
+\end{answer}\begin{question}{ose.p1.c02.short.003}{short}\OSEQuestion{3}{进程最基本的状态有哪些？哪些事件可能会引起不同状态间的转换？}
+\end{question}\begin{answer}{ose.p1.c02.short.003}{short}\OSEAnswer 进程最基本的状态有3种。\OSEPoint{①}运行态：进程占有处理机，正在运行。\OSEPoint{②}就绪态：进程具备运行条件，等待系统分配处理机以便运行。\OSEPoint{③}等待态（又称为阻塞态或睡眠态）：进程不具备运行条件，正在等待某个事件的完成。\par
+进程不同状态间的转换及引发原因介绍如下。\OSEPoint{①}运行态$\to$等待态：等待使用资源或某事件发生；\OSEPoint{②}等待态$\to$就绪态：资源得到满足或某事件已经发生；\OSEPoint{③}运行态$\to$就绪态：运行时间片到达或出现有更高优先级的进程；\OSEPoint{④}就绪态$\to$运行态：CPU空闲时调度选中一个就绪进程需要其运行。
+\end{answer}\begin{question}{ose.p1.c02.short.004}{short}\OSEQuestion{4}{为什么要引入进程的挂起状态？}
+\end{question}\begin{answer}{ose.p1.c02.short.004}{short}\OSEAnswer 所谓挂起状态，实际上就是一种静止的状态。一个进程被挂起后，不管它是否处于就绪状态，系统都不会分配给它处理机。因此，引入挂起状态是基于系统和用户的如下需要。\OSEPoint{①}终端用户的需要：当终端用户在自己的程序运行期间发现问题时，希望暂停进程的运行。\OSEPoint{②}父进程请求：父进程挂起自己的某个子进程，检查并修改该子进程，或者协调各子进程之间的活动。\OSEPoint{③}负荷调节的需要：当实时系统中的工作负荷较重、实时任务受到影响时，挂起

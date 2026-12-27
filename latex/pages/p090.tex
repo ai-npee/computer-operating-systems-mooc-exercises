@@ -1,0 +1,40 @@
+\OSEPage{90}\OSERDense
+\OSERSub{1.2.3}{简答题}
+\begin{question}{ose.p2.c01.short.034}{short}%
+\OSERQ{\OSEPairNumber{q}{1}{34}{93}}{（名校考研真题，简答题，10分）方便性和有效性是设计OS的两个主要目标，以两种OS的技术为例，分别说明它们是如何实现这两个目标的（一个是实现方便性的例子，一个是实现有效性的例子）。}
+\end{question}%
+\begin{question}{ose.p2.c01.short.035}{short}%
+\OSERQ{\OSEPairNumber{q}{1}{35}{94}}{在分时系统中，为使多个进程能够及时与系统交互，最关键的问题是能在短时间内使所有就绪进程都能运行。当就绪进程数为100时，为保证响应时间不超过2s，此时的时间片最大是多少？}
+\end{question}%
+\begin{question}{ose.p2.c01.short.036}{short}%
+\OSERQ{\OSEPairNumber{q}{1}{36}{94}}{（全国统考真题，简答题，10分）某单CPU系统中有输入设备和输出设备各1台，现有3个并发执行的作业，每个作业的输入、计算和输出时间分别为2ms、3ms和4ms，且都按输入、计算和输出的顺序执行，则执行完这3个作业需要的时间最少是多少？}
+\end{question}%
+\begin{question}{ose.p2.c01.short.037}{short}%
+\OSERQ{\OSEPairNumber{q}{1}{37}{94}}{处理机为什么要区分内核态和用户态？在什么情况下进行两种状态的转换？}
+\end{question}%
+\begin{question}{ose.p2.c01.short.038}{short}%
+\OSERQ{\OSEPairNumber{q}{1}{38}{94}}{叙述系统调用的概念和OS提供系统调用的原因。}
+\end{question}%
+\OSERSub{1.2.4}{综合应用题}
+\begin{question}{ose.p2.c01.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{1}{39}{94}}{（名校考研真题，综合应用题，8分）现有A、B两个程序，程序A按顺序使用CPU 10s，使用设备甲5s，使用CPU 5s，使用设备乙5s，最后使用CPU 10s。程序B按顺序使用设备甲10s，使用CPU 10s，使用设备乙5s，使用CPU 5s，使用设备乙10s，试问：}
+\OSERR{（1）在顺序执行程序A和程序B的情况下，CPU的利用率是多少？}
+\OSERR{（2）在多道程序环境下，CPU的利用率是多少？请画出A、B程序的执行过程。}
+\OSERR{（3）在多道批处理系统中，是否并发的进程越多，资源利用率越好？为什么？}
+\end{question}%
+\begin{question}{ose.p2.c01.application.040}{application}%
+\OSERQ{\OSEPairNumber{q}{1}{40}{95}}{设某计算机系统中有一个CPU、一台输入设备、一台打印机。现有两个进程同时进入就绪状态，且进程A先得到CPU运行，进程B后运行。进程A的运行情况为：计算50ms，打印信息100ms，再计算50ms，再打印信息100ms，结束。进程B的运行情况为：计算50ms，输入数据80ms，再计算100ms，结束。画出它们的运行图，并说明：}
+\OSERR{（1）开始运行后，CPU有无进行空闲等待？若有，则请说明其在哪段时间内进行了空闲等待，并计算CPU的利用率。}
+\OSERR{（2）进程A运行时有无等待现象？若有，在何时发生等待现象？}
+\OSERR{（3）进程B运行时有无等待现象？若有，在何时发生等待现象？}
+\end{question}%
+\OSESection{1.3}{参考答案与解析}
+\OSERSub{1.3.1}{选择题}
+\begin{answer}{ose.p2.c01.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{1}{86}}{A}
+\OSERAnalysis OS作为用户与计算机硬件系统之间的接口，负责管理计算机资源，实现对计算机资源的抽象。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{2}{87}}{A}
+\OSERAnalysis OS处于用户和计算机硬件系统之间，用户通过OS来使用计算机系统。从用户角度看，OS是用户与计算机硬件系统之间的接口。
+\end{answer}%

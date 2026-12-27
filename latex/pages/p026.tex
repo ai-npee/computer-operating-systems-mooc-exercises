@@ -1,0 +1,41 @@
+\OSEPage{26}
+\fontsize{9.9bp}{14.5bp}\selectfont
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+semaphore empty=N,even=0,odd=0,mutex=1;
+\end{tabularx}\end{minipage}}\par
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+P₁:&P₂:&P₃:\\
+while(1)\{&while(1)\{&while(1)\{\\
+\hspace*{1.44em}x=produce();&\hspace*{1.44em}P(odd);&\hspace*{1.44em}P(even);\\
+\hspace*{1.44em}P(empty);&\hspace*{1.44em}P(mutex);&\hspace*{1.44em}P(mutex);\\
+\hspace*{1.44em}P(mutex);&\hspace*{1.44em}getodd();&\hspace*{1.44em}geteven();\\
+\hspace*{1.44em}put(x);&\hspace*{1.44em}countodd();&\hspace*{1.44em}counteven();\\
+\hspace*{1.44em}V(mutex);&\hspace*{1.44em}V(mutex);&\hspace*{1.44em}V(mutex);\\
+\hspace*{1.44em}if (x\%2==0)&\hspace*{1.44em}V(empty);&\hspace*{1.44em}V(empty);\\
+\hspace*{3.84em}V(even);&\}&\}\\
+\hspace*{1.44em}else&&\\
+\hspace*{3.84em}V(odd);&&\\
+\}&&
+\end{tabularx}\end{minipage}}\par
+\end{answer}\begin{question}{ose.p1.c04.application.017}{application}\OSEQuestion{17}{（考研真题）某银行提供了1个服务窗口和10个供顾客等待时使用的座位。顾客到达银行时，若有空座位，则到取号机上领取一个号，等待叫号。取号机每次仅允许一位顾客使用。当营业员空闲时，通过叫号选取一位顾客，并为其服务。顾客和营业员的活动过程描述如下。}
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+cobegin \{\\
+\hspace*{1.92em}process 顾客 \{\\
+\hspace*{3.84em}从取号机上获得一个号码；\\
+\hspace*{3.84em}等待叫号；\\
+\hspace*{3.84em}获得服务；\\
+\hspace*{1.92em}\}\\
+\hspace*{1.92em}process 营业员 \{\\
+\hspace*{3.84em}while (TRUE) \{\\
+\hspace*{5.76em}叫号；\\
+\hspace*{5.76em}为顾客服务；\\
+\hspace*{3.84em}\}\\
+\hspace*{1.92em}\}\\
+\} coend
+\end{tabularx}\end{minipage}}\par
+{\heiti 请添加必要的信号量和 P、V 操作或 wait()、signal() 操作，实现上述过程中的互斥与同步。要求写出完整的过程，说明信号量的含义并赋初值。}
+\end{question}\begin{answer}{ose.p1.c04.application.017}{application}\OSEAnswer
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+semaphore numget=1, seats=10, custom=0; //numget 是关于取号机互斥的信号量；信号量\\
+\hspace*{18.24em}seats 是座位的个数；信号量 custom 是顾客的个数
+\end{tabularx}\end{minipage}}\par

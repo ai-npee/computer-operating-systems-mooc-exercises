@@ -1,0 +1,36 @@
+\OSEPage{92}\OSERDense
+\begin{answer}{ose.p2.c01.choice.014}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{14}{88}}{C}\OSERAnalysis OS的并发性是指两个或多个事件在同一时间间隔内发生。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.015}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{15}{88}}{D}\OSERAnalysis 并发性是指若干事件在同一时间间隔内发生，并行性是指若干事件在同一时刻发生。故在单处理机系统中，进程与进程之间只能并发执行。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.016}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{16}{88}}{B}\OSERAnalysis 子程序调用只须保存程序断点，即该指令的下一条指令的地址；中断调用子程序不仅要保存断点，还要保存程序状态字寄存器的内容。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.017}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{17}{88}}{D}\OSERAnalysis 内中断是指来自CPU和内存内部的中断，包括程序运算所引起的各种错误，如地址非法、校验错、页面失效、指令非法、用户程序执行特权指令自行中断（INT）和除数为零等，以上错误都是在指令的执行过程中产生的，A正确。检测异常的工作是由CPU实现的，B正确。内中断不能被屏蔽，一旦出现应立即处理，C正确。考虑到在特殊情况（如除数为零或自行中断等）下系统会自动跳过中断指令，因此程序不会返回发生异常的指令继续执行，D错误。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.018}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{18}{88}}{A}\OSERAnalysis 异常也称为内中断、例外或陷入，中断信号来自处理机内部，如程序的非法操作码、地址越界、算术溢出、虚存系统缺页以及专门的陷入指令等。中断又称为外中断，中断信号来自处理机外部；常见的外中断有时钟中断、键盘中断等。DMA传送结束时会由I/O接口向处理机发出中断请求。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.019}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{19}{88}}{B}\OSERAnalysis 在处理外部中断的过程中，程序计数器的内容由中断隐指令自动保存，而通用寄存器的内容则由OS保存。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.020}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{20}{88}}{B}\OSERAnalysis 键盘是通过中断I/O方式工作的，故本地用户通过键盘登录系统时，首先获得键盘输入信息的程序是中断处理程序。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.021}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{21}{88}}{D}\OSERAnalysis 时钟中断的主要工作是处理与时间有关的信息并决定是否执行调度程序。与时间有关的信息包括系统时间、进程的时间片、时延、使用CPU的时间、各种定时器，因此Ⅰ、Ⅱ、Ⅲ均正确。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.022}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{22}{89}}{B}\OSERAnalysis 整数除以零会发生异常，需要在内核态执行；read系统调用函数也需要在内核态执行；sin()函数调用在用户态执行。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{23}{89}}{B}\OSERAnalysis 原语是指由若干条指令构成的、用于完成某种特定功能的一组程序。原语是原子操作，具有不可分割性，要么全做，要么全不做。原语在执行过程中不允许被中断。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.024}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{24}{89}}{A}\OSERAnalysis OS接口主要有命令接口和程序接口（也称为系统调用）。库函数是高级语言中提供的与系统调用对应的函数（有些库函数与系统调用无关），目的是隐藏“访管”指令的细节，使系统调用更方便、抽象。但是，库函数属于用户程序而非系统调用，其是系统调用的上层。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.025}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{25}{89}}{A}\OSERAnalysis 若该文件的数据不在内存中，则产生缺页，原进程进入阻塞状态，直至所需数据

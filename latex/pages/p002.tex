@@ -1,0 +1,16 @@
+\OSEPage{2}
+\fontsize{9.65bp}{13.9bp}\selectfont
+\input{pages/figures/p002-layers}
+\end{answer}\begin{question}{ose.p1.c01.short.003}{short}\OSEQuestion{3}{试说明推动 OS 发展的主要动力是什么。}
+\end{question}\begin{answer}{ose.p1.c01.short.003}{short}\OSEAnswer 推动OS发展的主要动力表现在：\OSEPoint{①}计算机系统资源的利用率不断提高；\OSEPoint{②}方便用户；\OSEPoint{③}器件不断更新换代；\OSEPoint{④}计算机体系结构不断发展；\OSEPoint{⑤}新的应用需求不断被提出。
+\end{answer}\begin{question}{ose.p1.c01.short.004}{short}\OSEQuestion{4}{在 OS 中，何谓脱机 I/O（input/output，输入／输出）方式和联机 I/O 方式？}
+\end{question}\begin{answer}{ose.p1.c01.short.004}{short}\OSEAnswer 脱机I/O方式是指事先将装有用户程序或数据的纸带或卡片装入纸带输入机或卡片机，在外围机的控制下，把纸带或卡片上的数据或程序输入到磁带上，该方式下的I/O操作由外围机控制完成，并且是在脱离主机的情况下进行的，因此叫作脱机I/O方式。联机I/O方式是指程序和数据的I/O都是在主机的直接控制下进行的。
+\end{answer}\begin{question}{ose.p1.c01.short.005}{short}\OSEQuestion{5}{试说明推动分时系统形成和发展的主要动力是什么。}
+\end{question}\begin{answer}{ose.p1.c01.short.005}{short}\OSEAnswer 推动分时系统形成和发展的主要动力是“为了更好地满足用户的需要”。其主要表现在：\OSEPoint{①}CPU（central processing unit，中央处理机）的分时使用缩短了作业的平均周转时间；\OSEPoint{②}人机交互功能的提供使用户能方便地直接控制自己的作业；\OSEPoint{③}主机的共享使多个用户（包括远程用户）能同时使用一台计算机独立地、互不干扰地处理各自的作业。
+\end{answer}\begin{question}{ose.p1.c01.short.006}{short}\OSEQuestion{6}{实现分时系统的关键问题是什么？应如何解决？}
+\end{question}\begin{answer}{ose.p1.c01.short.006}{short}\OSEAnswer 实现分时系统的关键问题是使用户能与自己的作业进行交互，即用户在自己的终端上输入一条命令以请求系统服务后，系统能及时地接收并处理该命令，并在用户能接受的时延内将结果返回给用户。\par
+及时地接收命令和返回输出结果的实现方式是在系统中配置一个多路卡，并为每个终端配置一个缓冲区以暂存用户输入的命令和输出的结果。因此，关键要解决的问题是确保在较短的时间内系统中所有的用户程序都能执行一次，从而使用户输入的命令能够得到及时响应。为此，一方面，用户作业被提交后应立即进入内存；另一方面，系统应设置一个被称为时间片的很短的时间，并规定每个程序每次最长只能连续运行一个时间片，如果时间片用完，则不管它是否运行完毕，都必须将CPU让给下一个作业。通过使作业分时共享CPU，所有的作业都可以得到及时的处理，用户的请求亦可得到及时的响应。
+\end{answer}\begin{question}{ose.p1.c01.short.007}{short}\OSEQuestion{7}{为什么要引入实时系统？}
+\end{question}\begin{answer}{ose.p1.c01.short.007}{short}\OSEAnswer 实时系统是指系统能及时响应外部事件的请求，在规定的时间内完成对外部事件的处理，并控制所有实时任务协调一致地运行。引入实时系统是为了更好地满足实时控制领域和实时信息处理领域的需要。
+\end{answer}\begin{question}{ose.p1.c01.short.008}{short}\OSEQuestion{8}{什么是硬实时任务和软实时任务？试举例说明。}
+\end{question}\begin{answer}{ose.p1.c01.short.008}{short}\OSEAnswer \OSEPoint{①}硬实时任务是指系统必须满足任务对截止时间的要求，否则可能出现难以

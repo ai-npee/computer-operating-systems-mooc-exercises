@@ -1,0 +1,4 @@
+\par{\centering\begin{tikzpicture}[x=1mm,y=1mm,line width=.35pt,font=\fontsize{8bp}{9bp}\selectfont]
+\foreach \i/\lab in {0/计算机硬件,1/OS,2/其他系统软件,3/应用程序,4/用户}{\pgfmathsetmacro{\l}{6.3*\i}\draw(\l,\i*6.8)rectangle(51,{\i*6.8+6.8});\node[anchor=east,inner sep=.6mm]at(49.3,\i*6.8+3.4){\lab};}
+\foreach \y/\l/\t in {27/0/应用程序设计者,19.1/-4.6/系统软件设计者,11.1/-9.2/OS设计者}{\draw(\l-7.7,\y+8.4)rectangle(\l+15.2,\y+13.8);\node[inner sep=.3mm]at(\l+3.8,\y+11){\t};\draw[fill=white](\l+7.9,\y+8.4)--(\l+18.8,\y-1.3)--(\l+11.4,\y+8.4);}
+\end{tikzpicture}\par}\OSEFigure{1-1-1}{计算机系统的层次关系}

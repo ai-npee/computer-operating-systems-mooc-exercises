@@ -1,0 +1,21 @@
+\OSEPage{16}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\noindent 的依据有进程类型、进程对资源的需求和用户要求等。
+\end{answer}\begin{question}{ose.p1.c03.short.010}{short}\OSEQuestion{10}{试比较 FCFS 和 SJF 这两种调度算法。}
+\end{question}\begin{answer}{ose.p1.c03.short.010}{short}\OSEAnswer 本题分步解答如下。\par
+（1）相同点：这两种调度算法都可以用于作业调度和进程调度。\par
+（2）不同点：FCFS调度算法每次都从后备队列中选择一个或多个最先进入该队列的作业，将它们调入内存、分配资源、创建进程、插入就绪队列。该算法有利于长作业/长进程，不利于短作业/短进程。SJF调度算法每次调度都从后备队列中选择一个或若干个估计运行时间最短的作业，将其调入内存运行。该算法有利于短作业/短进程，不利于长作业/长进程。
+\end{answer}\begin{question}{ose.p1.c03.short.011}{short}\OSEQuestion{11}{在基于时间片的 RR（round robin，轮转）调度算法中，应如何确定时间片的大小？}
+\end{question}\begin{answer}{ose.p1.c03.short.011}{short}\OSEAnswer 在RR调度算法中，时间片的大小对系统性能有很大的影响。通常，时间片应略大于一次典型的交互所需的时间，使大多数交互式进程能在一个时间片内完成，从而获得很小的响应时间。在确定时间片的大小时，一般应考虑3个因素：系统对相应时间的要求、就绪队列中进程的数目和系统的处理能力。
+\end{answer}\begin{question}{ose.p1.c03.short.012}{short}\OSEQuestion{12}{为什么说多级反馈队列调度算法能较好地满足各方面用户的需求？}
+\end{question}\begin{answer}{ose.p1.c03.short.012}{short}\OSEAnswer 本题分步解答如下。\par
+（1）对于终端型作业用户，其所提交的作业大都属于较小的交互型作业，系统只要使这些作业在第1队列规定的时间片内完成，终端型作业用户就会感到满足。\par
+（2）对于短批处理作业用户，如果其作业在第1队列中执行一个时间片即可完成，便可获得与终端作业一样的响应时间。对于稍长批处理作业用户，其作业通常只须在第2队列和第3队列各执行1个时间片即可完成，周转时间仍然较短。\par
+（3）对于长批处理作业用户，其将依次在第$1,2,\cdots,n$个队列中运行，然后再按轮转方式运行，用户不必担心其作业长期得不到处理。因此，多级反馈队列调度算法能满足多用户需求。
+\end{answer}\begin{question}{ose.p1.c03.short.013}{short}\OSEQuestion{13}{为什么在实时系统中要求系统（尤其是 CPU）具有较强的处理能力？}
+\end{question}\begin{answer}{ose.p1.c03.short.013}{short}\OSEAnswer 在实时系统中都存在着若干个实时进程或任务，它们用来反映或控制某个（些）外部事件，往往带有某种程度的紧迫性，因而对实时系统中的调度提出了某些特殊要求。若CPU的处理能力不够强，则有可能会因CPU忙不过来而使某些实时任务得不到及时处理，从而导致发生难以预料的后果。
+\end{answer}\begin{question}{ose.p1.c03.short.014}{short}\OSEQuestion{14}{按照调度方式可将实时调度算法分为哪几种？}
+\end{question}\begin{answer}{ose.p1.c03.short.014}{short}\OSEAnswer 按照调度方式可将实时调度算法分为非抢占式调度算法和抢占式调度算法两种。\OSEPoint{①}非抢占式调度算法，包括非抢占式RR调度算法和非抢占式优先级调度算法；\OSEPoint{②}抢占式调度算法，根据抢占时机的不同分为基于时钟中断的抢占式优先级调度算法和立即抢占的优先级调度算法。
+\end{answer}\begin{question}{ose.p1.c03.short.015}{short}\OSEQuestion{15}{实时系统常用的调度算法有哪些？请分别介绍它们。}
+\end{question}\begin{answer}{ose.p1.c03.short.015}{short}\OSEAnswer 实时系统的调度算法主要是基于任务开始/截止时间的EDF（earliest deadline first，最早截止时间优先）调度算法，以及基于任务紧急/松弛程度的LLF（least laxity first，最低松弛度优先）调度算法。\par
+（1）EDF调度算法。该算法是根据任务的开始/截止时间确定任务的优先级的，截止时间越早则优先级越高。算法要求在系统中保持一个实时任务就绪队列，该队列按各任务截止时间的

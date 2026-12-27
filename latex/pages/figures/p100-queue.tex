@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\scriptsize,
+block/.style={draw,align=center,minimum height=7mm,minimum width=11mm,inner sep=1mm}]
+\node[block] (r) at(0,20){运行};
+\node[block] (w) at(-21,6){等待打印机\\输出结果};
+\node[block] (d) at(3,-8){等待磁盘读文件};
+\foreach \x/\n in {15/1,28/2,41/3,54/4}\node[draw,minimum height=11mm,minimum width=8mm,inner sep=0pt](q\n) at(\x,6){};
+\foreach \a/\b in {4/3,3/2,2/1}\draw[->](q\a)--(q\b);
+\draw[->](q1.west)-|(2.5,16.5) node[pos=.33,above]{\OSEPoint{①}};
+\draw[->](r.east)--(66,20) |- ([yshift=3.3mm]q4.east);
+\node at(31,17){\OSEPoint{②}};
+\draw[->](-3,16.5)|-(w.east) node[pos=.33,left]{\OSEPoint{③}};
+\draw[->](r.south)--(0,-4.5) node[pos=.74,left]{\OSEPoint{④}};
+\draw[->](w.south)--(-21,-15)--(66,-15)|-(q4.east);
+\node at(26,-13){\OSEPoint{⑤}};
+\draw[->](d.east)--(61,-8)|-([yshift=-3mm]q4.east) node[pos=.08,above]{};
+\node at(26,-6){\OSEPoint{⑥}};
+\end{tikzpicture}

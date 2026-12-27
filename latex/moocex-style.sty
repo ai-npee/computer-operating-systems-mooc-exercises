@@ -1,0 +1,53 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{moocex-style}[2026/12/26 Native two-sided exercise companion]
+\RequirePackage{tikz,amsmath,amssymb,tabularx,array,booktabs,multirow,colortbl,graphicx,xcolor}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered=false,bookmarksopen=false]{hyperref}
+\RequirePackage{bookmark}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{2em}\setlength{\parskip}{0pt}
+\newcommand{\OSEMainSize}{\linespread{1}\fontsize{10.25bp}{15.3bp}\selectfont}
+\newcommand{\OSEFol}{0}\newcommand{\OSEPartNo}{1}\newcommand{\OSEChapNo}{1}\newcommand{\OSEChapText}{操作系统引论}
+\newcommand{\OSEPartText}{课后习题参考答案}
+\newcommand{\OSESetPart}[1]{\gdef\OSEPartNo{#1}\ifcase#1\or\gdef\OSEPartText{课后习题参考答案}\or\gdef\OSEPartText{拓展习题及其参考答案与解析}\or\gdef\OSEPartText{考研真题卷及其参考答案}\or\gdef\OSEPartText{考试模拟卷及其评分标准}\fi}
+\newcommand{\OSEContext}[3]{\OSESetPart{#1}\gdef\OSEChapNo{#2}\gdef\OSEChapText{#3}}
+\newcommand{\OSEFirst}{1}
+\newcommand{\OSENext}{\ifnum\OSEFirst=1\gdef\OSEFirst{0}\else\clearpage\fi}
+\newcommand{\OSEDeclareFolio}[1]{\expandafter\gdef\csname OSEready#1\endcsname{1}}
+\newcommand{\OSEToPage}[2]{\ifcsname OSEready#1\endcsname\hyperlink{ose.p.#1}{#2}\else#2\fi}
+\newcommand{\OSEBookMark}[3]{\hypertarget{#1}{}\bookmark[dest=#1,level=#2]{#3}}
+\newcommand{\OSELeaf}[3]{\OSENext\thispagestyle{empty}\OSEBookMark{ose.front.#1}{0}{#2}\gdef\OSEFol{0}\noindent\ignorespaces#3}
+\newcommand{\OSEAnchorPage}[1]{\gdef\OSEFol{#1}\setcounter{page}{#1}\thispagestyle{empty}\hypertarget{ose.p.#1}{}\OSEMainSize}
+\newcommand{\OSEVertical}[1]{\shortstack[c]{#1}}
+\def\OSESpool#1{\ifx\relax#1\else#1\\[-.3pt]\expandafter\OSESpool\fi}
+\newcommand{\OSEOnSide}{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},text=black!85]
+ \ifodd\OSEFol\def\OSEX{169}\def\OSEDir{1}\else\def\OSEX{5.4}\def\OSEDir{-1}\fi
+ \begin{scope}[shift={(\OSEX,0)}]\draw[black!62,line width=.26pt] (0,-1) rectangle(11.5,104);
+ \draw[black!62,line width=.26pt](0,24.7)--(11.5,24.7);
+ \draw[black!62,line width=.22pt]\ifodd\OSEFol (2.15,104)--(2.15,105.5)--(13.5,105.5)--(13.5,-1)\else(9.35,104)--(9.35,105.5)--(-2.0,105.5)--(-2,-1)\fi;
+ \node[font=\sffamily\bfseries\fontsize{11bp}{12bp}\selectfont] at(5.75,13.8){\OSEFol};
+ \ifodd\OSEFol
+ \node[anchor=south,inner sep=0pt,text width=8mm,align=center,font=\heiti\fontsize{7.0bp}{7.5bp}\selectfont] at(5.75,100)
+ {第\\[-.4pt]\OSEPartNo\\[-.4pt]部\\[-.4pt]分\\[3pt]\expandafter\OSESpool\OSEPartText\relax};
+ \else\node[anchor=south,inner sep=0pt,font=\heiti\fontsize{7.0bp}{7.5bp}\selectfont,align=center] at(5.75,100)
+ {计\\算\\机\\操\\作\\系\\统\\习\\题\\与\\考\\研\\真\\题\\解\\析};\fi
+ \end{scope}\end{tikzpicture}}
+\newcommand{\OSEPage}[1]{\OSENext\OSEAnchorPage{#1}\OSEOnSide\ignorespaces}
+\newcommand{\OSEDiamonds}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]\foreach \i in {0,...,8}{\foreach \j in {0,...,7}{\pgfmathsetmacro{\s}{min(.96,max(.02,1-abs(\i-\j)*.17))*(1-.068*\j)}\path[fill=black!24] (\i*3.3,\j*3.3) ++(0,-1.7*\s)--++(1.7*\s,1.7*\s)--++(-1.7*\s,1.7*\s)--++(-1.7*\s,-1.7*\s)--cycle;}}\end{scope}}
+\newcommand{\OSEPartPage}[3]{\OSENext\OSESetPart{#2}\OSEAnchorPage{#1}\OSEBookMark{ose.part.#2}{0}{第#2部分　#3}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+\fill[black!17](0,0)rectangle(185,81); \begin{scope}\clip(89,0)rectangle(185,81);\OSEDiamonds{89}{-8}{4.1}\end{scope}
+\fill[black!90](0,80.2)rectangle(185,82.2);
+\node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{38bp}{42bp}\selectfont] at(33.0,33.4){第#2部分};
+\ifnum#2>2\relax\node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{25bp}{31bp}\selectfont]at(33,54.3){#3};\else \node[anchor=west,text width=101mm,inner sep=0pt,font=\bfseries\fontsize{28bp}{34bp}\selectfont]at(33,55.3){#3};\fi
+\node[font=\fontsize{91bp}{95bp}\selectfont,text=white]at(149,48){#2};
+\end{tikzpicture}\par\vspace*{97mm}}
+\newcommand{\OSEChapter}[2]{\gdef\OSEChapNo{#1}\gdef\OSEChapText{#2}\par\OSEBookMark{ose.ch.\OSEPartNo.#1}{1}{第#1章　#2}\begin{center}\bfseries\fontsize{24bp}{29bp}\selectfont 第#1章\quad #2\end{center}\par\vspace{5mm}}
+\newcommand{\OSESection}[2]{\par\addvspace{3.2mm}\OSEBookMark{ose.sec.\OSEPartNo.#1}{2}{#1　#2}\noindent{\bfseries\fontsize{16bp}{20bp}\selectfont #1\quad #2}\par\nobreak\vspace{2.5mm}}
+\newcommand{\OSEQuestion}[2]{\par\addvspace{3.1pt}\indent{\heiti #1.\kern.65em #2}\par\nobreak}
+\newcommand{\OSEAnswer}{\par\indent{\bfseries 【参考答案】}\ignorespaces}
+\newcommand{\OSEFigure}[2]{\par{\centering\small 图#1\quad #2\par}\vspace{1.8mm}}
+\newcommand{\OSETable}[2]{\par{\centering\small 表#1\quad #2\par}\vspace{1.4mm}}
+\newcommand{\OSEPoint}[1]{{\fontspec{SimSun}#1}}

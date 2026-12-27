@@ -1,0 +1,33 @@
+\OSEPage{103}\OSERDense
+\begin{answer}{ose.p2.c02.choice.024}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{24}{98}}{ABCE}\OSERAnalysis 一个进程独占处理机顺序执行时，具有封闭性和可再现性，即一个进程独占处理机时，其执行结果只取决于进程本身；进程的并发性是指多个进程实体同在于内存中，且能在一段时间内同时运行；并发进程轮流占用处理机，每次只有一个进程被执行，其他进程处于阻塞状态或就绪状态；单处理机系统中不可能存在若干进程同时占用处理机的情况；进程并发执行时，不同的相对执行速度可能会产生不同的执行结果。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.025}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{25}{99}}{AD}\OSERAnalysis 挂起是指某种原因使进程由执行状态变为静止状态，或者让处于就绪状态的进程暂不接受调度；被挂起的进程不能立即执行，其可能存在某些问题，如父进程希望挂起某个子进程以协调各子进程，或者负荷需要调节等，而不一定是在等待某一事件或资源；挂起进程需要激活原语才能改变其状态；系统工作负荷重时，可把一些不重要的进程挂起，以保证系统正常运行，提高CPU利用率；进程执行时间是由其本身所完成的功能决定的，与是否被挂起无关。
+\end{answer}%
+\OSERSub{2.3.2}{填空题}
+\begin{answer}{ose.p2.c02.fill.026}{fill}%
+\OSERA{\OSEPairNumber{a}{2}{26}{99}}{同一时间间隔}\OSERAnalysis 进程的并发性是指多个进程在同一时间间隔内同时发生。单处理机系统不可能存在多个进程在同一时刻同时发生的现象。并发执行的各进程的执行没有固定的顺序。
+\end{answer}%
+\begin{answer}{ose.p2.c02.fill.027}{fill}%
+\OSERA{\OSEPairNumber{a}{2}{27}{99}}{异步性}\OSERAnalysis 各并发进程按各自独立的、不可预知的速度向前推进。这种特性被称为进程的异步性。
+\end{answer}%
+\begin{answer}{ose.p2.c02.fill.028}{fill}%
+\OSERA{\OSEPairNumber{a}{2}{28}{99}}{相关数据段；程序段；PCB}\OSERAnalysis 进程是一个程序关于某个数据集的一次运行。从静态的角度看，进程由程序段、相关数据段和PCB组成。
+\end{answer}%
+\begin{answer}{ose.p2.c02.fill.029}{fill}%
+\OSERA{\OSEPairNumber{a}{2}{29}{99}}{PCB}\OSERAnalysis PCB是进程存在的唯一标志，它在进程创建时被产生，在进程撤销时被释放。PCB的作用是标志进程的存在以及对进程进行控制。
+\end{answer}%
+\begin{answer}{ose.p2.c02.fill.030}{fill}%
+\OSERA{\OSEPairNumber{a}{2}{30}{99}}{信箱头；信箱体}\OSERAnalysis 信箱是一种数据结构，在逻辑上可分成信箱头和信箱体两部分。
+\end{answer}%
+\OSERSub{2.3.3}{简答题}
+\begin{answer}{ose.p2.c02.short.031}{short}%
+\OSERA{\OSEPairNumber{a}{2}{31}{99}}{进程的顺序性是指进程在处理机上的执行是严格按照规定的顺序进行的。进程的并发性是指多个进程同时处于内存中，且能在一段时间内同时运行。}
+\end{answer}%
+\begin{answer}{ose.p2.c02.short.032}{short}%
+\OSERA{\OSEPairNumber{a}{2}{32}{99}}{程序在并发执行时，由于它们共享系统资源，为完成同一项任务要相互合作，这些并发执行的进程之间形成了相互制约关系，从而使进程在执行期间出现了间断性。程序并发执行时，多个程序共享系统中的各种资源，因而这些资源的状态由多个程序改变，这致使程序运行失去了封闭性，同时也失去了可再现性。}
+\end{answer}%
+\begin{answer}{ose.p2.c02.short.033}{short}%
+\OSERA{\OSEPairNumber{a}{2}{33}{99}}{PCB是OS为每个进程定义的数据结构，其能使一个在多道程序环境下不能独立运行的程序成为一个能与其他进程并发执行的进程（能独立运行的基本单位）。OS通过PCB来感知进程的存在，并根据PCB来对进程进行控制和管理，因此PCB是为了保证程序并发执行而创建的。}
+\end{answer}%

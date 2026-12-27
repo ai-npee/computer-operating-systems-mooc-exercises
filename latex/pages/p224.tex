@@ -1,0 +1,20 @@
+\OSEPage{224}\input{pages/cn6-layout}\osesixstart
+平均周转时间$=\dfrac{30+28+24+18+10}{5}=22\mathrm{min}$。（2分）
+\par（2）使用FCFS调度算法且作业的到达顺序为C、D、B、E、A时，作业的调度顺序为C、D、B、E、A，各作业的周转时间如下表所示。
+\par
+{\centering\resizebox{.83\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c}\hline\rowcolor{black!15} 作业&执行时间&优先级&开始运行时间&完成时间&周转时间\\\hline A&2&1&28&30&30\\ B&4&2&14&18&18\\ C&6&3&0&6&6\\ D&8&4&6&14&14\\ E&10&5&18&28&28\\\hline\end{tabular}}\par}
+平均周转时间$=\dfrac{30+18+6+14+28}{5}=19.2\mathrm{min}$。（2分）
+\par（3）使用SJF调度算法时，作业的调度顺序为A、B、C、D、E，各作业的周转时间如下表所示。
+\par
+{\centering\resizebox{.83\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c}\hline\rowcolor{black!15} 作业&执行时间&优先级&开始运行时间&完成时间&周转时间\\\hline A&2&1&0&2&2\\ B&4&2&2&6&6\\ C&6&3&6&12&12\\ D&8&4&12&20&20\\ E&10&5&20&30&30\\\hline\end{tabular}}\par}
+平均周转时间$=\dfrac{2+6+12+20+30}5=14\mathrm{min}$。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.application.002}{application}%
+\osq{2}\textbf{【答案解析及评分标准】}
+\par（1）利用银行家算法对T0时刻的资源分配情况进行分析，可得T0时刻的安全性分析结果如下表所示。
+\par
+{\centering\resizebox{.93\linewidth}{!}{\begin{tabular}{c|ccc|ccc|ccc|ccc|c}\hline\rowcolor{black!15} 进程&\multicolumn{3}{c|}{Work}&\multicolumn{3}{c|}{Need}&\multicolumn{3}{c|}{Allocation}&\multicolumn{3}{c|}{Work+Allocation}&Finish\\ &A&B&C&A&B&C&A&B&C&A&B&C&\\\hline $\mathrm P_1$&3&3&2&1&2&2&2&0&0&5&3&2&TRUE\\ $\mathrm P_3$&5&3&2&0&1&1&2&1&1&7&4&3&TRUE\\ $\mathrm P_4$&7&4&3&4&3&1&0&0&2&7&4&5&TRUE\\ $\mathrm P_2$&7&4&5&6&0&0&3&0&2&7&5&5&TRUE\\ $\mathrm P_0$&10&4&7&7&4&3&0&1&0&10&5&7&TRUE\\\hline\end{tabular}}\par}
+由上表可知，在T0时刻存在一个安全序列$\mathrm P_1,\ \mathrm P_3,\ \mathrm P_4,\ \mathrm P_2,\ \mathrm P_0$，故系统是安全的。（2分）
+\par（2）$\mathrm P_1$请求资源Request（1，0，2），系统按银行家算法进行检查，Request（1，0，2）$\le$Need（1，2，2），Request（1，0，2）$\le$Available（3，3，2），系统试探分配，修改相应的向量，形成的资源变化情况如下表所示。
+\par
+{\centering\resizebox{.93\linewidth}{!}{\begin{tabular}{c|ccc|ccc|ccc|ccc}\hline\rowcolor{black!15} 进程&\multicolumn{3}{c|}{Max}&\multicolumn{3}{c|}{Allocation}&\multicolumn{3}{c|}{Need}&\multicolumn{3}{c}{Available}\\ &A&B&C&A&B&C&A&B&C&A&B&C\\\hline $\mathrm P_0$&7&5&3&0&1&0&7&4&3&2&3&0\\ $\mathrm P_1$&3&2&2&3&0&0&0&2&0&—&—&—\\ $\mathrm P_2$&9&0&2&3&0&2&6&0&0&—&—&—\\\hline\end{tabular}}\par}

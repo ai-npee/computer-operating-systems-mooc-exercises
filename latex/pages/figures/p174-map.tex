@@ -1,0 +1,23 @@
+{\centering\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=-1cm,font=\fontsize{8bp}{9.4bp}\selectfont,nd/.style={draw,rounded corners=1pt,anchor=west,inner xsep=3pt,inner ysep=2pt,fill=white}]
+\newcommand{\osn}[4]{\node[nd](#1) at(#2,#3){#4};}
+\newcommand{\osbr}[3]{\foreach \child in {#3}{\draw[rounded corners=1.4pt](#1.east)--(#2,0 |- #1.east)|-(\child.west);}}
+\node[nd,align=center](root) at(0,4.95){文\\件\\管\\理};
+\osn{sys}{.88}{1.9}{文件和文件系统}\osn{logical}{.88}{4.45}{文件的逻辑结构}\osn{dir}{.88}{6.5}{文件目录}\osn{share}{.88}{8.15}{文件共享}\osn{safe}{.88}{9.25}{文件保护}
+\osn{file}{3.50}{.66}{文件}\osn{slevels}{3.50}{3.09}{文件系统的层次结构}
+\osn{def}{4.61}{.03}{文件定义：具有文件名的一组相关信息的集合}
+\osn{classes}{4.61}{1.19}{文件分类}
+\osn{use}{6.15}{.55}{按用途分类：系统文件、用户文件、库文件}
+\osn{ac}{6.15}{1.08}{按存取控制属性分类：只执行文件、只读文件、读/写文件}
+\osn{org}{6.15}{1.61}{按组织形式和处理方式分类：普通文件、目录文件、特殊文件}
+\osn{dat}{6.15}{2.14}{按数据形式分类：源文件、目标文件、可执行文件}
+\osn{top}{6.85}{2.72}{最高层：文件系统接口}\osn{mid}{6.85}{3.17}{中间层：对对象进行操纵和管理的软件集合}\osn{low}{6.85}{3.62}{最低层：对象及其属性}
+\osn{raw}{3.50}{4.18}{无结构文件/流式文件}\osn{structured}{3.50}{4.74}{有结构文件}
+\osn{seq}{6.75}{4.18}{顺序文件：存取速度快，插入/删除记录困难，不便于动态扩充}\osn{idx}{6.75}{4.74}{索引文件：检索速度快，插入/删除记录方便，系统开销大}\osn{idxseq}{6.75}{5.28}{索引顺序文件：顺序存取速度快，随机访问，增删改记录方便}
+\osn{fcb}{3.10}{5.69}{FCB}\osn{inode}{3.10}{6.22}{索引节点}\osn{dstruct}{3.10}{6.75}{目录结构}\osn{search}{3.10}{7.29}{目录查询技术}
+\osn{one}{5.80}{5.93}{单级目录结构}\osn{two}{5.80}{6.46}{两级目录结构}\osn{tree}{5.80}{6.99}{树形目录}\osn{ring}{5.80}{7.52}{无环图目录}
+\osn{sharei}{3.05}{7.91}{利用索引节点实现共享}\osn{shares}{3.05}{8.42}{利用符号链接实现共享}
+\osn{domain}{3.05}{8.98}{访问权和保护域}\osn{matrix}{3.05}{9.51}{访问矩阵}
+\osbr{root}{.64}{sys,logical,dir,share,safe}\osbr{sys}{3.27}{file,slevels}\osbr{file}{4.42}{def,classes}\osbr{classes}{5.99}{use,ac,org,dat}
+\osbr{slevels}{6.60}{top,mid,low}\osbr{logical}{3.32}{raw,structured}\osbr{structured}{6.54}{seq,idx,idxseq}\osbr{dir}{2.88}{fcb,inode,dstruct,search}
+\osbr{dstruct}{5.55}{one,two,tree,ring}\osbr{share}{2.82}{sharei,shares}\osbr{safe}{2.82}{domain,matrix}
+\end{tikzpicture}}\par}

@@ -1,0 +1,41 @@
+\OSEPage{223}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}
+\noindent 括用户程序所需的数据及命令等。进程是具有独立功能且可并发执行的程序在一个数据集合上的运行过程，是系统进行资源分配和调度的独立单位。（2分）
+\par 作业和进程的区别与联系如下：
+\par（1）作业是用户向计算机提交的任务实体，而进程则是完成用户任务的执行实体，是向OS申请分配资源的基本单位；
+\par（2）一个作业可以由多个进程组成，且一个作业至少由一个进程组成；
+\par（3）作业的概念主要用于批处理系统中，而进程的概念则用于所有的多道程序系统中。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.short.002}{short}%
+\osq{2}\textbf{【答案解析及评分标准】}
+\par 该系统拥有逻辑空间32页，故在逻辑地址中页号用5位二进制数来描述，每页为2KB，因此页内地址须用11位二进制数描述，由此可得如下逻辑地址格式：
+\par
+{\centering\begin{tikzpicture}[x=1cm,y=1cm,font=\small]\draw(0,0)rectangle(7.6,.54);\draw(3.8,0)--(3.8,.54);\node at(1.9,.27){页号};\node at(5.7,.27){页内位移};\node[above]at(.12,.54){15};\node[above]at(3.53,.54){11};\node[above]at(4.05,.54){10};\node[above]at(7.44,.54){0};\end{tikzpicture}\quad（2分）\par}
+每个进程最多有32个页面，因此进程的页表项最多为32项；若不考虑访问权限等，则页表项中只须给出页所对应的物理块号，1MB的物理空间可以分成$2^9$个物理块，故每个页表项至少有9位。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.short.003}{short}%
+\osq{3}\textbf{【答案解析及评分标准】}
+\par 因为页表放在寄存器中，所以访问页表的时间可以忽略不计，存取时间包括内存存取时间和处理缺页中断所需的时间。（2分）
+\par 如果用$P$表示缺页率，则有效访问时间不超过2\osus，可表示为
+\[
+ (1-P)\times1+P\times(0.7\times20+0.3\times8+1)\le2,
+ \qquad P\le\dfrac1{16\,400}.\quad\text{（2分）}
+\]
+\end{answer}%
+\begin{answer}{ose.p4.m1.short.004}{short}%
+\osq{4}\textbf{【答案解析及评分标准】}
+\par 在位示图中用一位二进制数描述一个磁盘块的状态。（2分）
+\par $1\,600$个磁盘块共需要$1\,600$位二进制数，且每个字节的长为8位，故位示图需要$\frac{1\,600}8=200\mathrm B$。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.short.005}{short}%
+\osq{5}\textbf{【答案解析及评分标准】}
+\par SPOOLing技术是一种虚拟设备技术，其可以把一台独占设备改造为虚拟设备，然后在进程所需的物理设备不存在或被占用的情况下使用该设备。（2分）
+\par SPOOLing技术是对脱机I/O系统的模拟，因此又称为SPOOLing操作。SPOOLing系统主要由输入井和输出井、输入缓冲区和输出缓冲区、输入进程和输出进程这3部分组成。（2分）
+\end{answer}%
+\oslevel{4}{四、综合应用题（共5题，每题6分，共30分）}
+\begin{answer}{ose.p4.m1.application.001}{application}%
+\osq{1}\textbf{【答案解析及评分标准】}
+\par 为了计算方便，假设这批作业的到达时间为0。
+\par（1）使用优先级调度算法时，作业的调度顺序为E、D、C、B、A，各作业的周转时间如下表所示。
+\par
+{\centering\resizebox{.79\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c}\hline\rowcolor{black!15} 作业&执行时间&优先级&开始运行时间&完成时间&周转时间\\\hline A&2&1&28&30&30\\ B&4&2&24&28&28\\ C&6&3&18&24&24\\ D&8&4&10&18&18\\ E&10&5&0&10&10\\\hline\end{tabular}}\par}

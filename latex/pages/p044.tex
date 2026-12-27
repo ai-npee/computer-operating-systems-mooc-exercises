@@ -1,0 +1,16 @@
+\OSEPage{44}\fontsize{9.65bp}{14.1bp}\selectfont
+（2）检查用户是否有权使用设备，属于设备保护，因此其在设备独立性软件中完成。\par
+（3）将二进制整数转换成ASCII格式打印是通过I/O库函数完成的，如C语言的库函数printf中就有打印格式的控制字符串，因此其在用户层软件中完成。\par
+（4）缓冲管理属于I/O的公有操作，因此是在设备独立性软件中完成的。
+\end{answer}\begin{question}{ose.p1.c07.short.003}{short}\OSEQuestion{3}{设备控制器由哪几部分组成？为了实现CPU与设备控制器之间的通信，设备控制器应具备哪些功能？}
+\end{question}\begin{answer}{ose.p1.c07.short.003}{short}\OSEAnswer \OSEPoint{①}设备控制器的组成部分主要包括设备控制器与CPU的接口、设备控制器与设备的接口、I/O逻辑这3部分。\OSEPoint{②}设备控制器应具备接收和识别命令、交换数据、标志和报告设备的状态、缓冲地址、识别数据、控制差错等功能。
+\end{answer}\begin{question}{ose.p1.c07.short.004}{short}\OSEQuestion{4}{（考研真题）什么是通道？通道经常采用图1-7-1所示的交叉连接方式，为什么？}
+\begin{center}\input{pages/figures/p044-channel-crossbar.tex}\end{center}
+\OSEFigure{1-7-1}{通道交叉连接图}
+\end{question}\begin{answer}{ose.p1.c07.short.004}{short}\OSEAnswer \OSEPoint{①}通道是一种特殊的处理机，它具有执行I/O指令的能力，并且可以通过执行通道I/O程序来控制I/O操作。\OSEPoint{②}图1-7-1中的交叉连接主要是为了解决通道的瓶颈问题。之所以会产生瓶颈问题，是因为通道价格昂贵，设置的通道数量较少，导致系统吞吐量下降。交叉连接的多通路方式不仅解决了瓶颈问题，还提高了系统可靠性。
+\end{answer}\begin{question}{ose.p1.c07.short.005}{short}\OSEQuestion{5}{设备中断处理程序通常须完成哪些工作？它对中断进行处理的过程包含哪些步骤？}
+\end{question}\begin{answer}{ose.p1.c07.short.005}{short}\OSEAnswer 设备中断处理程序要完成：\OSEPoint{①}唤醒被阻塞的驱动进程；\OSEPoint{②}保存被中断进程的CPU现场信息；\OSEPoint{③}转入相应的设备处理程序；\OSEPoint{④}处理中断；\OSEPoint{⑤}恢复被中断进程的CPU现场。\par
+对中断进行处理的过程为：\OSEPoint{①}测定是否有未响应的中断信号；\OSEPoint{②}保护被中断进程的CPU现场；\OSEPoint{③}转入相应的设备处理程序；\OSEPoint{④}处理中断；\OSEPoint{⑤}恢复CPU现场并退出中断。
+\end{answer}\begin{question}{ose.p1.c07.short.006}{short}\OSEQuestion{6}{（考研真题）为什么要有设备驱动程序？用户进程是如何通过设备驱动程序来控制设备工作的？}
+\end{question}\begin{answer}{ose.p1.c07.short.006}{short}\OSEAnswer 设备驱动程序与硬件密切相关，主要负责接收上层软件发来的I/O指令，并将其转换成具体要求发送给设备控制器；反之，也将来自设备控制器的信号传送给上层软件。采用设备驱动程序实现I/O系统的高层与设备控制器之间的通信，驱动I/O设备工作。\par
+用户进程通过设备驱动程序控制设备工作的过程为：\OSEPoint{①}接收由用户进程发来的I/O命令和参数，并将命令中的抽象要求转换为具体要求，如将磁盘盘块号转换为磁盘的盘面、磁道和扇区号；\OSEPoint{②}检查用户I/O请求的合法性，如果请求不合法，则拒绝接收I/O请求并反馈用户进程；\OSEPoint{③}了解I/O设备的状态，如果设备准备就绪，则可由设备控制器设置设备的工作方式、传递有关参数；否则，将请求者的请求块挂到设备请求队列上等待；\OSEPoint{④}发出I/O命令，如果设备空闲，则立即启动I/O设备，完成指定的I/O操作。

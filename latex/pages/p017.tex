@@ -1,0 +1,19 @@
+\OSEPage{17}
+\fontsize{9.7bp}{14.4bp}\selectfont
+\noindent 先后顺序进行排序。\par
+（2）LLF调度算法。该算法是根据任务的紧急/松弛程度确定任务的优先级的。任务的紧急程度越高，赋予该任务的优先级就越高，以便其优先执行。例如，一个任务在200ms时必须完成，而它本身所需的运行时间就是100ms，因此，调度程序必须在100ms或之前调度执行，该任务的紧急程度（松弛程度）为100ms。
+\end{answer}\begin{question}{ose.p1.c03.short.016}{short}\OSEQuestion{16}{在批处理系统、分时系统和实时系统中，各采用哪几种进程（作业）调度算法？}
+\end{question}\begin{answer}{ose.p1.c03.short.016}{short}\OSEAnswer \OSEPoint{①}在批处理系统中可采用的调度算法有SJF、优先级、高响应比优先、多级反馈队列等调度算法。\OSEPoint{②}在分时系统中常用的调度算法是RR调度算法。\OSEPoint{③}在实时系统中可采用的调度算法有EDF调度算法和LLF调度算法。
+\end{answer}\begin{question}{ose.p1.c03.short.017}{short}\OSEQuestion{17}{（考研真题）什么是死锁？产生死锁的原因和必要条件是什么？如何预防死锁？}
+\end{question}\begin{answer}{ose.p1.c03.short.017}{short}\OSEAnswer 死锁是指多个进程在运行过程中因争夺资源而造成的一种僵局，当进程处于这种僵持状态时，若无外力作用，它们都将无法向前推进。产生死锁的原因有：\OSEPoint{①}竞争不可抢占性资源；\OSEPoint{②}竞争可消耗资源；\OSEPoint{③}进程间推进顺序不当。产生死锁必须同时具备4个必要条件：互斥条件、请求和保持条件、不可抢占条件、循环等待条件。\par
+预防死锁是通过破坏产生死锁的4个必要条件中的一个或几个来实现的。其中互斥条件是设备固有属性，不能改变，因此主要破坏产生死锁的其他3个必要条件。\OSEPoint{①}破坏“请求和保持”条件。当一个进程在请求资源时，它不能持有不可抢占性资源。\OSEPoint{②}破坏“不可抢占”条件。当一个已经保持了某些不可抢占性资源的进程提出新的资源请求而不能得到满足时，它必须释放已经保持的所有资源，待以后需要时再重新申请。\OSEPoint{③}破坏“循环等待”条件。对系统所有资源类型进行线性排序，并赋予它们不同的序号，规定每个进程必须按序号递增的方式请求资源。
+\end{answer}\begin{question}{ose.p1.c03.short.018}{short}\OSEQuestion{18}{在解决死锁问题的几个方法中，哪个方法最易于实现？哪个方法可使资源利用率最高？}
+\end{question}\begin{answer}{ose.p1.c03.short.018}{short}\OSEAnswer 解决死锁的方法有预防死锁、避免死锁、检测和解除死锁，其中预防死锁这一方法最容易实现，但由于所施加的限制条件过于严格，资源利用率和系统吞吐量会降低；而检测和解除死锁这一方法可使系统获得较好的资源利用率和系统吞吐量。
+\end{answer}\OSESection{3.2}{计算题参考答案}
+\begin{question}{ose.p1.c03.calculation.019}{calculation}\OSEQuestion{19}{（考研真题）有5个进程（见表1-3-1）需要调度执行，若采用非抢占式优先级（短进程优先）调度算法，问这5个进程的平均周转时间是多少？}
+\OSETable{1-3-1}{进程执行时间表}
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}\centering
+\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}进程&到达时间&执行时间\\\hline
+$\mathrm{P}_1$&0.0&9\\\hline $\mathrm{P}_2$&0.4&4\\\hline $\mathrm{P}_3$&1.0&1\\\hline $\mathrm{P}_4$&5.5&4\\\hline $\mathrm{P}_5$&7&2\\\hline
+\end{tabularx}\par}

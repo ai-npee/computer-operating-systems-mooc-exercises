@@ -1,0 +1,17 @@
+\OSEPage{55}\fontsize{9.85bp}{14.35bp}\selectfont
+\end{answer}\OSEChapter{9}{磁盘存储器管理}
+\OSESection{9.1}{简答题参考答案}
+\begin{question}{ose.p1.c09.short.001}{short}\OSEQuestion{1}{（考研真题）文件物理结构是指一个文件在外存上的存储组织形式，主要有连续结构、链接结构和索引结构这3种，请分别简述它们的优缺点。}
+\end{question}\begin{answer}{ose.p1.c09.short.001}{short}\OSEAnswer 本题分步解答如下。\par
+（1）连续结构。优点：\OSEPoint{①}存储管理简单，容易实现；\OSEPoint{②}支持顺序存取和随机存取；\OSEPoint{③}顺序访问速度快。缺点：\OSEPoint{①}要求为每个文件分配连续的存储空间；\OSEPoint{②}必须事先知道文件的长度，要求能灵活地插入和删除记录；\OSEPoint{③}不利于文件的动态增长。\par
+（2）链接结构。优点：\OSEPoint{①}消除了磁盘的外部碎片，提高了磁盘空间的利用率；\OSEPoint{②}能适应文件的动态增长；\OSEPoint{③}方便插入、修改和删除记录。缺点：\OSEPoint{①}存取速度较慢，不适合随机存取；\OSEPoint{②}物理块间的链接指针错误会造成数据丢失，可靠性差；\OSEPoint{③}需要较多的寻道次数和较长的寻道时间；\OSEPoint{④}链接指针会占用空间，降低了空间利用率。\par
+（3）索引结构。优点：\OSEPoint{①}既能顺序存取，又能随机存取；\OSEPoint{②}能适应文件的动态增长；\OSEPoint{③}方便插入、修改和删除记录。缺点：\OSEPoint{①}需要较多的寻道次数和较长的寻道时间；\OSEPoint{②}索引表增加了系统开销，包括内存空间和存取时间。
+\end{answer}\begin{question}{ose.p1.c09.short.002}{short}\OSEQuestion{2}{在FAT中为什么要引入“簇”的概念？以“簇”为基本分配单位有什么好处？}
+\end{question}\begin{answer}{ose.p1.c09.short.002}{short}\OSEAnswer \OSEPoint{①}引入“簇”的原因是为了适应磁盘容量不断增大的需要，在进行盘块分配时，不再以盘块而是以簇为基本单位。一个簇所应包含的扇区的数量与磁盘容量直接相关。\par
+\noindent\begin{minipage}[t]{.68\linewidth}
+\OSEPoint{②}以簇为基本分配单位能适应磁盘容量不断增大的情况，还可以减少FAT（file allocation table，文件配置表）中的项数（在相同的磁盘容量下，FAT中的项数与簇的大小成反比），使FAT占用更少的存储空间，进而减少访问FAT的存取开销。
+\end{answer}\begin{question}{ose.p1.c09.short.003}{short}\OSEQuestion{3}{在MS-DOS系统中有两个文件A和B，A占用11、12、16、14这4个盘块；B占用13、18、20这3个盘块。试画出文件A和B中各盘块间的链接情况及FAT的情况。}
+\end{question}\begin{answer}{ose.p1.c09.short.003}{short}\OSEAnswer 文件A、B中各盘块间的链接情况及FAT的情况如图1-9-1所示。
+\end{answer}\begin{question}{ose.p1.c09.short.004}{short}\OSEQuestion{4}{假定一个文件系统的外存组织方式为显示链接组织方式，在FAT中可有64K个指针，磁盘盘块大小为512\,B。试问该文件系统能否表示一个512\,MB的磁盘？}
+\end{question}\begin{answer}{ose.p1.c09.short.004}{short}\OSEAnswer $\dfrac{512\,\mathrm{MB}}{512\,\mathrm B}=1\mathrm M$个盘块，每个盘块应设置一个指针来指示下一个盘块位置，故应有1M个指针指示1M个盘块。
+\end{minipage}\hfill\begin{minipage}[t]{.29\linewidth}\vspace{0pt}\centering\input{pages/figures/p055-fat.tex}\par\OSEFigure{1-9-1}{盘块间的链接情况及FAT的情况}\end{minipage}

@@ -1,0 +1,19 @@
+\OSEPage{10}
+\fontsize{9.75bp}{14.45bp}\selectfont
+一些不重要的进程。\OSEPoint{④}OS的需要：OS挂起某些进程，检查或统计运行中的资源使用情况。
+\end{answer}\begin{question}{ose.p1.c02.short.005}{short}\OSEQuestion{5}{叙述组成进程的基本要素，并说明它们的作用。}
+\end{question}\begin{answer}{ose.p1.c02.short.005}{short}\OSEAnswer 每个进程均由PCB、程序块、数据块和堆栈这4个基本要素组成。它们的作用分别描述如下。\par
+（1）PCB：用来存储进程的标志信息、现场信息和控制信息。进程创建时建立PCB，进程撤销时回收PCB，其与进程一一对应。\par
+（2）程序块：即被执行的程序。它规定了进程一次运行应实现的功能，通常是纯代码，其作为一种系统资源可被多个进程共享。\par
+（3）数据块：即程序运行时须加工处理的对象，包括全局变量、局部变量和常量等的存放区以及开辟的工作区，常常为一个进程专用。\par
+（4）堆栈：每个进程都将捆绑一个堆栈，用来存储进程的标志信息、现场信息和控制信息。
+\end{answer}\begin{question}{ose.p1.c02.short.006}{short}\OSEQuestion{6}{（考研真题）请给出 PCB 的主要内容。描述当进程状态发生转换（就绪$\to$运行、运行$\to$阻塞）时，OS 需要使用／修改 PCB 的哪些内容？}
+\end{question}\begin{answer}{ose.p1.c02.short.006}{short}\OSEAnswer 本题分步解答如下。\par
+（1）PCB主要用于描述进程的基本情况以及进程的运行变化过程，是进程存在的唯一标志。PCB的内容可以分成调度信息和现场信息两部分。\OSEPoint{①}调度信息供进程调度时使用，描述了进程当前所处的状况，包括进程名、进程号、存储信息、优先级、当前状态、资源清单、家族关系、消息队列指针、进程队列指针和当前打开文件的情况等。\OSEPoint{②}现场信息用于保留运行进程发生状态转换时所要保存的CPU现场信息，以保证当该进程重新恢复运行时能恢复CPU现场，从断点处继续运行。常用的现场信息包括通用寄存器的内容、控制寄存器的内容、用户堆栈指针、系统堆栈指针等。\par
+（2）OS需要使用/修改的PCB内容包括“就绪$\to$运行”和“运行$\to$就绪”。\OSEPoint{①}就绪$\to$运行是将PCB当前的就绪态改为运行态，修改PCB的队列指针，将PCB从就绪队列中移出等；利用PCB中的CPU现场信息，布置CPU现场并投入运行。\OSEPoint{②}运行$\to$就绪是将CPU的当前状态（各寄存器的内容）保存到PCB中，将进程状态由“运行”改为“就绪”，并修改PCB中相应的队列指针信息，然后将其放入PCB就绪队列中。
+\end{answer}\begin{question}{ose.p1.c02.short.007}{short}\OSEQuestion{7}{试说明引起进程创建的主要事件。}
+\end{question}\begin{answer}{ose.p1.c02.short.007}{short}\OSEAnswer 为使程序之间能并发运行，应先为它们分别创建进程。导致一个进程去创建另一个进程的典型事件有4类：用户登录、作业调度、提供服务、应用请求。
+\end{answer}\begin{question}{ose.p1.c02.short.008}{short}\OSEQuestion{8}{（考研真题）在创建一个进程时，OS 需要完成的主要工作是什么？}
+\end{question}\begin{answer}{ose.p1.c02.short.008}{short}\OSEAnswer OS发现请求创建新进程事件后，首先，调用进程创建原语；其次，申请一个空白PCB，并向该PCB中填写用于控制和管理进程的信息；再次，为该进程分配运行时所需的资源；最后，把该进程的PCB转入就绪状态并插入就绪队列中。
+\end{answer}\begin{question}{ose.p1.c02.short.009}{short}\OSEQuestion{9}{试说明引起进程终止的主要事件。}
+\end{question}\begin{answer}{ose.p1.c02.short.009}{short}\OSEAnswer 引起进程终止的主要事件介绍如下。\OSEPoint{①}正常结束：指进程的任务已经完成，准备退出运行。\OSEPoint{②}异常结束：指进程在运行时发生了某种异常事件，使程序无法继续运行。常见的异常事件包括越界错误、保护错、指令非法、特权指令错、运行超时、等待超时、算术运算错、I/O故障等。\OSEPoint{③}外界干预：指进程应外界的请求而终止运行，这些干预有操作员干预、OS干预、父进程请求、因父进程终止等。

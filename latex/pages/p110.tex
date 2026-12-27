@@ -1,0 +1,39 @@
+\OSEPage{110}\OSERDense
+\OSETable{2-3-4}{进程资源分配表（一）}
+\par{\centering\setlength{\tabcolsep}{3bp}\begin{tabularx}{.98\linewidth}{*{10}{>{\centering\arraybackslash}X}}\hline
+\rowcolor{black!13}进程&\multicolumn{3}{c}{已分配资源}&\multicolumn{3}{c}{尚须分配资源}&\multicolumn{3}{c}{可用资源}\\
+\rowcolor{black!13}&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$\\\hline
+$\mathrm P_1$&2&0&0&0&0&1&&&\\
+$\mathrm P_2$&1&2&0&1&3&2&0&2&1\\
+$\mathrm P_3$&0&1&1&1&3&1&&&\\
+$\mathrm P_4$&0&0&1&2&0&0&&&\\\hline\end{tabularx}\par}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.022}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{22}{115}}{\OSEMP 假设5个进程$\mathrm P_0$、$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$、$\mathrm P_4$共享3类资源$\mathrm R_1$、$\mathrm R_2$、$\mathrm R_3$，这些资源的总数分别为18、6、22。$T$时刻的资源分配情况如\OSEToPage{110}{表2-3-5}所示，此时存在的一个安全序列是\OSERBlank 。}
+\OSETable{2-3-5}{进程资源分配表（二）}
+\par{\centering\begin{tabularx}{.98\linewidth}{*{7}{>{\centering\arraybackslash}X}}\hline
+\rowcolor{black!13}进程&\multicolumn{3}{c}{已分配资源}&\multicolumn{3}{c}{最大需求资源}\\
+\rowcolor{black!13}&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$\\\hline
+$\mathrm P_0$&3&2&3&5&5&10\\\hline
+$\mathrm P_1$&4&0&3&5&3&6\\\hline
+$\mathrm P_2$&4&0&5&4&0&11\\\hline
+$\mathrm P_3$&2&0&4&4&2&5\\\hline
+$\mathrm P_4$&3&1&4&4&2&4\\\hline\end{tabularx}\par}
+\OSERTwo{$\mathrm P_0\text{、}P_2\text{、}P_4\text{、}P_1\text{、}P_3$}{$\mathrm P_1\text{、}P_0\text{、}P_3\text{、}P_4\text{、}P_2$}{$\mathrm P_2\text{、}P_1\text{、}P_0\text{、}P_3\text{、}P_4$}{$\mathrm P_3\text{、}P_4\text{、}P_2\text{、}P_1\text{、}P_0$}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.023}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{23}{116}}{\OSENP 某系统中有$n$台互斥使用的同类设备，3个并发进程分别需要3、4、5台该类设备，可确保系统不发生死锁的设备数$n$最小为\OSERBlank 。}
+\OSERFour{9}{10}{11}{12}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.024}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{24}{116}}{\OSEMP 系统中有3个不同的临界资源$\mathrm R_1$、$\mathrm R_2$、$\mathrm R_3$，它们被4个进程$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$、$\mathrm P_4$共享。各进程对资源的需求为：$\mathrm P_1$申请$\mathrm R_1$和$\mathrm R_2$，$\mathrm P_2$申请$\mathrm R_2$和$\mathrm R_3$，$\mathrm P_3$申请$\mathrm R_1$和$\mathrm R_3$，$\mathrm P_4$申请$\mathrm R_2$。若系统出现死锁，则处于死锁状态的进程数至少是\OSERBlank 。}
+\OSERFour{1}{2}{3}{4}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.025}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{25}{116}}{\OSEMP 假设系统中有4个同类资源，进程$\mathrm P_1$、$\mathrm P_2$和$\mathrm P_3$需要的资源数分别为4、3和1，$\mathrm P_1$、$\mathrm P_2$和$\mathrm P_3$已申请到的资源数分别为2、1和0，则执行安全性检测算法的结果是\OSERBlank 。}
+\OSERLong{不存在安全序列，系统处于不安全状态}{存在多个安全序列，系统处于安全状态}{存在唯一的安全序列$\mathrm P_3\text{、}P_1\text{、}P_2$，系统处于安全状态}{存在唯一的安全序列$\mathrm P_3\text{、}P_2\text{、}P_1$，系统处于安全状态}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.026}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{26}{116}}{（单项选择题）采用资源剥夺法可以解除死锁，还可以采用\OSERBlank 方法解除死锁。}
+\OSERTwo{执行并行操作}{撤销进程}{拒绝分配新资源}{修改信号量}
+\end{question}%

@@ -1,0 +1,19 @@
+\OSEPage{5}
+\fontsize{9.75bp}{14.45bp}\selectfont
+的算法从后备队列里选出若干个作业，为它们分配运行所需的资源；进程调度是按照一定的算法从进程的就绪队列中选出一个进程，把处理机分配给它，并设置运行现场，使进程投入执行。
+\end{answer}\begin{question}{ose.p1.c01.short.018}{short}\OSEQuestion{18}{内存管理有哪些主要功能？它们的主要任务是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.018}{short}\OSEAnswer 内存管理的主要功能有内存分配、内存保护、地址映射和内存扩充。各部分的主要任务为：\OSEPoint{①}内存分配，为每道程序分配内存；\OSEPoint{②}内存保护，确保每道程序仅在自己的内存空间运行，彼此互不干扰；\OSEPoint{③}地址映射，将地址空间的逻辑地址转换为内存空间对应的物理地址；\OSEPoint{④}内存扩充，即从逻辑上扩充内存，实现请求调入功能和置换功能等。
+\end{answer}\begin{question}{ose.p1.c01.short.019}{short}\OSEQuestion{19}{设备管理有哪些主要功能？它们的主要任务是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.019}{short}\OSEAnswer 设备管理的主要功能包括缓冲管理、设备分配、设备处理以及设备虚拟等。各部分的主要任务为：\OSEPoint{①}完成用户提出的I/O请求，为用户进程分配所需的I/O设备，并完成指定的I/O操作；\OSEPoint{②}提高CPU和I/O设备的利用率，提高I/O速度，方便用户使用I/O设备。
+\end{answer}\begin{question}{ose.p1.c01.short.020}{short}\OSEQuestion{20}{文件管理有哪些主要功能？它们的主要任务是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.020}{short}\OSEAnswer 文件管理的主要功能有：文件存储空间的管理、目录管理、文件的读/写管理和保护。其主要任务是对用户文件和系统文件进行管理以方便用户使用，并保证文件安全。
+\end{answer}\begin{question}{ose.p1.c01.short.021}{short}\OSEQuestion{21}{现代 OS 的新功能有哪些？}
+\end{question}\begin{answer}{ose.p1.c01.short.021}{short}\OSEAnswer 现代OS是在传统OS的基础上发展而来的，它除了具有传统OS的功能外，还具有保障系统安全、支持用户通过联网获取服务和可处理多媒体信息等功能。
+\end{answer}\begin{question}{ose.p1.c01.short.022}{short}\OSEQuestion{22}{什么是微内核 OS？它具有哪些优点？}
+\end{question}\begin{answer}{ose.p1.c01.short.022}{short}\OSEAnswer 微内核OS具有如下4个特征：\OSEPoint{①}足够小的内核；\OSEPoint{②}基于客户/服务器模式；\OSEPoint{③}应用策略与机制分离原则；\OSEPoint{④}采用面向对象技术。\par
+微内核OS的主要优点包括：\OSEPoint{①}提高了系统的可扩展性；\OSEPoint{②}增强了系统的可靠性和可移植性；\OSEPoint{③}提供了对分布式系统的支持；\OSEPoint{④}融入了面向对象技术。
+\end{answer}\begin{question}{ose.p1.c01.short.023}{short}\OSEQuestion{23}{外核 OS 的基本思想是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.023}{short}\OSEAnswer 外核OS的基本思想是：内核不提供传统OS中的进程、虚拟存储等抽象事物，而是专注于物理资源的隔离（保护）与复用。具体来说，在基于外核结构的OS中，内核负责保护系统资源，而硬件资源的管理职责则委托给了应用程序，这样，OS就可以做到在保证资源安全的前提下，减少对应用程序的限制，充分满足应用程序对硬件资源的不同需求。
+\end{answer}\begin{question}{ose.p1.c01.short.024}{short}\OSEQuestion{24}{什么是系统调用？系统调用与一般用户程序和库函数有何区别？}
+\end{question}\begin{answer}{ose.p1.c01.short.024}{short}\OSEAnswer 系统调用是OS提供给程序员的唯一接口。程序员利用系统调用，在源程序层面动态请求和释放系统资源，并调用系统中已有的系统功能来完成那些与机器硬件部分相关的工作以及控制程序的执行速度等。因此，系统调用像一个“黑箱子”，对用户屏蔽了OS的具体动作而只提供有关的功能。\par
+系统调用与一般用户程序、库函数的区别在于：\OSEPoint{①}系统调用（程序）在内核态执行，调用它们时需要一个类似于硬件中断处理机制的中断处理机制来提供系统服务；\OSEPoint{②}普通的用户程序是直接为用户完成某特定功能而设计的，它们一般在用户态执行；\OSEPoint{③}库函数是把函数放到库里供别人使用的一种方式，是面向应用开发、方便人们编程的。

@@ -1,0 +1,17 @@
+dist/
+*.aux
+*.log
+*.xdv
+*.synctex*
+*.toc
+*.out
+work/
+latex/workbook/all.tex
+latex/workbook/review.tex
+latex/workbook/sample.tex
+latex/workbook/selected.tex
+latex/workbook/*-index.json
+__pycache__/
+*.pyc
+*.pyo
+latex/workbook-*.pdf

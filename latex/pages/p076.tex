@@ -1,0 +1,11 @@
+\OSEPage{76}\fontsize{9.9bp}{14.5bp}\selectfont
+\par\noindent\begin{center}\input{pages/figures/p076-vm-migration.tex}\end{center}
+\OSEFigure{1-11-2}{在线迁移虚拟机的过程}
+\end{answer}\begin{question}{ose.p1.c11.short.021}{short}\OSEQuestion{21}{运行在虚拟机上的软件如何被授权？举例说明。}
+\end{question}\begin{answer}{ose.p1.c11.short.021}{short}\OSEAnswer 大部分软件是基于某个处理机而授权的。在某些情况下，软件商会在许可证（license）中加入明确的条款，禁止在虚拟机或未授权的虚拟机中使用该软件。\par
+以微软公司的Windows Server 2012 R2为例，它有2种基本的版本：标准版和数据中心。除了在针对不同的虚拟机时许可证不同外，它们各自的特点几乎相同。这意味着用户选择的版本取决于虚拟环境，而不是所需要的功能可用性。\par
+（1）标准版的许可证只允许物理主机运行两个虚拟机，这两个虚拟机不能使用虚拟机自动激活技术。\par
+（2）数据中心与许可证在一台物理主机上，此时物理主机可以运行虚拟机的数量不受限制，且这些虚拟机可以容易地使用虚拟机自动激活技术。\par
+虚拟机不会直接授权。然而，如上所述，标准版的许可证允许一个许可的物理主机上运行达到2个OS的虚拟实例，数据中心的许可证允许主机上运行任意数量的OS的虚拟实例。
+\end{answer}\begin{question}{ose.p1.c11.short.022}{short}\OSEQuestion{22}{云计算中授权的主要功能是什么？}
+\end{question}\begin{answer}{ose.p1.c11.short.022}{short}\OSEAnswer 云计算中的授权主要用于身份认证与访问管理，它是确定用户或系统身份并授予其权限的过程，被用于确定用户或系统是否具有执行某些操作所需的权限。在数字服务方面，授权是认证的下一步骤。授权管理是为了有效管理根据机构策略制定实体可访问资源权利的过程而进行的活动。

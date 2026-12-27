@@ -1,0 +1,14 @@
+\OSEPage{25}
+\fontsize{9.9bp}{14.65bp}\selectfont
+\noindent 进程阻塞并移入与条件变量x相关的队列中，释放管程，直到另一个进程在该条件变量x上执行signal()以唤醒等待进程，并将其移出条件变量x的队列。\OSEPoint{②}x.signal()原语。如果存在其他进程由于对条件变量x执行wait()操作而被阻塞，则释放之；如果没有进程在等待，则信号被丢弃。\par
+条件变量是一种信号量，起到了维护等待进程队列的作用。当管程中的进程被阻塞或挂起而不能运行时，如果该进程不释放管程，则其他进程就无法进入管程，此时就需要条件变量来进行控制。
+\end{answer}\OSESection{4.2}{计算题参考答案}
+\begin{question}{ose.p1.c04.calculation.013}{calculation}\OSEQuestion{13}{若信号量的初值为2，当前值为$-1$，则表示有多少个等待进程？请分析。}
+\end{question}\begin{answer}{ose.p1.c04.calculation.013}{calculation}\OSEAnswer 信号量的初值表示系统中资源的数目，每次的P操作表示进程请求一个单位的资源，信号量进行减1操作，当信号量小于0时，表示资源已分配完毕，进程自我阻塞。如果信号量小于0，那么信号量的绝对值表示当前阻塞队列中进程的个数。因此，当前值为$-1$，表示有1个等待进程。
+\end{answer}\begin{question}{ose.p1.c04.calculation.014}{calculation}\OSEQuestion{14}{有 $m$ 个进程共享同一临界资源，若使用信号量机制实现对某个临界资源的互斥访问，请求出信号量的变化范围。}
+\end{question}\begin{answer}{ose.p1.c04.calculation.014}{calculation}\OSEAnswer 某个临界资源的信号量初值为1，其是信号量的最大值。$m$个进程分别对临界资源发出1次请求，信号量均要执行减1操作，因此，最多可允许$m$个进程同时申请，此时信号量的值是$1-m$，为最小值。因此，信号量值的范围是$1-m$至1。
+\end{answer}\begin{question}{ose.p1.c04.calculation.015}{calculation}\OSEQuestion{15}{若有4个进程共享同一程序段，而且每次最多允许3个进程进入该程序段，则信号量值的变化范围是什么？}
+\end{question}\begin{answer}{ose.p1.c04.calculation.015}{calculation}\OSEAnswer 程序段作为共享资源，最多允许3个进程进入其中，因此设置信号量初值为3。当4个进程共享该程序段时，在每个进程申请进入时，信号量都会执行减1操作。当第1个进程申请进入时，信号量值变为2；第2个进程申请进入时，信号量值变为1；第3个进程申请进入时，信号量值变为0，第4个进程申请进入时，信号量值变为$-1$。因此，信号量的变化范围是3，2，1，0，$-1$。
+\end{answer}\OSESection{4.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c04.application.016}{application}\OSEQuestion{16}{（考研真题）3个进程 $\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$ 互斥地使用一个包含 $N$（$N>0$）个单元的缓冲区。$\mathrm P_1$ 每次用 produce() 生成一个正整数，并用 put() 将其送入缓冲区的某一空单元中；$\mathrm P_2$ 每次用 getodd() 从该缓冲区中取出一个奇数，并用 countodd() 统计奇数的个数；$\mathrm P_3$ 每次用 geteven() 从该缓冲区中取出一个偶数，并用 counteven() 统计偶数的个数。请用信号量机制实现这3个进程的同步与互斥活动，并说明所定义的信号量的含义。要求用伪代码描述。}
+\end{question}\begin{answer}{ose.p1.c04.application.016}{application}\OSEAnswer 定义资源信号量empty、odd、even，用于控制生产者与消费者之间的同步，其中，empty表示空缓冲区的数目，odd表示缓冲区中奇数的个数，even表示缓冲区中偶数的个数；定义互斥信号量mutex，用于实现进程对缓冲区的互斥访问。伪代码描述如下：

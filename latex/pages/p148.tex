@@ -1,0 +1,36 @@
+\OSEPage{148}\OSERDense
+\begin{answer}{ose.p2.c05.fill.027}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{27}{143}}{动态运行时装入}\OSERAnalysis OS将程序装入内存的方式共有3种，分别是绝对装入、可重定位装入和动态运行时装入。
+\end{answer}%
+\begin{answer}{ose.p2.c05.fill.028}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{28}{143}}{$2.9\,\mu\mathrm s$}\OSERAnalysis 在引入快表的分页存储管理系统中，有效访问时间的计算公式为：
+\[\mathrm{EAT}=a\times\lambda+(t+\lambda)\times(1-a)+t=2t+\lambda-t\times a\]
+\noindent 其中，$t$为内存访问时间，$t=2\,\mu\mathrm s$；$\lambda$为检索快表的时间，$\lambda=0.5\,\mu\mathrm s$；$a$为快表的命中率，$a=80\%$。将这些数据代入上式，可得有效访问时间$\mathrm{EAT}=2.9\,\mu\mathrm s$。
+\end{answer}%
+\begin{answer}{ose.p2.c05.fill.029}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{29}{143}}{3}\OSERAnalysis 在二级页表中，CPU存取一个数据要访问3次内存：第1次获得一级页表，第2次获得二级页表，第3次存取数据。
+\end{answer}%
+\begin{answer}{ose.p2.c05.fill.030}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{30}{143}}{16}\OSERAnalysis 分段地址结构由段号和段内地址组成，由于允许的最大段长是$64\mathrm{KB}=2^{16}\mathrm B$，因此段内地址占16位，段号占$32-16=16$位。
+\end{answer}%
+\begin{answer}{ose.p2.c05.fill.031}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{31}{143}}{3}\OSERAnalysis 在段页式存储管理方式中，获得1条指令或数据，至少须访问内存3次：第1次是访问段表，获得页表起始地址；第2次是访问页表，获得该页所在的物理块号，并将该物理块号与页内地址共同构成指令或数据的物理地址；第3次访问是真正地访问数据。
+\end{answer}%
+\begin{answer}{ose.p2.c05.fill.032}{fill}%
+\OSERA{\OSEPairNumber{a}{5}{32}{143}}{用户；物理实现}\OSERAnalysis 在段页式存储管理系统中，利用段表和页表进行逻辑地址空间到物理地址空间的映射。面向用户的地址空间划分是段式划分，面向物理实现的地址空间划分是页式划分。
+\end{answer}%
+\OSERSub{5.3.3}{简答题}
+\begin{answer}{ose.p2.c05.short.033}{short}%
+\OSERA{\OSEPairNumber{a}{5}{33}{143}}{\OSEPoint{①}在可变分区管理方式下，内存中会存在多个空闲小分区而无法满足大程序的空间需求的情况。此时，可以利用紧凑技术将内存中的作业移到一起，把多个空闲小分区合并成一个大分区以满足大程序的空间需求。}
+\OSERR{\OSEPoint{②}引入紧凑后，内存中被移动作业的程序和数据的地址发生了变化，为保证程序的正确运行，要对地址进行重定位。}
+\end{answer}%
+\begin{answer}{ose.p2.c05.short.034}{short}%
+\OSERA{\OSEPairNumber{a}{5}{34}{143}}{页面大，页数少，页表项少，节省页表空间，查找快，缺页中断发生的次数相对较少，但换页的时间会增长，页内碎片较大。页面变小，将会减少内部碎片所造成的浪费，进程调页的速度也比较快，但缺页中断产生的次数相对较多。}
+\end{answer}%
+\begin{answer}{ose.p2.c05.short.035}{short}%
+\OSERA{\OSEPairNumber{a}{5}{35}{143}}{页表的主要作用是实现从页号到物理块号的地址映射。为了便于在内存中快速找到每个页面对应的物理块号，系统为每个进程都建立了一张页表，页表中记录着相应页在内存中所对应的物理块号，页表通常保存在内存中。}
+\OSERR{现代大多数计算机系统都支持非常大的逻辑地址空间，在这种情况下，页表会变得非常大，占用较大内存空间。可以采用以下方法解决这一问题：\OSEPoint{①}采用离散分配方式，即采用二级页表或多级页表；\OSEPoint{②}部分调入内存，即只将当前需要的部分页表项调入内存，其余的页表项仍驻留在磁盘上，需要时再调入。}
+\end{answer}%
+\begin{answer}{ose.p2.c05.short.036}{short}%
+\OSERA{\OSEPairNumber{a}{5}{36}{143}}{分页和分段有许多相似之处，比如两者都采用离散分配方式，且都是通过地址映射机构来实现地址转换的。但在概念上两者完全不同，主要表现在3个方面。}
+\OSERR{（1）页是信息的物理单位。采用分页存储管理方式是为了实现离散分配方式，以消减内存}

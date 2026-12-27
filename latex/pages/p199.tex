@@ -1,0 +1,32 @@
+\OSEPage{199}\input{pages/cn6-layout}\osesixstart
+\noindent 己的专有资源（如存储器、I/O设备和文件系统等），并且在每个处理机上都配置有OS来管理自己的资源，以及调度该处理机进程集合中的进程。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.009}{choice}%
+\osans{9}{B}\osexpl 减少总线数据流量的一个方法是二进制指数补偿算法，它在每一个CPU对锁进行再次测试的TSL指令之前插入一个延迟时间，该延迟时间是按照一个TSL指令执行周期的二进制指数方式增加的。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.010}{choice}%
+\osans{10}{C}\osexpl 待锁CPU等待队列机构不仅能够减少总线的数据流量，还可以解决无法及时发现锁空闲的问题。当多个CPU需要互斥地访问某个共享数据结构时，该机构会给未获得锁的CPU分配一个私有锁变量，并把它附在占用该共享数据结构的CPU锁清单末尾。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.011}{choice}%
+\osans{11}{B}\osexpl 系统中有一个公共的进程或线程就绪队列，所有的处理机在空闲时，都可以自己到该队列中取得一个进程（或线程）加以运行。这种方式由单处理机的进程调度方式演变而来，实现简单，且不会发生处理机忙闲不均的现象。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.012}{choice}%
+\osans{12}{D}\osexpl 成组调度将一个进程中的一组线程同时分配到一组处理机上运行。这种方式可以显著地降低调度频率，减少调度的开销；另外，由于一组相互合作的线程能同时运行，其可有效减少线程的切换次数，因此能改善系统的性能。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.013}{choice}%
+\osans{13}{C}\osexpl 专用处理机分配这一方式将属于一个应用程序的一组线程分配到一组处理机上，在应用程序未结束之前，这些处理机专用于处理这组线程。专用处理机分配可以完全避免进程或线程的切换，从而可以大大加速程序的运行。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.014}{choice}%
+\osans{14}{A}\osexpl 动态调度算法允许进程在执行期间动态地改变其线程的数目。OS和应用程序能够共同地进行调度决策。OS负责把处理机分配给作业，而每个作业则负责将分配到的处理机再分配给自己的某一部分可运行任务进行使用。
+\end{answer}%
+\OSESection{10.3.2}{填空题}
+\begin{answer}{ose.p2.c10.fill.015}{fill}%
+\osans{15}{对称多处理机系统；非对称多处理机系统}
+\osexpl 根据系统中所用的处理机相同与否，可将MPS分为以下两类。
+\par（1）对称多处理机系统（symmetric multiprocessor system，SMPS）：系统中包含的各处理机单元在功能和结构上都是相同的。
+\par（2）非对称多处理机系统（asymmetric multiprocessor system，ASMPS）：系统中有多种类型的处理单元，它们的功能和结构各不相同。
+\end{answer}%
+\begin{answer}{ose.p2.c10.fill.016}{fill}%
+\osans{16}{每个存储单元；总线；单级交叉开关；多级交换网络}
+\osexpl 所谓UMA即统一内存访问（也称一致性内存访问）。在这种结构的MPS中，各处理机单元在功能和结构上都是相同的，在处理上没有主从之分（属于SMP系统），每个处理机可以访问不同模块中的存储器单元，并且对每个存储器单元的读/写速度也是相同的。根据处理机与存储器模块的连接方式的不同，可将UMA结构具体分为以下4种：使用单总线的SMP结构、使用多总线的SMP结构、使用单级交叉开关的SMP结构和使用多级交换网络的SMP结构。
+\end{answer}%

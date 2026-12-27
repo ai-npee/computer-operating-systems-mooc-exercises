@@ -1,0 +1,10 @@
+{\centering\noindent\resizebox{.98\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,>=stealth,font=\scriptsize]
+\fill[black!9](0,0)rectangle(151,51);
+\foreach \pid/\x in{1/2,2/91}{\node[anchor=west]at(\x,4){进程P\pid：};\node[anchor=west]at(\x,10){while(1)\{};\node[anchor=west]at(\x+2,16){remain section\pid;};\node[anchor=west]at(\x+2,21){do \{};}
+\node[anchor=west]at(7,26){c1=1$-$c2;};\node[anchor=west]at(93,26){c2=1$-$c1;};\node[anchor=west]at(4,31){\}while(c2==0);};\node[anchor=west]at(93,31){\}while(c1==0);};
+\foreach \pid/\x in{1/4,2/93}{\node[anchor=west] at(\x,36){critical section;};\node[anchor=west] at(\x,42){c\pid=1;};\node[anchor=west]at(\x-2,47){\}};}
+\draw[->](39,10)--(39,37);\draw[->](39,37)--(39,48);\draw[->](59,10)--(59,37);
+\draw[dashed](31,37)--(47,37)(51,37)--(67,37);\draw[->](120,1)--(120,27);\draw[->](120,27)--(120,37);\draw[dashed](113,27)--(126,27)(113,37)--(126,37);
+\node[anchor=west]at(40,25){\OSEPoint{①} c1=0，c2=1};\node[anchor=west]at(40,42){\OSEPoint{③} c1=1，c2=1};\node[anchor=west]at(60,20){\OSEPoint{⑤} c1=0，c2=1};
+\node[anchor=west]at(122,20){\OSEPoint{②} c1=0，c2=1};\node[anchor=west]at(122,31){\OSEPoint{④} c1=1，c2=1};
+\end{tikzpicture}}\par}\OSEFigure{2-4-3}{两个进程的执行顺序}

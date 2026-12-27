@@ -1,0 +1,36 @@
+\OSEPage{178}\input{pages/cn6-layout}\osesixstart\fontsize{9.20bp}{12.1bp}\selectfont
+\noindent 多合一的Windows安装光盘，通过查看其属性发现，其容量只有几百MB，但在Windows系统的资源管理器中，选中所有文件并查看其大小，通常有几个GB，请解释此现象。
+\end{question}%
+\begin{question}{ose.p2.c08.short.036}{short}%
+\osq{36}（名校考研真题，简答题，8分）OS中的文件共享机制有哪些？它们是如何实现的？各有什么优缺点？
+\end{question}%
+\OSESection{8.2.4}{综合应用题}
+\begin{question}{ose.p2.c08.application.037}{application}%
+\osq{37}在文件系统中，设定盘块的大小为512B。假设一个FCB占64B，其中文件名占8B。通常将FCB分解成两部分，第一部分占10B（其中文件名占8B，文件号占2B），第二部分占54B（包括文件内部号和文件的其他描述信息）。
+\par（1）假定某一目录文件共有254个FCB，试分别给出采用分解法前后查找该目录中某一FCB的平均访问磁盘次数。
+\par（2）一般地，若目录文件分解前占用$n$个盘块，分解后改用$m$个盘块来存放文件名和文件内部号，请给出访问磁盘次数减少的条件。
+\end{question}%
+\begin{question}{ose.p2.c08.application.038}{application}%
+\osq{38}用户A有名为W1、W2、W3的3个私有文件，用户B有名为J1和J2的2个私有文件，这2个用户都要使用共享文件T。文件系统对所有用户提供按名存取的功能，为保证存取的正确性，文件系统应设置合理的目录结构，请画出该目录结构。
+\end{question}%
+\begin{question}{ose.p2.c08.application.039}{application}%
+\par\noindent\begin{minipage}[t]{.54\linewidth}\osq{39}某树形结构的文件系统如图2-8-2所示，其中矩形表示目录，圆圈表示文件，请回答是否可以进行以下操作。
+\par（1）在目录D中建立一个文件，取名为A？
+\par（2）将目录C改为A？
+\par（3）若E和G分别是两个用户的目录，则\osc{①}用户E要共享文件Q，应具备什么条件？如何操作？\osc{②}在某段时间内，用户G主要使用文件S和T。为了简化操作并提高速度，应如何处理？\osc{③}用户E要对文件I施加保护，不允许别人使用，能否实现？若能，则应如何实现？
+\end{minipage}\hfill\begin{minipage}[t]{.445\linewidth}\vspace{0pt}\input{pages/figures/p178-tree}\OSEFigure{2-8-2}{某树形结构的文件系统}\end{minipage}
+\end{question}%
+\OSESection{8.3}{参考答案与解析}
+\OSESection{8.3.1}{选择题}
+\begin{answer}{ose.p2.c08.choice.001}{choice}%
+\osans{1}{D}
+\osexpl 用户仅须向系统提供所需要访问的文件名称，就可以快速准确地找到指定文件在外存上的存储位置，这是文件系统向用户提供的最基本的服务。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.002}{choice}%
+\osans{2}{C}
+\osexpl 文件名中不能包含下列任何字符：\texttt{/\textbackslash:*?<>}。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.003}{choice}%
+\osans{3}{A}
+\osexpl 在FCB中，通常含有3类信息：基本信息、存取访问控制信息及使用信息。本题中，文件访问控制信息所被存储的合理位置是FCB。
+\end{answer}%

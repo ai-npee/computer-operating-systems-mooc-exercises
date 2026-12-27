@@ -1,0 +1,37 @@
+\OSEPage{226}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}
+由上图可知，共发生了3次缺页中断，依次淘汰的页为7，1，2。（3分）
+\par（2）按照LRU调度算法，当发生缺页中断时，将淘汰最近一段时间内最久没有访问的页面，具体过程如下图所示。
+\par
+{\centering\resizebox{.98\linewidth}{!}{\begin{tabular}{>{\columncolor{black!15}}c|c|c|c|c|c|c|c|c|c|c|c|c|c|c}\hline 页号&7&1&2&0&3&0&4&2&3&0&3&2&7&0\\\hline &7&1&2&0&3&0&4&2&3&0&3&2&7&0\\ 内存块&1&7&1&2&0&3&0&4&2&3&0&3&2&7\\ &2&2&7&1&2&2&3&0&4&2&2&0&3&2\\ &0&0&0&7&1&1&2&3&0&4&4&4&0&3\\ 淘汰页&&&&&7&&1&&&&&&4&\\\hline\end{tabular}}\par}
+由上图可知，共发生了3次缺页中断，依次淘汰的页为7、1、4。（3分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.application.005}{application}%
+\osq{5}\textbf{【答案解析及评分标准】}
+\par（1）FCFS调度算法会根据访问请求的先后次序，选择为先到的访问请求提供服务。
+\[
+ \text{FCFS调度算法：}\quad (70-45)+(68-45)+(68-28)+(90-28)=150.\quad\text{（3分）}
+\]
+\par（2）SCAN调度算法会将请求队列中沿磁臂前进方向最接近于磁头所在柱面的访问请求作为下一个服务对象，直到没有“更内”的服务时请求移动臂才会改变方向，并依次服务于此方向上的访问请求。
+\[
+ \text{SCAN调度算法：}\quad (70-68)+(68-45)+(45-28)+(90-28)=104.\quad\text{（3分）}
+\]
+\end{answer}%
+\oslevel{5}{五、程序设计题（共1题，每题10分，共10分）}
+\begin{answer}{ose.p4.m1.programming.001}{programming}%
+\textbf{【答案解析及评分标准】}A产品的数量不能比B产品的数量少$N$个以上，A产品的数量不能比B产品的数量多$M$个以上。设置两个信号量来控制A、B产品的存放数量，sa表示当前允许A产品比B产品多入库的数量，即在当前库存量和B产品不入库的情况下，还允许sa个A产品入库；sb表示当前允许B产品比A产品多入库的数量，即在当前库存量和A产品不入库的情况下，还允许sb个B产品入库。初始时，sa为$M-1$，sb为$N-1$，若往库中存入一个A产品，则允许存入B产品的数量增加1；若往库中存入一个B产品，则允许存入A产品的数量也增加1。
+\par\noindent\colorbox{black!11}{\begin{minipage}{.97\linewidth}\small\ttfamily
+semaphore mutex=1,sa=M-1,sb=N-1;（2分）\par
+\begin{tabular}{@{}p{.48\linewidth}p{.45\linewidth}@{}}
+void puta()\{ &void putb()\{\\
+\quad while(1)\{&\quad while(1)\{\\
+\qquad 取一个产品；&\qquad 取一个产品；\\
+\qquad wait(sa);&\qquad wait(sb);\\
+\qquad wait(mutex);&\qquad wait(mutex);\\
+\qquad 将产品存入库;&\qquad 将产品存入库;\\
+\qquad signal(mutex);&\qquad signal(mutex);\\
+\qquad signal(sb);&\qquad signal(sa);\\
+\quad\}&\quad\}\\
+\}（3分）&\}（3分）\end{tabular}\par
+main()\{\par\quad cobegin\{\par\qquad puta();\par\qquad putb();\par\quad\}\par\}（2分）\end{minipage}}
+\end{answer}%

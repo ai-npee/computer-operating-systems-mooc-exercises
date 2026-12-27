@@ -1,0 +1,18 @@
+\OSEPage{43}\fontsize{9.7bp}{14bp}\selectfont
+{\heiti\noindent 执行。设有虚地址访问序列2362H、1565H、25A5H，请问：\par
+（1）依次访问上述3个虚地址，各需要多少时间？给出计算过程。\par
+（2）基于上述访问序列，虚地址1565H的物理地址是多少？请说明理由。}
+\end{question}\begin{answer}{ose.p1.c06.application.021}{application}\OSEAnswer\par
+（1）页面大小为$4\,\mathrm{KB}=2^{12}\,\mathrm B$，故页内偏移量为12位，占虚地址的低12位，高4位为页号。虚地址2362H的页号为2，页内地址为362H。先访问快表（10\,ns），未命中；再去访问页表（100\,ns），获得对应的物理块号254H，其与页内地址362H拼接成物理地址254362H，同时将第2页的信息装入快表中；最后根据这个物理地址访问内存（100\,ns）。因此，访问到虚地址对应单元的数据总共需要
+\[10\,\mathrm{ns}+100\,\mathrm{ns}+100\,\mathrm{ns}=210\,\mathrm{ns}.\]
+同理，虚地址1565H的页号为1，页内地址为565H。先访问快表（10\,ns），未命中；访问页表（100\,ns），不在内存中，产生缺页中断，中断处理时间为$10^8$\,ns，然后返回产生缺页中断的指令处重新执行，并以此更新快表和页表；访问快表（10\,ns）便可得到对应的物理地址，根据物理地址访问内存（100\,ns）。总共需要
+\[10\,\mathrm{ns}+100\,\mathrm{ns}+10^8\,\mathrm{ns}+10\,\mathrm{ns}+100\,\mathrm{ns}\approx10^8\,\mathrm{ns}.\]
+同理，虚地址25A5H的页号为2，页内地址为5A5H。先访问快表（10\,ns），该页信息已装入快表，获得对应的物理块号254H，从而拼接成物理地址2545A5H，根据该地址访问数据（100\,ns）。总共需要110\,ns。\par
+（2）访问1565H时，产生缺页中断，在处理中断时，合法驻留集为2，内存已满，LRU页面置换算法将选择淘汰0号页，然后将101H号页框分配给1号页，这样便可得到页对应的物理块号101H，其与页内地址565H拼接成的物理地址为101565H。
+\end{answer}\OSEChapter{7}{输入/输出系统}
+\OSESection{7.1}{简答题参考答案}
+\begin{question}{ose.p1.c07.short.001}{short}\OSEQuestion{1}{试说明I/O系统的基本功能。}
+\end{question}\begin{answer}{ose.p1.c07.short.001}{short}\OSEAnswer I/O系统的基本功能主要包括：\OSEPoint{①}隐藏物理设备的细节；\OSEPoint{②}保证OS与设备无关；\OSEPoint{③}提高处理机和I/O设备的利用率；\OSEPoint{④}控制I/O设备；\OSEPoint{⑤}确保对设备的正确共享；\OSEPoint{⑥}处理错误。
+\end{answer}\begin{question}{ose.p1.c07.short.002}{short}\OSEQuestion{2}{I/O软件一般分为用户层软件、设备独立性软件、设备驱动程序和中断处理程序这4个层次，它们的基本功能分别是什么？请说明下列工作分别是在哪一层完成的？\par
+（1）向设备寄存器写命令。\par（2）检查用户是否有权使用设备。\par（3）将二进制整数转换成ASCII的格式打印。\par（4）缓冲管理。}
+\end{question}\begin{answer}{ose.p1.c07.short.002}{short}\OSEAnswer\par（1）向设备寄存器写命令是在设备驱动程序中完成的。

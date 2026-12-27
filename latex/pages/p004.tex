@@ -1,0 +1,20 @@
+\OSEPage{4}
+\fontsize{9.75bp}{14.45bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c01.short.012}{short}\OSEQuestion{12}{是什么原因使 OS 具有异步特征？}
+\end{question}\begin{answer}{ose.p1.c01.short.012}{short}\OSEAnswer 在多道程序环境下，允许多个进程并发执行。但由于资源等因素的限制，进程的执行通常并非“一气呵成”，而是以“走走停停”的方式进行。内存中的每个进程在何时执行、何时暂停、以怎样的速度向前推进，都是不可预知的。故而作业完成的先后次序与进入内存的先后次序并不完全一致，亦即进程是以异步方式运行的。但在有关进程控制及同步机制等的支持下，只要运行环境相同，作业经多次运行都会获得完全相同的结果，因而异步方式是允许的。因此，OS具有异步特征。
+\end{answer}\begin{question}{ose.p1.c01.short.013}{short}\OSEQuestion{13}{何谓 OS 内核？ OS 内核的主要功能是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.013}{short}\OSEAnswer 在现代OS理论中，一般将OS划分为若干层次，再将OS的不同功能分别设置在不同层次中。通常将一些与硬件紧密相关的模块（如中断处理程序等）、各种常用设备的驱动程序以及运行频率较高的模块（如时钟管理模块、进程调度模块和公用基本操作模块等）都安排在紧靠硬件的软件层次中，让它们常驻内存，进而形成了所谓的OS内核。\par
+OS内核的主要功能有：\OSEPoint{①}支撑功能，包括中断处理、时钟管理和原语操作等；\OSEPoint{②}资源管理功能，包括进程管理、存储器管理、设备管理等。
+\end{answer}\begin{question}{ose.p1.c01.short.014}{short}\OSEQuestion{14}{何谓原语？何谓原子操作？}
+\end{question}\begin{answer}{ose.p1.c01.short.014}{short}\OSEAnswer 原语，是指由若干条指令组成的，用于完成一定功能的一个过程。原子操作，是指一个操作中的所有动作要么全做，要么全不做，换言之，它是一个不可分割的基本单位。因此，原语在执行过程中是不允许被中断的。原子操作在内核态下执行，常驻内存。
+\end{answer}\begin{question}{ose.p1.c01.short.015}{short}\OSEQuestion{15}{简要描述处理机的双重工作模式。}
+\end{question}\begin{answer}{ose.p1.c01.short.015}{short}\OSEAnswer 一般地，处理机至少需要两种单独运行模式：用户态和内核态。\par
+（1）用户态也称为目态，计算机硬件可以通过一个模式位为1来表示它。当计算机系统执行用户程序时，系统处于用户态。\par
+（2）内核态也称为管态或系统态，计算机硬件可以通过一个模式位为0来表示它。每当OS能够控制计算机时，它就处于内核态。例如，当用户程序通过系统调用请求OS服务时，系统必须从用户态切换到内核态，以响应请求。
+\end{answer}\begin{question}{ose.p1.c01.short.016}{short}\OSEQuestion{16}{简述中断处理过程。}
+\end{question}\begin{answer}{ose.p1.c01.short.016}{short}\OSEAnswer 一旦CPU响应中断，系统就会开始进行中断处理。中断处理过程主要包括以下3步。\par
+（1）保护被中断进程的现场。为了在中断处理结束后能使进程正确地返回中断点，系统必须保存当前处理机状态字和程序计数器的值。\par
+（2）分析中断原因，转去执行相应的中断处理程序。在多个中断请求同时发生时，处理优先级最高的中断源所发出的中断请求。\par
+（3）恢复被中断进程的现场，CPU继续执行被中断的原进程。
+\end{answer}\begin{question}{ose.p1.c01.short.017}{short}\OSEQuestion{17}{处理机管理有哪些主要功能？它们的主要任务是什么？}
+\end{question}\begin{answer}{ose.p1.c01.short.017}{short}\OSEAnswer 处理机管理的主要功能有进程管理、进程同步、进程通信和处理机调度。各部分的主要任务为：\OSEPoint{①}进程管理，为作业创建进程，撤销已结束进程，控制进程在运行过程中的状态转换；\OSEPoint{②}进程同步，协调多个进程（含线程）的运行；\OSEPoint{③}进程通信，实现在相互合作的进程之间进行信息交换；\OSEPoint{④}处理机调度，包括作业调度和进程调度。作业调度是按照一定

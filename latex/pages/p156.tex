@@ -1,0 +1,37 @@
+\OSEPage{156}\OSERDense
+\noindent 位数相关，不会只受内存或外存容量的限制。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{4}{151}}{B}\OSERAnalysis 在虚拟存储管理系统中，应用程序应具备良好的局部性。程序的局部性包括时间局部性和空间局部性。时间局部性是指某条指令被执行不久后，该条指令可能还会被执行；空间局部性是指一旦某个存储单元被访问，在不久之后该存储单元附近的存储单元也将被访问。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{5}{151}}{C}\OSERAnalysis 虚拟存储管理系统是基于程序的局部性原理而实现的，即程序的时间局部性和空间局部性。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{6}{151}}{B}\OSERAnalysis 编译过程指编译程序将用户源代码编译成目标程序，在该过程中会形成逻辑地址。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{7}{151}}{C}\OSERAnalysis 把虚拟地址转换成物理地址，是硬件自动完成的。计算机硬件自动把地址空间的地址分为页号和页内相对地址，通过页号在页表中找到内存中的对应块号。内存的物理地址计算公式为：
+\[\text{内存的物理地址}=\text{块号}\times\text{页面大小}+\text{页内偏移地址}\text{。}\]
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{8}{151}}{D}\OSERAnalysis 在请求分页存储管理中，若所需页面不在内存中，则会引起页故障，即缺页中断。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{9}{151}}{D}\OSERAnalysis 缺页中断调入新页面，肯定要修改页表项和分配页框，因此Ⅰ、Ⅲ可能发生；同时内存中没有页面，需要从外存读入，会发生磁盘I/O，因此Ⅱ也可能发生。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{10}{151}}{B}\OSERAnalysis 用户进程访问内存时缺页会导致产生缺页中断。产生缺页中断时，系统可能会执行的操作是置换页面或分配内存。系统内没有越界的错误，因此不会进行越界错处理。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{11}{152}}{A}\OSERAnalysis 在具有对换功能的OS中，通常把外存分为文件区和对换区。前者用于存放文件，后者用于存放从内存换出的进程。“抖动”现象是指刚刚被换出的页很快又要被访问，又要换出其他页，而该页很快又要被访问，如此频繁地置换页面，以致CPU的大部分时间都花在了页面置换上。撤销部分进程可以减少所要用到的页面数，防止“抖动”。但是交换区大小和进程优先级都与“抖动”无关。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{12}{152}}{C}\OSERAnalysis 增大快表能提高快表的命中率，即减少访问内存的次数；让页表常驻内存能使CPU不用通过访问内存来找页表，加快了虚/实地址转换速度。而增大交换区则只是对内存的一种扩充，对虚/实地址转换并无影响。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.013}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{13}{152}}{D}\OSERAnalysis 状态位、访问字段和修改位都是请求分页存储管理方式下页表中设置的字段，不是基本分页存储管理方式下页表的表项。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.014}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{14}{152}}{C}\OSERAnalysis 在虚拟分页存储管理中，内存中的每一页都在外存上保留了一份副本，在置换页面时，为了节省系统开销和减少磁盘启动次数，若页面没有被修改过，则不用再将该页写回外存，否则必须将该页写回外存，以保证外存上永远是最新的副本。因此，使用“修改”标志来标志该页在调入内存后是否被修改过，从而决定是否将该页写回外存。
+\end{answer}%

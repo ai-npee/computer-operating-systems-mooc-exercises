@@ -1,0 +1,7 @@
+{\centering\begin{tikzpicture}[x=.40cm,y=.49cm,>=Stealth,font=\fontsize{8bp}{9bp}\selectfont]
+\newcommand{\oseEight}[1]{\draw(0,#1)rectangle(8,#1+.75);\foreach \i in {1,...,7}{\draw(\i,#1)--(\i,#1+.75);}}
+\draw(3.5,0)rectangle(4.5,.75);\draw[->](-.8,.38)--(3.5,.38)node[pos=.50,above]{9.6kbit/s};\draw[->](4.5,.38)--(7,.38)node[right]{1位缓冲};\node at(4,-.38){（a）1位缓冲};
+\oseEight{-2.00}\node at(4,-1.0){8位缓冲寄存器};\draw[->](-4.3,-1.62)--(0,-1.62)node[midway,above]{9.6kbit/s};\draw[->](8,-1.62)--(10.3,-1.62)node[right]{送内存};\node at(4,-2.36){（b）8位缓冲寄存器};
+\oseEight{-4.0}\oseEight{-5.50}\node at(4,-2.96){8位缓冲寄存器};\draw[->](-4.3,-3.62)--(0,-3.62)node[midway,above]{9.6kbit/s};
+\foreach \i in {.5,1.5,...,7.5}{\draw[->](\i,-4.0)--(\i,-4.75);}\draw[->](8,-5.12)--(10.3,-5.12)node[right]{送内存};\node at(4,-5.95){（c）2个8位缓冲寄存器};
+\end{tikzpicture}\par}

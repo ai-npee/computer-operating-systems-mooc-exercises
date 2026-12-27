@@ -1,0 +1,16 @@
+\OSEPage{54}\fontsize{9.75bp}{14.2bp}\selectfont
+\end{answer}\OSESection{8.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c08.application.018}{application}\OSEQuestion{18}{针对图1-8-2所示的文件系统目录结构，若C和D分别是两个用户的目录，则请问：\par
+（1）C用户在当前目录“/C”下欲共享文件f2，应具备什么条件？\par
+（2）若C用户需要经常访问文件，则其应如何操作才会更简单、更快捷？\par
+（3）若D用户不愿意别人访问其文件f3，则其应如何操作？}
+\end{question}\begin{answer}{ose.p1.c08.application.018}{application}\OSEAnswer\par
+（1）只有当C用户拥有对文件的访问权限时，才能共享文件f2，此时，通过绝对路径名“/D/H/f2”或相对路径名“$\cdots$/D/H/f2”即可访问文件f2。\par
+（2）如果C用户需要经常访问文件f4，则其可以在自己的工作目录下建立一个文件f4的链接文件Df4，以后他在工作目录“/C”下便可直接使用路径“Df4”来访问文件f4，操作更方便，速度更快。\par
+（3）D用户可以将文件f3的访问权限设置成只允许文件主访问，而不允许其他用户访问。
+\end{answer}\begin{question}{ose.p1.c08.application.019}{application}\OSEQuestion{19}{有一共享文件，它具有下列文件名：\par \allowbreak/usr/\allowbreak Wang/test/\allowbreak report、\penalty0\hskip0pt/usr/\allowbreak Zhang/report、\penalty0\hskip0pt/usr/\allowbreak Lee/report，\allowbreak 试填写图1-8-3中的A、B、C、D、E。}
+\noindent\begin{minipage}[t]{.53\linewidth}\centering\vspace{0pt}\input{pages/figures/p054-directory.tex}\par\OSEFigure{1-8-2}{文件系统目录结构}\end{minipage}\hfill
+\begin{minipage}[t]{.43\linewidth}\centering\vspace{0pt}\input{pages/figures/p054-sharing.tex}\par\OSEFigure{1-8-3}{文件共享示意}\end{minipage}\par
+\end{question}\begin{answer}{ose.p1.c08.application.019}{application}\OSEAnswer 根据题意可知A为根目录root；由图1-8-3可知，B为Zhang、Wang的上一级目录，根据目录路径可知访问Zhang和Wang都要经过usr目录，因此B为usr目录；根据路径\allowbreak/usr/\allowbreak Lee/report可知，C为Lee；D为Wang的子目录，由路径\allowbreak/usr/\allowbreak Wang/test/\allowbreak report可知，D为test；E为该树形目录的最后一级目录，根据题意可知E为report。
+\end{answer}\begin{question}{ose.p1.c08.application.020}{application}\OSEQuestion{20}{（考研真题）假设某系统的目录管理采用了索引节点方式。如果用户需要打开文件\allowbreak/usr/\allowbreak student/myproc.c，则请简要阐述目录检索的大致过程（假设根目录内容已经读入内存且该文件存在）。}
+\end{question}\begin{answer}{ose.p1.c08.application.020}{application}\OSEAnswer 目录检索的大致过程为：\OSEPoint{①}在根目录中查找usr目录项；\OSEPoint{②}找到usr目录项后，根据其索引节点编号，获得索引节点位置并将其内容读入内存（若不在内存），然后根据索引节点中的文件外存地址读入usr的内容；\OSEPoint{③}在usr中查找student目录项，获取索引节点并读入student的内容（过程类似于第\OSEPoint{②}步，若还有更深层次的目录，则中间目录也采用类似的方法）；\OSEPoint{④}在student中查找myproc.c目录项，获取其索引节点（过程类似于第\OSEPoint{②}步）。

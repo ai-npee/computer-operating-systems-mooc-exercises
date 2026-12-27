@@ -1,0 +1,52 @@
+\OSEPage{125}\OSERDense
+\begin{question}{ose.p2.c04.choice.011}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{11}{130}}{\OSENP 设与某资源相关联的信号量初值为3，当前值为1，若$M$表示该资源的可用个数，$N$表示等待资源的进程数，则$M$、$N$分别是\OSERBlank 。}
+\OSERFour{0、1}{1、0}{1、2}{2、0}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.012}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{12}{130}}{（名校考研真题，单项选择题，3分）若记录型信号量S的初值为3，则当前值为1时表示有\OSERBlank 个阻塞等待进程。}
+\noindent\hfill A．1\hfill B．2\hfill C．0\hfill D．1或者2\hfill E．3\hfill\null\par
+\end{question}%
+\begin{question}{ose.p2.c04.choice.013}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{13}{130}}{\OSEMP 在记录型信号量P操作的定义中，当信号量的值\OSERBlank 时，执行P操作的进程会变为阻塞状态。}
+\OSERFour{大于0}{小于0}{等于0}{小于或等于0}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.014}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{14}{131}}{（名校考研真题，单项选择题，1分）如果3个进程共享一个互斥段，每次最多允许2个进程进入该互斥段，则信号量的变化范围是\OSERBlank 。}
+\OSERTwo{2、1、0、$-1$}{3、2、1、0}{2、1、0、$-1$、$-2$}{1、0、$-1$、$-2$}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.015}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{15}{131}}{（名校考研真题，单项选择题，1分）若记录型信号量S的初值为3，则当前值为1时表示\OSERBlank 。}
+\OSERTwo{系统对应的阻塞等待队列存在1个进程}{系统对应的阻塞等待队列存在2个进程}{系统对应的阻塞等待队列存在0个进程}{系统现有可用资源1个}
+\noindent E．系统现有可用资源2个\hfill F．C和D\hspace{.35\linewidth}\par
+\end{question}%
+\begin{question}{ose.p2.c04.choice.016}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{16}{131}}{（名校考研真题，单项选择题，1分）若记录型信号量S的初值为17，当前值为$-17$，则表示有\OSERBlank 个等待进程。}
+\OSERFour{17}{34}{35}{18}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.017}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{17}{131}}{不需要信号量就能实现的功能是\OSERBlank 。}
+\OSERFour{进程同步}{进程互斥}{执行的前驱关系}{进程的并发执行}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.018}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{18}{131}}{（名校考研真题，单项选择题，1分）在生产者个数为11、消费者个数为8、缓冲区共享容量为9的生产者--消费者问题中，互斥使用缓冲区的信号量S的初值为\OSERBlank 。}
+\OSERFour{11}{8}{9}{1}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.019}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{19}{131}}{\OSENP 下列关于管程的叙述中，错误的是\OSERBlank 。}
+\OSERTwo{管程只能用于实现进程的互斥}{管程是有进程语言支持的进程同步机制}{任何时候只能有一个进程在管程中执行}{管程中定义的变量只能被管程内的过程访问}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.020}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{20}{131}}{\OSENP 若$x$是管程内的条件变量，则当进程执行x.wait()时，所做的工作是\OSERBlank 。}
+\OSERLong{实现对变量$x$的互斥访问}{唤醒一个在$x$上阻塞的进程}{根据$x$的值判断该进程是否进入阻塞状态}{阻塞该进程，并将其插入$x$的阻塞队列中}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.021}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{21}{131}}{\OSERBlank 是由关于共享资源的数据结构与一组针对该资源的操作过程所构成的软件模块。}
+\OSERFour{类程}{管程}{程序}{进程}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.022}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{22}{131}}{（名校考研真题，单项选择题，3分）\OSERBlank 是一个用于连接一个读进程和一个写进程以实现它们之间通信的共享文件。}
+\OSERFour{共享存储器}{管道}{PCB}{索引节点}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.023}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{23}{131}}{进程PA不断向管道写数据，进程PB从管道读数据并对其进行加工处理。如果采用P、V}

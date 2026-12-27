@@ -1,0 +1,37 @@
+\OSEPage{41}
+\fontsize{9.75bp}{14.3bp}\selectfont
+\noindent 序2每访问两个数组元素就会产生1次缺页中断，整个执行过程会发生5000次缺页。\par
+（3）若每页只能存放100个整数，则每页仅能存放一行数组元素，同理可以计算出：程序1在执行过程中产生100次缺页；程序2在执行过程中产生10\,000次缺页。\par
+（4）以上结果说明：缺页的次数与内存中数据存放的方式及程序执行的顺序有很大关系。同时说明：当缺页中断次数不多时，减小页面大小影响并不大；但当缺页中断次数很多时，减小页面大小会带来很严重的影响。
+\end{answer}\OSESection{6.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c06.application.018}{application}\OSEQuestion{18}{（考研真题）有一个请求分页式虚拟存储器系统，分配给某进程3个物理块，开始时内存中预装入第1,2,3个页面，该进程的页面访问序列为1，2，4，2，6，2，1，5，6，1。\par
+（1）若采用 OPT（optimal，最佳）页面置换算法，则访问过程发生的缺页率为多少？\par
+（2）若采用 LRU 页面置换算法，则访问过程中的缺页率为多少？}
+\end{question}\begin{answer}{ose.p1.c06.application.018}{application}\OSEAnswer\par
+（1）采用OPT页面置换算法时，因为内存中预装入了前3个页面，所以前3个页面不发生缺页。访问过程中发生了2次缺页，缺页率$f=\dfrac{2}{10}\times100\%=20\%$。页面置换走向如图1-6-1所示。\par
+{\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.03}\begin{tabular}{|c|*{10}{c|}}\hline
+访问串&1&2&4&2&6&2&1&5&6&1\\\hline
+\multirow{3}{*}{内存}&1&1&1&1&1&1&1&1&1&1\\\cline{2-11}
+&&2&2&2&2&2&2&5&5&5\\\cline{2-11}
+&&&4&4&6&6&6&6&6&6\\\hline
+缺页&&&&&$\surd$&&&$\surd$&&\\\hline
+\end{tabular}\par}
+\OSEFigure{1-6-1}{采用OPT页面置换算法时的页面置换走向}
+（2）采用LRU页面置换算法时，访问过程中发生了4次缺页，缺页率$f=\dfrac{4}{10}\times100\%=40\%$。页面置换走向如图1-6-2所示。\par
+{\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.03}\begin{tabular}{|c|*{10}{c|}}\hline
+访问串&1&2&4&2&6&2&1&5&6&1\\\hline
+\multirow{3}{*}{内存}&1&1&1&1&6&6&6&5&5&5\\\cline{2-11}
+&&2&2&2&2&2&2&2&6&6\\\cline{2-11}
+&&&4&4&4&4&1&1&1&1\\\hline
+缺页&&&&&$\surd$&&$\surd$&$\surd$&$\surd$&\\\hline
+\end{tabular}\par}
+\OSEFigure{1-6-2}{采用LRU页面置换算法时的页面置换走向}
+\end{answer}\begin{question}{ose.p1.c06.application.019}{application}\OSEQuestion{19}{进程已分配到4个块，如表1-6-3所示（页号为十进制，从0开始编号）。当进程访问第4页时，产生缺页中断，请分别用 FIFO（first in first out，先进先出）页面置换算法和 LRU 页面置换算法决定缺页中断处理程序选择换出的页面。}
+\OSETable{1-6-3}{页表}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{5}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}块号&页号&装入时间&最近访问时间&访问位&修改位\\\hline
+2&0&60&161&0&1\\\hline
+1&1&130&160&0&0\\\hline
+0&2&26&162&1&0\\\hline
+3&3&20&163&1&1\\\hline
+\end{tabularx}\par}

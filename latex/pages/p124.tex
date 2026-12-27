@@ -1,0 +1,50 @@
+\OSEPage{124}\OSERDense
+\OSERR{B．不能保证进程互斥地进入临界区，不会出现“饥饿”现象}
+\OSERR{C．能保证进程互斥地进入临界区，会出现“饥饿”现象}
+\OSERR{D．能保证进程互斥地进入临界区，不会出现“饥饿”现象}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.005}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{5}{130}}{\OSENP 进程P1和进程P2均包含并发执行的线程，部分伪代码描述如下：}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}//进程 P1：&//进程 P2：\\
+\rowcolor{black!13}int x=0;&int x=0;\\
+\rowcolor{black!13}Thread1( )&Thread3( )\\
+\rowcolor{black!13}\{&\{\\
+\rowcolor{black!13}\quad int a;&\quad int a;\\
+\rowcolor{black!13}\quad a=1;&\quad a=x;\\
+\rowcolor{black!13}\quad x+=1;&\quad x+=3;\\
+\rowcolor{black!13}\}&\}\\
+\rowcolor{black!13}Thread2( )&Thread4( )\\
+\rowcolor{black!13}\{&\{\\
+\rowcolor{black!13}\quad int a;&\quad int b;\\
+\rowcolor{black!13}\quad a=2;&\quad b=x;\\
+\rowcolor{black!13}\quad x+=2;&\quad x+=4;\\
+\rowcolor{black!13}\}&\}\\
+\end{tabularx}\par}
+\OSERR{下列选项中，必须要互斥执行的操作是\OSERBlank 。}
+\OSERFour{$a=1$与$a=2$}{$a=x$与$b=x$}{$x\mathrel{+}=1$与$x\mathrel{+}=2$}{$x\mathrel{+}=1$与$x\mathrel{+}=3$}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.006}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{6}{130}}{（名校考研真题，单项选择题，3分）关于临界区，正确的说法是\OSERBlank 。}
+\OSERLong{访问不同临界资源的两个进程不要求必须互斥地进入临界区}{临界区是包含临界资源的一段数据区}{临界区是一种用于进程同步的机制}{临界区是访问临界资源的一个进程或线程}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.007}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{7}{130}}{（名校考研真题，单项选择题，1分）临界区是指并发进程中访问共享变量的\OSERBlank 段。}
+\OSERFour{信息管理}{信息存储}{数据}{程序}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.008}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{8}{130}}{\OSENP 在下列同步机制中，可以实现让权等待的是\OSERBlank 。}
+\OSERFour{Peterson方法}{Swap指令}{信号量机制}{Test-and-Set指令}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.009}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{9}{130}}{\OSENP 下列准则中实现临界区互斥机制所必须遵循的是\OSERBlank 。}
+\OSERR{Ⅰ．两个进程不能同时进入临界区}
+\OSERR{Ⅱ．允许进程访问空闲的临界资源}
+\OSERR{Ⅲ．进程等待进入临界区的时间是有限的}
+\OSERR{Ⅳ．不能进入临界区且处于执行状态的进程立即放弃CPU}
+\OSERFour{Ⅰ、Ⅳ}{Ⅱ、Ⅲ}{Ⅰ、Ⅱ、Ⅲ}{Ⅰ、Ⅲ、Ⅳ}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.010}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{10}{130}}{下列\OSERBlank 准则不是同步机制所应遵循的准则。}
+\OSERFour{让权等待}{空闲让进}{忙则等待}{无限等待}
+\end{question}%

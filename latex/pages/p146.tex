@@ -1,0 +1,32 @@
+\OSEPage{146}\OSERDense
+\begin{answer}{ose.p2.c05.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{8}{140}}{D}\OSERAnalysis 快速适应算法是一种基于索引搜索的动态分区分配算法。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{9}{140}}{B}\OSERAnalysis 初始内存容量为55MB（空闲空间），分配过程为：\OSEPoint{①}分配15MB以后还有$55\text{MB}-15\text{MB}=40\text{MB}$；\OSEPoint{②}分配30MB以后还有$40\text{MB}-30\text{MB}=10\text{MB}$；\OSEPoint{③}释放15MB以后有2个空闲分区15MB和10MB；\OSEPoint{④}分配8MB，由于采用最佳分配算法，故应选择10MB空闲分区进行分配，$10\text{MB}-8\text{MB}=2\text{MB}$，因此空闲分区为15MB和2MB；\OSEPoint{⑤}分配6MB，空闲分区为$15\text{MB}-6\text{MB}=9\text{MB}$和2MB，所以B正确。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{10}{140}}{B}\OSERAnalysis 回收起始地址为60K、大小为140KB的分区后，令其与起始地址为20K和起始地址为200K的这2个分区合并成一个起始地址为20K、大小为380KB的分区，重新排序后其会移至最后。因此，第1个分区的起始地址和大小就会变为500K和80KB。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{11}{141}}{D}\OSERAnalysis A中，既没有上邻空闲分区，也没有下邻空闲分区，因此系统回收的时候要增加1个空闲分区。B中，回收的分区无上邻空闲分区，但是有下邻空闲分区，将回收分区合并到下邻分区中，因此要修改空闲分区的起始地址为回收分区地址，大小为空闲分区之和，空闲分区数目不变。C中，回收分区有上邻空闲分区，但无下邻空闲分区，那么上邻空闲分区的起始地址不变，新的分区大小是上邻空闲分区和回收分区大小之和，空闲分区数目没有发生变化。D中，回收分区有上、下邻空闲分区，回收该分区时，将上、下邻空闲分区和回收分区合并在一起，起始地址为上邻空闲分区的起始地址，大小为3个分区之和。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{12}{141}}{B}\OSERAnalysis 当进程运行完毕并释放内存时，系统根据回收分区的起始地址，从空闲分区链中找到相应的插入点，此时可能出现以下4种情况之一：
+\OSERR{\OSEPoint{①}回收分区与插入点的前一个分区F1相邻接，这就是B选项，只须修改前一个分区表项的大小，把回收分区的大小加进去即可；}
+\OSERR{\OSEPoint{②}回收分区与插入点的后一个分区F2相邻接，此种方案我们认为也须修改分区表项的起始地址（如果回收分区处于低地址的话），并修改表项的大小；}
+\OSERR{\OSEPoint{③}回收分区同时与插入点的前、后两个分区相邻接，对应D选项；}
+\OSERR{\OSEPoint{④}回收分区既不与F1邻接，又不与F2邻接，这时需要新建表项，对应A选项。}
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.013}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{13}{141}}{A}\OSERAnalysis 为了解决碎片问题，首先采用紧凑技术移动内存中的所有作业，使它们相邻；然后采用动态重定位方法实现作业移动后内存地址的重定位，因此动态重定位用于解决碎片问题。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.014}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{14}{141}}{B}\OSERAnalysis 分页存储管理方式将内存分成大小相等的若干块，可能最后一个页面的大小不足1页，但也要分配一个物理块，此时出现的碎片称为内部碎片。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.015}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{15}{141}}{C}\OSERAnalysis 存储保护可采用两种方法实现：\OSEPoint{①}在CPU中设置一对上限和下限寄存器，存放用户作业在内存中的上限和下限地址，并判断每个地址有无越界；\OSEPoint{②}采用重定位寄存器和界地址寄存器来实现存储保护。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.016}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{16}{141}}{A}\OSERAnalysis 逻辑地址0，对应的页号为0，查页表可知块号为2，物理地址为$2\times4\mathrm K=8\mathrm K=8192$。
+\end{answer}%

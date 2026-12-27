@@ -1,0 +1,17 @@
+\OSEPage{13}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\noindent 享由内核分配给进程的CPU执行时间。因此，在相同条件下，内核支持线程通常会得到比用户级线程更多的CPU执行时间。\OSEPoint{④}切换速度。用户级线程的切换通常发生在一个应用程序的各线程之间，由于无须陷入内核，而且切换的规则也相当简单，因此切换速度比内核支持线程至少快一个数量级。\OSEPoint{⑤}系统调用。在典型的OS中，许多系统调用都会引起阻塞。当一个用户级线程执行这些系统调用时，被阻塞的是整个进程；而当一个内核支持线程执行这些系统调用时，则仅阻塞这一线程，但仍可调度其所属进程的其他线程执行。
+\end{answer}\begin{question}{ose.p1.c02.short.020}{short}\OSEQuestion{20}{试说明用户级线程和内核支持线程的实现方法。}
+\end{question}\begin{answer}{ose.p1.c02.short.020}{short}\OSEAnswer 本题分步解答如下。\par
+（1）用户级线程在用户空间中实现，运行在“运行时系统”与“内核控制线程”的中间系统上。“运行时系统”用于管理和控制线程函数的集合。“内核控制线程”可通过系统调用获得内核提供的服务，将轻型进程（light weight process，LWP）作为中间系统。\par
+（2）在设置了内核支持线程的OS中，系统在创建新进程时，会为其分配一个任务数据区（per task data area，PTDA），其中包括若干个TCB空间。创建一个线程，分配一个TCB，将线程的有关信息写入TCB，并为线程分配必要的资源。当任务数据区中的TCB用完而进程又有新线程时，只要所创建的线程数目未超过系统允许值，系统即可再为之分配新的TCB。在撤销一个线程时，也应回收该线程的所有资源和TCB。
+\end{answer}\OSESection{2.2}{综合应用题参考答案}
+\begin{question}{ose.p1.c02.application.021}{application}\OSEQuestion{21}{试从调度、并发、拥有资源和系统开销这4个方面比较传统进程和线程。}
+\end{question}\begin{answer}{ose.p1.c02.application.021}{application}\OSEAnswer 传统进程与线程的比较如表1-2-1所示。
+\OSETable{1-2-1}{传统进程与线程的比较}
+{\fontsize{8.25bp}{12bp}\selectfont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{2.1em}|>{\raggedright\arraybackslash}m{.175\linewidth}|>{\raggedright\arraybackslash}m{.158\linewidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X@{}}
+\hline\rowcolor{black!13} & 调度 & 并发 & 拥有资源 & 系统开销\\\hline
+线程 & 线程是OS中调度和分派的基本单位，具有唯一的标识符和TCB & 同一进程的多个线程可在一个/多个处理机上并发执行 & 同一进程的所有线程共享但不拥有进程的状态和资源，且驻留在进程的同一个内存地址空间中，可以访问相同的数据，通信和同步的实现也十分方便 & 作为系统调度和分派的基本单位，线程会被频繁地调度和切换；同一进程中的多线程共享同一地址空间，这能使线程实现快速切换\\\hline
+传统进程 & 传统进程具有独立的虚地址空间；以传统进程为单位进行任务调度时，系统必须切换地址空间，且切换时间长 & 许多“多任务OS”会限制用户拥有的最大进程数目，该数目对于许多并发应用来说是不够的 & 传统进程是系统中资源分配和保护的基本单位，也是系统调度的独立单位；每个传统进程都能以各自独立的速度在CPU上运行 & 对多个传统进程进行管理（如创建、调度、终止等）时，系统开销大，如在为了响应客户请求而须建立一个新的服务进程的服务器应用过程中，创建开销大\\\hline
+\end{tabularx}\par}

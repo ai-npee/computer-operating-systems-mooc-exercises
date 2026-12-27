@@ -1,0 +1,38 @@
+\OSEPage{192}\input{pages/cn6-layout}\osesixstart
+\noindent I/O性能。在一个磁盘上设置多个分区，不能改善磁盘的I/O性能。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.026}{choice}%
+\osans{26}{D}
+\osexpl 提前读是指在读当前盘块的同时，将下一个可能要访问的盘块中的数据也读入缓冲区，当下一次要读该盘块中的数据时，可以直接从缓冲区中取出数据，这样提高了文件访问速度。为文件分配连续的簇可以优化物理块的分布，避免磁头在磁道间移动，进而提高了文件访问速度。
+\par 延迟写是指不立即将写数据写回磁盘，而是先将其写入缓冲区，当缓冲区需要再次被分配出去时才将其写回磁盘，这样减少了访问磁盘的次数，提高了文件访问速度。采用磁盘高速缓存将常用的文件存储在高速缓存中，节省了重复查找时间，从而提高了文件访问速度。
+\end{answer}%
+\OSESection{9.3.2}{填空题}
+\begin{answer}{ose.p2.c09.fill.027}{fill}%
+\osans{27}{块}
+\osexpl OS为文件分配磁盘空间是以块为基本单位进行的，而不是字节。
+\end{answer}%
+\begin{answer}{ose.p2.c09.fill.028}{fill}%
+\osans{28}{块}
+\osexpl 磁带和磁盘都是块设备，是以块为基本单位与内存进行信息交换的。
+\end{answer}%
+\begin{answer}{ose.p2.c09.fill.029}{fill}%
+\osans{29}{FCB；无结构；有结构；文件组织方式；连续}
+\osexpl FCB是OS为文件设置的用于描述和控制文件的数据结构。它记录了文件的属性信息，包括基本信息、存取访问控制信息及使用信息。文件的逻辑结构包含有结构和无结构两种。文件信息在存储介质上的组织方式称为文件的组织方式（物理结构），是逻辑文件在物理存储空间中的存放方法和组织关系。将一个文件中逻辑上连续的信息存放到存储介质的依次相邻的块上的连续组织方式，支持顺序存取和随机存取；顺序存取速度快，但不支持动态增长。
+\end{answer}%
+\begin{answer}{ose.p2.c09.fill.030}{fill}%
+\osans{30}{链接组织；索引组织}
+\osexpl 文件逻辑块映射到磁盘物理块通常采用连续组织、链接组织和索引组织。其中链接组织又分为隐式链接组织和显式链接组织；索引组织又分为单级索引组织、多级索引组织和混合索引组织。
+\end{answer}%
+\begin{answer}{ose.p2.c09.fill.031}{fill}%
+\osans{31}{64MB}
+\osexpl 每个盘块中最多包含$\frac{1\mathrm{KB}}{4\mathrm B}=256$个索引项，因此在两级索引组织方式下单个文件的最大长度为$256\times256\times1\mathrm{KB}=64\mathrm{MB}$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.fill.032}{fill}%
+\osans{32}{5，1}
+\osexpl 行号$=$盘块号$\operatorname{DIV}$列数，$177\operatorname{DIV}35=5$；\par\indent 列号$=$盘块号$\operatorname{MOD}$列数$-1$，$177\operatorname{MOD}35-1=1$。因此行列数为（5，1）。
+\end{answer}%
+\OSESection{9.3.3}{简答题}
+\begin{answer}{ose.p2.c09.short.033}{short}%
+\osans{33}{连续组织、链接组织、索引组织和混合索引这几种组织方式在外存利用率和提高文件访问速度等方面的对比分析如表2-9-2所示。}
+\OSETable{2-9-2}{几种组织方式对比分析表}
+{\centering\small\begin{tabularx}{\linewidth}{p{4.5em}|p{6.7em}|X|X}\hline\rowcolor{black!15}&访问第$n$个记录&优点&缺点\\\hline 连续组织&访问磁盘1次&顺序存取速度快，当文件是定长时，可以根据文件起始地址及记录长度进行随机访问&文件存储要求连续的存储空间，会产生存储碎片，也不利于文件的动态扩充\\\hline\end{tabularx}\par}

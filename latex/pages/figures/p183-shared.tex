@@ -1,0 +1,6 @@
+{\centering\begin{tikzpicture}[x=.54cm,y=.54cm,>=Stealth,font=\fontsize{8bp}{9bp}\selectfont]
+\foreach \i/\t in {0/A,1/B,2/{$\cdots$}}{\draw(\i,0)rectangle(\i+1,.65);\node at(\i+.5,.325){\t};}\node[left]at(0,.33){主文件目录};
+\foreach \i/\t in {-2/W1,-1/W2,0/W3,1/{$\cdots$},2/T,4/T,5/J1,6/J2,7/{$\cdots$}}{\draw(\i,-1.28)rectangle(\i+1,-.63);\node at(\i+.5,-.95){\t};}
+\node[left]at(-2,-.95){文件};\draw[->](.5,0)--(-.38,-.63);\draw[->](1.5,0)--(4.55,-.63);
+\foreach \x in {-1.55,-.53,.46,4.47,6.49}{\draw(\x,-2.10)circle(.23);\draw[->](\x,-1.28)--(\x,-1.87);}\draw[->](2.5,-1.28)--(4.24,-2.02);
+\end{tikzpicture}\par}

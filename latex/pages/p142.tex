@@ -1,0 +1,46 @@
+\OSEPage{142}\OSERDense
+\par{\centering\begin{tabular}{|c|c|c|}\hline 页目录号&页号&页内偏移量\\\hline\end{tabular}\par}
+\OSERR{逻辑地址空间大小为$2^{16}$页，则表示整个逻辑地址空间的页目录表中所包含的表项个数至少是\OSERBlank 。}
+\OSERFour{64}{128}{256}{512}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.018}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{18}{147}}{\OSENP 某计算机内存按字节编址，采用二级分页存储管理方式，地址结构为：}
+\par{\centering\begin{tabular}{|c|c|c|}\hline 页目录号（10位）&页号（10位）&页内偏移（12位）\\\hline\end{tabular}\par}
+\OSERR{虚拟地址2050 1225H对应的页目录号和页号分别是\OSERBlank 。}
+\OSERTwo{081H、101H}{081H、401H}{201H、101H}{201H、401H}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.019}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{19}{147}}{\OSENP 下列选项中，属于多级页表的优点的是\OSERBlank 。}
+\OSERTwo{加快地址转换速度}{减少缺页中断次数}{减少页表项所占字节数}{减小页表所占的连续内存空间}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.020}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{20}{147}}{\OSEMP 在分段管理中，\OSERBlank 。}
+\OSERLong{以段为单位进行分配，每个段都是一个连续存储区}{段与段之间必定不连续}{段与段之间必定连续}{每个段都是等长的}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.021}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{21}{147}}{\OSENP 针对一个分段存储管理系统，若其地址长度为32位，其中段号占8位，则段长最大是\OSERBlank 。}
+\OSERFour{$2^8$B}{$2^{16}$B}{$2^{24}$B}{$2^{32}$B}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.022}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{22}{147}}{（名校考研真题，单项选择题，1分）在分段存储管理系统中，碎片处理问题可采用\OSERBlank 进行解决。}
+\OSERFour{拼接技术}{SPOOLing技术}{覆盖技术}{对换技术}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.023}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{23}{147}}{\OSENP 某进程的段表内容如\OSEToPage{142}{表2-5-3}所示。}
+\OSETable{2-5-3}{段表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}段号&段长&内存起始地址&权限&状态\\\hline
+0&100&6000&只读&在内存\\\hline
+1&200&—&读/写&不在内存\\\hline
+2&300&4000&读/写&在内存\\\hline
+\end{tabularx}\par}
+\OSERR{当访问段号为2、段内地址为400的逻辑地址时，地址转换的结果是\OSERBlank 。}
+\OSERTwo{段缺失异常}{得到内存地址4400}{越权异常}{越界异常}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.024}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{24}{147}}{（名校考研真题，单项选择题，1分）采用\OSERBlank 不会产生内部碎片。}
+\OSERTwo{分页存储管理}{分段存储管理}{随机存储管理}{段页式存储管理}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.025}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{25}{147}}{\OSEMP 在内存管理中，内存利用率高且保护和共享容易的是\OSERBlank 方式。}
+\OSERFour{分区存储管理}{分页存储管理}{分段存储管理}{段页式存储管理}
+\end{question}%

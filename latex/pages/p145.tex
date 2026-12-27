@@ -1,0 +1,34 @@
+\OSEPage{145}\OSERDense
+\OSETable{2-5-5}{页表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}虚页号&有效位&访问位&修改位&块号\\\hline
+0&1&1&0&4\\\hline
+1&1&1&1&7\\\hline
+2&0&0&0&—\\\hline
+3&1&0&0&2\\\hline
+4&0&0&0&—\\\hline
+5&1&0&1&0\\\hline
+\end{tabularx}\par}
+\end{question}%
+\OSESection{5.3}{参考答案与解析}
+\OSERSub{5.3.1}{选择题}
+\begin{answer}{ose.p2.c05.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{1}{140}}{A}\OSERAnalysis 静态链接是指在程序运行之前，先将各目标模块及它们所需的库函数链接成一个完整的装入模块，以后不再拆开。装入时动态链接是指将用户源程序编译后所得到的一组目标模块，在装入内存时，采用边装入边链接的链接方式。运行时动态链接是指在程序执行过程中，当需要用到某目标模块时，再对其进行链接。可重定位链接是指在多道程序环境下，根据内存的当前情况，将装入模块装入内存的适当位置。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{2}{140}}{A}\OSERAnalysis 链接程序将编译后形成的目标模块和所需的库函数链接在一起，组成装入模块，再由装入程序将装入模块装入内存。在进行程序链接时，应完成对相对地址的修改和外部调用符号到相对地址的转换。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{3}{140}}{C}\OSERAnalysis 地址重定位功能是指将用户程序的相对地址（逻辑地址）转换为绝对地址（物理地址）。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{4}{140}}{B}\OSERAnalysis 对换是指把内存中暂时不能运行的进程或者暂时不用的程序和数据调出到外存，以腾出足够的内存空间，再把已具备运行条件的进程或进程所需要的程序和数据调入内存。对换是提高内存利用率的有效措施。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{5}{140}}{A}\OSERAnalysis 分区分配存储管理方式的保护措施是设置界地址寄存器。每个进程都有自己独立的进程空间，如果一个进程在运行时所产生的地址在其地址空间之外，则发生地址越界。当程序要访问某个内存单元时，由硬件检查是否允许，如果允许则执行，否则产生地址越界中断，由OS进行相应处理。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{6}{140}}{B}\OSERAnalysis 在多道程序系统中，内存中既有OS，又有许多用户程序，为使系统正常运行，避免内存中各程序相互干扰，必须从防止地址越界和防止操作越权这两个方面对内存中的程序和数据进行保护。
+\end{answer}%
+\begin{answer}{ose.p2.c05.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{5}{7}{140}}{A}\OSERAnalysis 分区分配方式属于连续分配管理方式，分为固定分区分配和动态分区分配，这两种分区分配方式都会为每个作业分配地址连续的内存单元。
+\end{answer}%

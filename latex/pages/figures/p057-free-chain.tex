@@ -1,0 +1,19 @@
+\newcommand{\OSEFreeChain}[1]{\begin{tikzpicture}[x=7.8mm,y=4.45mm,font=\fontsize{7.2bp}{8bp}\selectfont,>=latex]
+\def\state{#1}\def\rel{release}\def\ini{initial}
+\foreach \i/\v in {0/S.free,1/{free[0]},2/{free[1]},3/$\vdots$,4/{free[96]},5/{free[97]},6/{free[98]},7/{free[99]}}{\node[left] at (-.05,-\i-.5){\v};}
+\ifx\state\rel
+\foreach \i/\v in {0/2,1/135,2/192,3/{},4/{},5/{},6/{},7/{}}{\draw(0,-\i)rectangle(1.15,-\i-1);\node at(.575,-\i-.5){\v};}
+\draw[->](1.15,-1.5)--(1.9,-1.5)|-(2.7,-.5);\draw[->](1.15,-2.5)--(1.9,-2.5)--(1.9,-3.45);\draw(1.45,-3.45)rectangle(2.35,-4.1);\node[below]at(1.9,-4.1){192\#};
+\begin{scope}[xshift=21.06mm]
+\foreach \i/\v in {0/100,1/34,2/35,3/$\vdots$,4/70,5/75,6/98,7/181}{\draw(0,-\i)rectangle(1.15,-\i-1);\node at(.575,-\i-.5){\v};}
+\node[below]at(.575,-8){135\#};
+\else\begin{scope}
+\ifx\state\ini\def\countv{99}\def\lastv{98}\else\def\countv{98}\def\lastv{}\fi
+\foreach \i/\v in {0/\countv,1/34,2/35,3/$\vdots$,4/70,5/75,6/\lastv,7/{}}{\draw(0,-\i)rectangle(1.15,-\i-1);\node at(.575,-\i-.5){\v};}
+\fi
+\draw[->](1.15,-1.5)--(3.09,-1.5)|-(4.9,0);
+\foreach \i/\v in {0/55,1/62,2/143,3/$\vdots$,4/85,5/87}{\draw(4.9,-\i)rectangle(6.05,-\i-1);\node at(5.475,-\i-.5){\v};}
+\node[below]at(5.475,-6){34\#};
+\def\osero{request}\ifx\state\rel\def\rows{2/35,4/70,5/75,6/98,7/181}\else\ifx\state\osero\def\rows{2/35,4/70,5/75}\else\def\rows{2/35,4/70,5/75,6/98}\fi\fi
+\foreach \i/\v in \rows{\draw[->](1.15,-\i-.5)--(2.05,-\i-.5);\draw(2.05,-\i)rectangle(3.16,-\i-1);\node[right]at(3.16,-\i-.5){\v\#};}
+\end{scope}\end{tikzpicture}}

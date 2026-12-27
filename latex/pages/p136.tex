@@ -1,0 +1,52 @@
+\OSEPage{136}\OSERDense\par
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}\quad \{wait(d); wait(e);P5; signal(r);\}\\
+\rowcolor{black!13}\quad \{wait(f);P6;\}\\
+\rowcolor{black!13}coend\\
+\rowcolor{black!13}\}\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.038}{application}%
+\OSERA{\OSEPairNumber{a}{4}{38}{128}}{题目原型为读者--写者问题。}
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}semaphore mutex=1,empty=N,mailcount=0;&\\
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}\quad Sender( )\{&//发邮件\\
+\rowcolor{black!13}\quad do\{&\\
+\rowcolor{black!13}\quad \quad wait(empty);&//给Alice发邮件之前先看信箱是否已满，如果满了就得等\\
+\rowcolor{black!13}\quad \quad wait(mutex);&//等信号量，每个时刻最多只能有一个人操作信箱\\
+\rowcolor{black!13}\quad \quad 写邮件；&\\
+\rowcolor{black!13}\quad \quad signal(mutex);&//释放互斥信号\\
+\rowcolor{black!13}\quad \quad signal(mailcount);&//来邮件后，Alice的信箱里多一封邮件\\
+\rowcolor{black!13}\quad \quad \}while(TRUE);&\\
+\rowcolor{black!13}\quad \}&\\
+\rowcolor{black!13}\quad Reader( )\{&//读邮件\\
+\rowcolor{black!13}\quad do\{&\\
+\rowcolor{black!13}\quad \quad wait(mailcount);&//若有邮件，则申请互斥信号量，并去读邮件\\
+\rowcolor{black!13}\quad \quad wait(mutex);&//申请互斥信号量\\
+\rowcolor{black!13}\quad \quad 读邮件；&\\
+\rowcolor{black!13}\quad \quad signal(empty);&\\
+\rowcolor{black!13}\quad \quad signal(mutex);&\\
+\rowcolor{black!13}\quad \quad \}while(TRUE);&\\
+\rowcolor{black!13}\quad \}&\\
+\rowcolor{black!13}coend&\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.039}{application}%
+\OSERA{\OSEPairNumber{a}{4}{39}{128}}{本题分步解答如下。}
+\OSERR{（1）当进程P1执行了wait(M1)，再执行wait(M2)未成功的情况下，若进程P2成功执行了wait(M2)操作，则会出现P1因等待M2而阻塞，P2因等待M1而阻塞的情况，进而引发死锁。}
+\OSERR{（2）解除死锁的方法之一：先让两个进程去争抢M1，抢到M1的进程才让它抢M2。这样保证了P1、P2两个进程不论谁先抢到M1，都可以得到M2而顺利运行。}
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}semaphore M1=1, M2=1;&\\
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}\quad P1( )\{&\quad P2( )\{\\
+\rowcolor{black!13}\quad \quad wait (M1);&\quad \quad wait(M1);\\
+\rowcolor{black!13}\quad \quad acess R1;&\quad \quad wait(M2);\\
+\rowcolor{black!13}\quad \quad wait(M2);&\quad \quad access R2;\\
+\rowcolor{black!13}\quad \quad access R1 and R2;&\quad \quad access R1;\\
+\rowcolor{black!13}\quad \quad signal(M1);&\quad \quad signal(M1);\\
+\rowcolor{black!13}\quad \quad signal(M2);&\quad \quad signal(M2);\\
+\rowcolor{black!13}\quad \}\tikz[baseline,overlay,>=stealth]{\draw[->,line width=.35pt](1mm,0) .. controls (15mm,-.5mm) and (34mm,1.5mm) .. (39mm,13mm);}&\quad \}\\
+\rowcolor{black!13}&coend\\
+\end{tabularx}\par}
+\end{answer}%

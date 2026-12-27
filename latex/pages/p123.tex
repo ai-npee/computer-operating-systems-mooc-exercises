@@ -1,0 +1,45 @@
+\OSEPage{123}\OSERDense
+\OSESection{4.2}{拓展习题}
+\OSERSub{4.2.1}{选择题}
+\begin{question}{ose.p2.c04.choice.001}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{1}{129}}{\OSENP 属于同一进程的两个线程Thread1和Thread2并发执行，共享初值为0的全局变量$x$。Thread1和Thread2实现对全局变量$x$加1的机器代码描述如下。}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}Thread1( )&Thread2( )\\
+\rowcolor{black!13}mov R1, x\qquad //$(x)\to \mathrm R_1$&mov R2, x\qquad //$(x)\to \mathrm R_2$\\
+\rowcolor{black!13}inc R1\qquad //$(\mathrm R_1)+1\to\mathrm R_1$&inc R2\qquad //$(\mathrm R_2)+1\to\mathrm R_2$\\
+\rowcolor{black!13}mov x, R1\qquad //$(\mathrm R_1)\to x$&mov x, R2\qquad //$(\mathrm R_2)\to x$\\
+\end{tabularx}\par}
+\OSERR{在所有可能的指令执行序列中，使$x$的值为2的序列个数是\OSERBlank 。}
+\OSERFour{1}{2}{3}{4}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.002}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{2}{129}}{（名校考研真题，单项选择题，3分）两段程序分别如下，其中，R是寄存器，counter是共享变量且其初值为1。}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}程序A：&程序B：\\
+\rowcolor{black!13}R=counter;&R=counter;\\
+\rowcolor{black!13}R=R+1;&R=R$-$1;\\
+\rowcolor{black!13}counter=R;&counter=R;\\
+\end{tabularx}\par}
+\OSERR{试问在这两段程序对应的进程并发执行完成后，counter的值不可能为\OSERBlank 。}
+\OSERFour{0}{1}{2}{除0、1、2外的所有值}
+{\small\noindent E．除0、1外的所有值\hfill F．除0、2外的所有值\hfill G．除1、2外的所有值\par\noindent H．除0外的所有值\hfill I．除1外的所有值\hfill J．除2外的所有值\par}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.003}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{3}{130}}{在OS中，要对并发进程进行同步的原因是\OSERBlank 。}
+\OSERTwo{进程必须在有限的时间内完成}{进程具有动态性}{并发进程是异步的}{进程具有结构性}
+\end{question}%
+\begin{question}{ose.p2.c04.choice.004}{choice}%
+\OSERQ{\OSEPairNumber{q}{4}{4}{130}}{\OSENP 进程P0和P1的共享变量定义及其初值为：boolean flag[2]；int turn=0；flag[0]=FALSE；flag[1]=FALSE；若进程P0和P1访问临界资源的类C代码实现如下：}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}void P0( ) // 进程P0&void P1( ) // 进程P1\\
+\rowcolor{black!13}\{&\{\\
+\rowcolor{black!13}\quad while(TRUE)\{&\quad while(TRUE)\{\\
+\rowcolor{black!13}\quad flag[0]=TRUE;turn=1;&\quad flag[1]=TRUE; turn=0;\\
+\rowcolor{black!13}\quad while (flag[1]\&\&(turn==1));&\quad while (flag[0]\&\&(turn==0));\\
+\rowcolor{black!13}\qquad 临界区；&\qquad 临界区；\\
+\rowcolor{black!13}\quad flag[0]=FALSE;&\quad flag[1]=FALSE;\\
+\rowcolor{black!13}\quad \}&\quad \}\\
+\rowcolor{black!13}\}&\}\\
+\end{tabularx}\par}
+\noindent 则并发执行进程P0和P1时发生的情况是\OSERBlank 。
+\OSERR{A．不能保证进程互斥地进入临界区，会出现“饥饿”现象}

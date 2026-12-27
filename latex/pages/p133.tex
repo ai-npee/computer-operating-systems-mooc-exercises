@@ -1,0 +1,31 @@
+\OSEPage{133}\OSERDense\par
+\input{pages/figures/p133-procs}
+\end{answer}%
+\begin{answer}{ose.p2.c04.short.032}{short}%
+\OSERA{\OSEPairNumber{a}{4}{32}{126}}{在生产者--消费者问题中，如果将两个P操作互换位置，即将P(full)和P(mutex)或者P(empty)和P(mutex)互换位置，则可能会引起死锁。比如，当缓冲区全满时，若某个生产者进程先执行了P(mutex)操作并获得成功，则其当再执行P(empty)操作时将因没有空缓冲区而阻塞，此时需要消费者执行V(empty)操作来唤醒它。这时，阻塞的生产者进程因不能执行V(mutex)操作而释放临界资源，导致其他通过P(mutex)操作申请进入临界区的生产者进程或消费者进程全部进入阻塞状态，从而引起死锁。类似地，消费者进程若先执行P(mutex)操作，后执行P(full)操作，同样可能引起死锁。V(full)和V(mutex)互换位置或者V(empty)和V(mutex)互换位置，由于只是改变了临界资源的释放次序，因此不会引起死锁。}
+\end{answer}%
+\OSERSub{4.3.4}{综合应用题}
+\begin{answer}{ose.p2.c04.application.033}{application}%
+\OSERA{\OSEPairNumber{a}{4}{33}{127}}{定义两个信号量。}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}semaphore empty = 500;　 //博物馆可以容纳的最多人数\\
+\rowcolor{black!13}semaphore mutex = 1;　　 //用于出入资源的控制\\
+\rowcolor{black!13}cobegin\\
+\rowcolor{black!13}\quad 参观者进程 i：\{\\
+\rowcolor{black!13}\quad \quad …\\
+\rowcolor{black!13}\quad \quad P(empty);\\
+\rowcolor{black!13}\quad \quad P(mutex);\\
+\rowcolor{black!13}\quad \quad 进门；\\
+\rowcolor{black!13}\quad \quad V(mutex);\\
+\rowcolor{black!13}\quad \quad 参观；\\
+\rowcolor{black!13}\quad \quad P(mutex);\\
+\rowcolor{black!13}\quad \quad 出门；\\
+\rowcolor{black!13}\quad \quad V(mutex);\\
+\rowcolor{black!13}\quad \quad V(empty);\\
+\rowcolor{black!13}\quad \quad …\\
+\rowcolor{black!13}\quad \}\\
+\rowcolor{black!13}coend\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.034}{application}%
+\OSERA{\OSEPairNumber{a}{4}{34}{127}}{生产者之间设互斥信号量mutex1，消费者之间设互斥信号量mutex2。上述进程的同步问题，要设置3个信号量。其中empty对应空闲的缓冲单元，初值为1000；full对应缓冲区中待取走的产品信息数，初值为0；另外，还须定义2个整型变量in和out，初值均为0，分别指示下一个可存放产品信息的缓冲单元和下一个可取走产品信息的缓冲单元。过程如下：}

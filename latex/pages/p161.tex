@@ -1,0 +1,22 @@
+\OSEPage{161}\OSERDense
+\begin{answer}{ose.p2.c06.application.040}{application}%
+\OSERA{\OSEPairNumber{a}{6}{40}{155}}{}
+\OSERR{（1）程序的大小是4.9KB，页面的大小是1KB，故在该程序的页表中有5项。}
+{\small\[\begin{aligned}
+\left[\dfrac{756}{1024}\right]&=0,\quad&\left[\dfrac{897}{1024}\right]&=0,\quad&\left[\dfrac{1044}{1024}\right]&=1,\quad&\left[\dfrac{1950}{1024}\right]&=1,\\\left[\dfrac{235}{1024}\right]&=0,\quad&\left[\dfrac{4000}{1024}\right]&=3,\quad&\left[\dfrac{1504}{1024}\right]&=1,\quad&\left[\dfrac{2597}{1024}\right]&=2,\\\left[\dfrac{2896}{1024}\right]&=2,\quad&\left[\dfrac{4501}{1024}\right]&=4,\quad&\left[\dfrac{4890}{1024}\right]&=4,\quad&\left[\dfrac{3768}{1024}\right]&=3\end{aligned}.\]}
+\OSERR{因为页面从0开始，本题中商为页号，所以页面访问序列为0、0、1、1、0、3、1、2、2、4、4、3。}
+\OSERR{（2）采用FIFO页面置换算法，可得页面置换走向如\OSEToPage{161}{图2-6-7}所示。}
+\par{\centering\small\setlength{\tabcolsep}{4pt}\begin{tabular}{|c|*{12}{c|}}\hline 页面序列&0&0&1&1&0&3&1&2&2&4&4&3\\\hline 页框号1&0&0&0&0&0&3&3&3&3&4&4&4\\\hline 页框号2&&&1&1&1&1&1&2&2&2&2&3\\\hline 缺页&$\surd$&&$\surd$&&&$\surd$&&$\surd$&&$\surd$&&$\surd$\\\hline \end{tabular}\par}
+\OSEFigure{2-6-7}{页面置换走向}
+\OSERR{由\OSEToPage{161}{图2-6-7}可知，发生了6次缺页中断。}
+\OSERR{（3）采用LRU页面置换算法，可得页面置换走向如\OSEToPage{161}{图2-6-8}所示。}
+\par{\centering\small\setlength{\tabcolsep}{4pt}\begin{tabular}{|c|*{12}{c|}}\hline 页面序列&0&0&1&1&0&3&1&2&2&4&4&3\\\hline 页框号1&0&0&0&0&0&0&1&1&1&4&4&4\\\hline 页框号2&&&1&1&1&3&3&2&2&2&2&3\\\hline 缺页&$\surd$&&$\surd$&&&$\surd$&$\surd$&$\surd$&&$\surd$&&$\surd$\\\hline \end{tabular}\par}
+\OSEFigure{2-6-8}{页面置换走向}
+\OSERR{由\OSEToPage{161}{图2-6-8}可知，发生了7次缺页中断。}
+\end{answer}%
+\OSEChapter{7}{输入/输出系统}
+\OSERR{本章主要介绍OS对I/O设备的控制和管理，具体包括I/O系统的基本功能和层次结构、I/O设备和设备控制器、设备驱动程序和I/O中断处理程序、与设备无关的I/O软件、SPOOLing技术、磁盘调度等内容。}
+\noindent\textbf{本章学习目标如下。}
+\OSERR{（1）了解OS处理用户I/O请求的基本过程，实现I/O系统管理的主要功能，软件层次模块，每个模块实现的主要功能以及构建模块的原理和关键技术。}
+\OSERR{（2）掌握典型的设备传输方式、理解每一种方式的优缺点与适用范围。掌握设备独立性的基本概念、设备分配的数据结构及分配程序，理解SPOOLing系统。}
+\OSERR{（3）掌握引入缓冲的主要原因与缓冲管理的主要技术。了解磁盘的基本结构、数据的组织方法，磁盘访问时间的组成与计算方法。熟悉磁盘队列调度算法，能够分析当前磁盘队列的完成时间。}

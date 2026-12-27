@@ -1,0 +1,35 @@
+\documentclass{moocex}
+\input{front/jackets}
+\input{front/ornaments}
+\newcount\OSEBuildFolio
+\newcommand{\OSEBuildPageName}{p\ifnum\OSEBuildFolio<100 0\fi\ifnum\OSEBuildFolio<10 0\fi\number\OSEBuildFolio}
+\newcommand{\OSEMissingPage}[1]{\PackageError{moocex}{Missing required source #1}{Every printed page 1--228 must exist before building the full book.}}
+\begin{document}
+% Validate all sources first: this is never a partial-build entry point.
+\OSEBuildFolio=1
+\loop
+  \edef\OSEThisPage{pages/\OSEBuildPageName.tex}
+  \IfFileExists{\OSEThisPage}{\expandafter\OSEDeclareFolio\expandafter{\number\OSEBuildFolio}}{\OSEMissingPage{\OSEThisPage}}
+  \advance\OSEBuildFolio by 1
+\ifnum\OSEBuildFolio<229 \repeat
+\OSEFrontCover{1}
+% Information leaf has an independent logical label and must not shift the
+% original front-matter parity or original printed folio anchors.
+\clearpage
+\begingroup
+\renewcommand{\thepage}{info}
+\input{info/info}
+\endgroup
+\setcounter{page}{2}
+\OSEFrontCover{2}
+\input{front/copyright}
+\input{front/preface}
+\input{front/contents}
+\OSEBuildFolio=1
+\loop
+  \edef\OSEThisPage{pages/\OSEBuildPageName.tex}
+  \input{\OSEThisPage}
+  \advance\OSEBuildFolio by 1
+\ifnum\OSEBuildFolio<229 \repeat
+\OSEBackCover
+\end{document}

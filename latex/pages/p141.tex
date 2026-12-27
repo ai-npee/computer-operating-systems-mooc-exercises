@@ -1,0 +1,42 @@
+\OSEPage{141}\OSERDense
+\OSETable{2-5-1}{空闲分区信息}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}分区起始地址&分区大小&分区起始地址&分区大小\\\hline
+20K&40KB&1000K&100KB\\\hline
+500K&80KB&200K&200KB\\\hline
+\end{tabularx}\par}
+\OSERR{回收起始地址为60K、大小为140KB的分区后，系统中空闲分区链第1个分区的起始地址和大小分别是\OSERBlank 。}
+\OSERTwo{20K、380KB}{500K、80KB}{20K、180KB}{500K、180KB}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.011}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{11}{146}}{（名校考研真题，单项选择题，1分）在可变分区分配方案中，当某一作业完成、系统回收其内存空间时，回收分区可能存在与相邻空闲分区合并的情况，为此须修改空闲分区表。其中，造成空闲分区数减1的情况是\OSERBlank 。}
+\OSERLong{既无上邻空闲分区，又无下邻空闲分区}{虽无上邻空闲分区，但有下邻空闲分区}{虽有上邻空闲分区，但无下邻空闲分区}{既有上邻空闲分区，又有下邻空闲分区}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.012}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{12}{146}}{（名校考研真题，单项选择题，3分）采用动态分区算法回收内存时，如果回收分区仅与空闲分区链插入点的前一个分区相邻接，那么需要在空闲分区表中\OSERBlank 。}
+\OSERTwo{增加一个新表项}{修改前一个分区表项的大小}{修改前一个分区表项的起始地址}{修改前一个分区表项的大小和起始地址}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.013}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{13}{146}}{（名校考研真题，单项选择题，1分）可重定位内存的分区分配目的是\OSERBlank 。}
+\OSERTwo{解决碎片问题}{便于多作业共享内存}{便于用户干预}{便于回收空白分区}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.014}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{14}{146}}{（名校考研真题，单项选择题，1分）采用分页存储管理方式进行存储分配时产生的存储碎片，被称为\OSERBlank 。}
+\OSERTwo{外部碎片}{内部碎片}{外部碎片或内部碎片}{A、B、C都正确}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.015}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{15}{146}}{\OSEMP 分页存储管理中的存储保护是通过\OSERBlank 完成的。}
+\OSERFour{快表}{存储键}{索引动态重定位}{页表}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.016}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{16}{146}}{\OSEMP 在分页存储管理系统中，页表内容如\OSEToPage{141}{表2-5-2}所示（均从0开始编号）。}
+\OSETable{2-5-2}{页表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}页号&块号&页号&块号\\\hline
+0&2&3&3\\\hline
+1&1&4&7\\\hline
+2&6&—&—\\\hline
+\end{tabularx}\par}
+\OSERR{若页面大小为4KB，则地址转换机构将逻辑地址0转换成物理地址为\OSERBlank 。}
+\OSERFour{8192}{4096}{2048}{1024}
+\end{question}%
+\begin{question}{ose.p2.c05.choice.017}{choice}%
+\OSERQ{\OSEPairNumber{q}{5}{17}{147}}{\OSENP 某计算机采用二级分页存储管理方式，按字节编址，页大小为$2^{10}$B，页表项大小为2B，逻辑地址结构为：}

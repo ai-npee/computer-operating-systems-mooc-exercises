@@ -1,0 +1,22 @@
+\OSEPage{78}\fontsize{9.75bp}{14.1bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c12.short.004}{short}\OSEQuestion{4}{可信计算机系统评价准则将计算机系统的安全程度分为哪几个等级？}
+\end{question}\begin{answer}{ose.p1.c12.short.004}{short}\OSEAnswer 国际标准化组织将“IT安全评价通用准则（简称CC）”作为国际标准，CC为相互独立的机构对相应的IT安全产品进行评价提供了可比性。该标准将计算机系统的安全程度划分为8个等级：$\mathrm D_1$、$\mathrm C_1$、$\mathrm C_2$、$\mathrm B_1$、$\mathrm B_2$、$\mathrm B_3$、$\mathrm A_1$、$\mathrm A_2$。其中，$\mathrm D_1$为安全度最低级，$\mathrm C_1$又称为自由安全保护级，$\mathrm C_2$又称为受控存取控制级，在后面的各级中，逐渐加强了对用户访问权限的限制。
+\end{answer}\begin{question}{ose.p1.c12.short.005}{short}\OSEQuestion{5}{什么是易位法和置换法？试举例说明置换法。}
+\end{question}\begin{answer}{ose.p1.c12.short.005}{short}\OSEAnswer 易位法和置换法是两种最基本的加密方法。\OSEPoint{①}易位法是按照一定规则，重新安排明文中的比特或字符顺序以形成密文，而字符本身保持不变。按易位单位的不同，易位法又可分成比特易位和字符易位两种。前者的实现方法简单易行，并且可用硬件实现，主要用于数字通信中；后者则是利用密钥对明文进行易位后形成密文，例如，将明文Please transfer转换为密文AFIISKSOSELAWAIA的加密过程。\OSEPoint{②}置换法是按照一定规则，用一个字符去置换另一个字符以形成密文，例如，How are you? 中的每个字符用字母表中其后面第一个字母代替就是Ipx bsf zpv?
+\end{answer}\begin{question}{ose.p1.c12.short.006}{short}\OSEQuestion{6}{试比较对称加密算法和非对称加密算法。}
+\end{question}\begin{answer}{ose.p1.c12.short.006}{short}\OSEAnswer 可以从表1-12-1所示的几个方面比较对称加密算法和非对称加密算法。
+\OSETable{1-12-1}{对称加密算法和非对称加密算法的比较}
+{\noindent\small\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.18\linewidth}|X|X}\hline
+\rowcolor{black!15}\centering 比较内容&\centering 对称加密算法&\centering\arraybackslash 非对称加密算法\\\hline
+密钥的保密性&密钥必须保密，故密钥的传递需要可靠的通道&公开密钥无须保密，可通过一般的通信环境传递；而私用密钥则无须传递\\\hline
+密钥的量&密钥量大，难以管理，如$N$个用户之间相互保密地传送数据，需要$\dfrac{N(N-1)}2$个密钥&密钥量大大减少，$N$个用户之间相互保密地传送数据，只需要$2N$个密钥\\\hline
+加密速度&加密速度快，故适合大量数据的加密&加密速度慢，只适合少量数据的加密\\\hline
+互不相识的用户之间的通信&由于通信双方需要共享保密的密钥，故无法满足互不相识的用户之间的保密通信&由于公开密钥是公开的，故可以满足互不相识的用户之间的保密通信\\\hline
+数字签名&由于密钥至少是两人共享，故难以解决数字签名的验证问题&可以完成数字签名\\\hline
+\end{tabularx}\par}
+\end{answer}\begin{question}{ose.p1.c12.short.007}{short}\OSEQuestion{7}{试说明保密数据签名的加密和解密方式。}
+\end{question}\begin{answer}{ose.p1.c12.short.007}{short}\OSEAnswer 保密数据签名的加密和解密方式如下：\par
+（1）发送者A用自己的私用密钥Kda对明文P进行加密，得到密文$\mathrm D_{\mathrm{Kda}}(\mathrm P)$；\par
+（2）发送者A再用接收者B的公钥Keb对$\mathrm D_{\mathrm{Kda}}(\mathrm P)$进行加密，得到$\mathrm E_{\mathrm{Keb}}[\mathrm D_{\mathrm{Kda}}(\mathrm P)]$后传送至接收者B；\par
+（3）接收者B收到$\mathrm E_{\mathrm{Keb}}[\mathrm D_{\mathrm{Kda}}(\mathrm P)]$后，先用私钥Kdb对其进行解密，得到\hfill\break $\mathrm D_{\mathrm{Kdb}}\{\mathrm E_{\mathrm{Keb}}[\mathrm D_{\mathrm{Kda}}(\mathrm P)]\}=\mathrm D_{\mathrm{Kda}}(\mathrm P)$；\par
+（4）接收者B再用发送者A的公钥Kea对$\mathrm D_{\mathrm{Kda}}(\mathrm P)$进行解密，得到$\mathrm E_{\mathrm{Kea}}[\mathrm D_{\mathrm{Kda}}(\mathrm P)]=\mathrm P$。

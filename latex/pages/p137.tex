@@ -1,0 +1,45 @@
+\OSEPage{137}\OSERDense
+\begin{answer}{ose.p2.c04.application.040}{application}%
+\OSERA{\OSEPairNumber{a}{4}{40}{129}}{}
+\par{\centering\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.92}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}semaphore bowl;&//用于协调哲学家对碗的使用\\
+\rowcolor{black!13}semaphore chopsticks[n];&//用于协调哲学家对筷子的使用\\
+\rowcolor{black!13}for(int i=0 ; i$<$n ; i++)&\\
+\rowcolor{black!13}\quad chopsticks[i].value=1;&//设置两个哲学家之间筷子的数量\\
+\rowcolor{black!13}bowl.value=m;&//碗的数量，初值为m\\
+\rowcolor{black!13}pi( )\{&//哲学家i的程序\\
+\rowcolor{black!13}\quad do\{&\\
+\rowcolor{black!13}\quad \quad 思考；&\\
+\rowcolor{black!13}\quad \quad P(bowl);&//取碗\\
+\rowcolor{black!13}\quad \quad P(chopsticks[i]);&//取左边筷子\\
+\rowcolor{black!13}\quad \quad P(chopsticks[(i+1)MOD n]);&//取右边筷子\\
+\rowcolor{black!13}\quad \quad 就餐；&\\
+\rowcolor{black!13}\quad \quad V(chopsticks[i]);&\\
+\rowcolor{black!13}\quad \quad V(chopsticks[(i+1)MOD n]);&\\
+\rowcolor{black!13}\quad \quad V(bowl);&\\
+\rowcolor{black!13}\quad \quad \} while(TRUE);&\\
+\rowcolor{black!13}\}&\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.041}{application}%
+\OSERA{\OSEPairNumber{a}{4}{41}{129}}{本题要求实现操作的先后顺序，属于同步问题。分别为A、B、C、D、E这5个操作设置对应的同步信号量a、b、c、d，它们的初值均为0。}
+\par{\centering\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.92}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XXX}
+\rowcolor{black!13}A( )\{&B( )\{&C( )\{　//C必须在完成A、B后执行\\
+\rowcolor{black!13}\quad 完成操作A;&\quad 完成操作B;&\quad P(a);\\
+\rowcolor{black!13}\quad V(a);&\quad V(b);&\quad P(b);\\
+\rowcolor{black!13}\}&\}&\quad 完成操作C;\\
+\rowcolor{black!13}&&\quad V(c);\\
+\rowcolor{black!13}&&\}\\
+\rowcolor{black!13}D( )\{&E( )\{　//E必须在完成C、D后执行&\\
+\rowcolor{black!13}\quad 完成操作D;&\quad P(c);&\\
+\rowcolor{black!13}\quad V(d);&\quad P(d);&\\
+\rowcolor{black!13}\}&\quad 完成操作E;&\\
+\rowcolor{black!13}&\}&\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.042}{application}%
+\OSERA{\OSEPairNumber{a}{4}{42}{129}}{将要求\OSEPoint{①}所示不等式拆成2个不等式：$(\text{普通票}-\text{学生票})\le400$；$(\text{学生票}-\text{普通票})\le0$。由这2个不等式表明：展览馆内普通票可能比学生票多，但其不能超过400张；学生票不能比普通票多，具体分析如下。}
+\OSERR{（1）如果只让持普通票的参观者进入展览馆，而不让持学生票的参观者进入展览馆的话，则最多只能让400个持普通票的参观者进入，发生阻塞。因此，设信号量P，其初值为400。}
+\OSERR{（2）持学生票的参观者不能比持普通票的参观者多，如果没有持普通票的参观者进入展览馆的话，则持学生票的参观者不能进入展览馆。因此，设信号量S，其初值为0。}
+\OSERR{（3）展览馆中每进入1个持普通票的参观者，可进入的持学生票的参观者就会多1人。同理，展览馆中每进入1个持学生票的参观者，可进入的持普通票的参观者也就会多1人。}
+\OSERR{根据上述分析，可将进程描述为：}

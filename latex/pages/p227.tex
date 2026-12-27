@@ -1,0 +1,38 @@
+\OSEPage{227}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\osexam{a2}{考试模拟卷（二）参考答案与评分标准}
+\begin{center}\bfseries\Large《操作系统》期末考试模拟卷二\\参考答案与评分标准\end{center}
+\oslevel{1}{一、填空题（共11题，每空1分，共15分）}
+\par
+\begin{answerkey}{ose.p4.m2.fill}%
+{\centering\resizebox{.98\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c|c}\hline\cellcolor{black!15}题号&1&2&3&4&5&6\\\hline\cellcolor{black!15}答案&\OSEAnswerCell{ose.p4.m2.fill.001}{PCB}&\OSEAnswerCell{ose.p4.m2.fill.002}{输入井；输出井}&\OSEAnswerCell{ose.p4.m2.fill.003}{速度不匹配}&\OSEAnswerCell{ose.p4.m2.fill.004}{178；越界中断}&\OSEAnswerCell{ose.p4.m2.fill.005}{13；15}&\OSEAnswerCell{ose.p4.m2.fill.006}{$n-1$}\\\hline\cellcolor{black!15}题号&7&8&9&10&11&\\\hline\cellcolor{black!15}答案&\OSEAnswerCell{ose.p4.m2.fill.007}{原语}&\OSEAnswerCell{ose.p4.m2.fill.008}{4}&\OSEAnswerCell{ose.p4.m2.fill.009}{抢占式优先级调度}&\OSEAnswerCell{ose.p4.m2.fill.010}{互斥}&\OSEAnswerCell{ose.p4.m2.fill.011}{有结构；无结构}&\\\hline\end{tabular}}\par}
+\end{answerkey}%
+\oslevel{2}{二、单项选择题（共10题，每题2分，共20分）}
+\par
+\begin{answerkey}{ose.p4.m2.choice}%
+{\centering\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|*{9}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline\cellcolor{black!15}题号&1&2&3&4&5&6&7&8&9&10\\\hline\cellcolor{black!15}答案&\OSEAnswerCell{ose.p4.m2.choice.001}{A}&\OSEAnswerCell{ose.p4.m2.choice.002}{B}&\OSEAnswerCell{ose.p4.m2.choice.003}{B}&\OSEAnswerCell{ose.p4.m2.choice.004}{C}&\OSEAnswerCell{ose.p4.m2.choice.005}{D}&\OSEAnswerCell{ose.p4.m2.choice.006}{B}&\OSEAnswerCell{ose.p4.m2.choice.007}{B}&\OSEAnswerCell{ose.p4.m2.choice.008}{C}&\OSEAnswerCell{ose.p4.m2.choice.009}{D}&\OSEAnswerCell{ose.p4.m2.choice.010}{A}\\\hline\end{tabularx}\par}
+\end{answerkey}%
+\oslevel{3}{三、简答题（共5题，每题6分，共30分）}
+\begin{answer}{ose.p4.m2.short.001}{short}%
+\osq{1}\textbf{【参考答案及评分标准】}
+\par 时间换空间技术：虚拟存储技术、紧凑技术。该类技术增加了访问时间，但扩充了内存的逻辑容量。（3分）
+\par 空间换时间技术：缓冲区技术、SPOOLing技术。该类技术减少了CPU的等待时间，缓解了速度不匹配的矛盾，但增加了外存或内存容量，将数据进行了暂存。（3分）
+\end{answer}%
+\begin{answer}{ose.p4.m2.short.002}{short}%
+\osq{2}\textbf{【参考答案及评分标准】}
+\[
+\begin{aligned}
+\text{二级索引文件的最大长度}&=\left\lfloor\frac{512}3\right\rfloor\times\left\lfloor\frac{512}3\right\rfloor=170\times170=28\,900\text{块。}\quad\text{（3分）}\\
+\text{三级索引文件的最大长度}&=\left\lfloor\frac{512}3\right\rfloor\times\left\lfloor\frac{512}3\right\rfloor\times\left\lfloor\frac{512}3\right\rfloor\\[-.3ex]&=170\times170\times170=491\,300\text{块。}\quad\text{（3分）}
+\end{aligned}
+\]
+\end{answer}%
+\begin{answer}{ose.p4.m2.short.003}{short}%
+\osq{3}\textbf{【参考答案及评分标准】}资源的分配情况最坏是每个进程分得所需资源的最大数减1个资源，如果这时系统还剩1个资源，那么这1个资源不论分给哪个进程都不会导致发生死锁，由此可知，当$6-n\times(2-1)\ge1$时，不会发生死锁。（4分）
+\par 计算得$n$的最大值为5。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m2.short.004}{short}%
+\osq{4}\textbf{【参考答案及评分标准】}采用SJF调度算法时，作业的运行情况如下表所示。
+\par
+{\centering\resizebox{.98\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c}\hline\rowcolor{black!15} 作业执行次序&提交时间&运行时间（min）&开始时刻&完成时刻&周转时间（min）\\\hline 1&8:00&60&8:00&9:00&60\\ 3&9:00&20&9:00&9:20&20\\ 4&9:10&10&9:20&9:30&20\\ 2&8:50&50&9:30&10:20&90\\\hline\end{tabular}}\par}
+\par（4分；若只给出调度次序而没有时间段分析，则仅得2分）

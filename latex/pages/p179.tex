@@ -1,0 +1,56 @@
+\OSEPage{179}\input{pages/cn6-layout}\osesixstart
+\begin{answer}{ose.p2.c08.choice.004}{choice}%
+\osans{4}{B}
+\osexpl FCB是指用来存放控制文件需要的各种信息的数据结构，与文件一一对应。用户程序首次打开一个文件时，OS会将其FCB读到内存中。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.005}{choice}%
+\osans{5}{A}
+\osexpl 索引节点的总数就是文件的总数，其与单个文件的长度无关。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.006}{choice}%
+\osans{6}{B}
+\osexpl 逻辑文件是从用户角度看的文件组织形式，是用户可以直接处理的数据结构。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.007}{choice}%
+\osans{7}{C}
+\osexpl 文件的逻辑结构是指文件的数据组织形式，可以分为有结构的记录式文件和无结构的字符流式文件。数据库文件的逻辑结构形式是有结构的记录式文件。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.008}{choice}%
+\osans{8}{B}
+\osexpl 文件的逻辑结构包含有结构文件和无结构文件，其中有结构文件根据记录的长度可分为定长和不定长两类；若采用不同方式组织这些记录，则可形成顺序文件、索引文件和索引顺序文件等逻辑结构。无结构文件也叫作字符流式文件，其长度以字节为单位。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.009}{choice}%
+\osans{9}{A}
+\osexpl 文件目录有4个作用，分别是按名存取、提高对目录的检索速度、文件共享和允许文件重名。其中按名存取是文件目录最主要、最基本的作用。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.010}{choice}%
+\osans{10}{C}
+\osexpl 在设置当前工作目录后，默认情况下的文件查找是指查找当前目录，目的是加快文件的检索速度。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.011}{choice}%
+\osans{11}{C}
+\osexpl 绝对路径名是从根目录开始到数据文件为止所构成的路径名称；相对路径名是指从当前目录开始到数据文件为止所构成的路径名称。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.012}{choice}%
+\osans{12}{C}
+\osexpl 绝对路径名被指定为从树形目录的根目录开始到某个目录或文件为止的路径，其由一系列连续的目录所组成，中间用“/”分隔，直到要指定的目录或文件为止，路径中的最后一个名称即要指向的目录或文件。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.013}{choice}%
+\osans{13}{C}
+\osexpl 多级目录结构中的文件可以重名。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.014}{choice}%
+\osans{14}{C}
+\osexpl 一级目录结构不允许文件重名，多级目录结构允许文件重名。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.015}{choice}%
+\osans{15}{A}
+\osexpl 删除某文件时，OS会删除其对应的关联目录项和FCB，同时释放文件的关联缓冲区，但此文件所在目录不会被删除。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.016}{choice}%
+\osans{16}{B}
+\osexpl 硬链接是指将文件名和索引节点进行链接。一个文件在外存上有一个索引节点编号，可以有多个文件名指向该索引节点，每个文件只维护自己的文件描述符。
+\end{answer}%
+\begin{answer}{ose.p2.c08.choice.017}{choice}%
+\osans{17}{B}
+\osexpl 本题分步解答如下。\osc{①}基于索引节点的共享方式，其优点在于“建立新的共享链接不会改变文件主的关系，仅须令索引节点共享计数器加1，因此系统可方便获悉有多少个目录项指向该文件”。但是，文件主不能删除自己的文件，否则将留下指向该结点的悬空指针，进

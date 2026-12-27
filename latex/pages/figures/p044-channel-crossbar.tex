@@ -1,0 +1,19 @@
+% Coordinates trace the two independent buses; only electrical junctions have dots.
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={draw,minimum height=6mm,inner xsep=1.4mm,font=\fontsize{7.8bp}{9bp}\selectfont},line width=.32pt]
+\node[box,minimum width=14mm] (mem) at (0,0){存储器};
+\node[box,minimum width=14mm] (a) at (24,10){通道1};
+\node[box,minimum width=14mm] (b) at (24,-10){通道2};
+\node[box,minimum width=18mm] (c) at (54,10){设备控制器1};
+\node[box,minimum width=18mm] (d) at (54,-10){设备控制器2};
+\draw ([yshift=1.6mm]mem.east) -- (11,1.6) |- (a.west);
+\draw ([yshift=-1.6mm]mem.east) -- (11,-1.6) |- (b.west);
+\draw ([yshift=1.6mm]a.east) -- ([yshift=1.6mm]c.west);
+\draw (35,11.6) |- ([yshift=-1.6mm]d.west);
+\draw ([yshift=1.6mm]b.east) -- ([yshift=1.6mm]d.west);
+\draw (39,-8.4) |- ([yshift=-1.6mm]c.west);
+\foreach \i/\y in {1/15,2/5,3/-5,4/-15}{\node[box,minimum width=14mm] (io\i) at (86,\y){I/O设备};}
+\draw (c.east) -- (69,10); \draw (69,-13.4) -- (69,16.6);
+\draw (d.east) -- (73,-10); \draw (73,-16.6) -- (73,13.4);
+\foreach \i/\y in {1/15,2/5,3/-5,4/-15}{\draw (69,{\y+1.6}) -- ([yshift=1.6mm]io\i.west); \draw (73,{\y-1.6}) -- ([yshift=-1.6mm]io\i.west);}
+\foreach \x/\y in {35/11.6,39/-8.4,69/10,69/6.6,69/-3.4,73/-10,73/3.4,73/-6.6}{\fill(\x,\y) circle (.50mm);}
+\end{tikzpicture}

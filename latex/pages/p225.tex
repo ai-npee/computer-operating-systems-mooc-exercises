@@ -1,0 +1,26 @@
+\OSEPage{225}\input{pages/cn6-layout}\osesixstart
+\hfill 续表\par
+\par
+{\centering\resizebox{.93\linewidth}{!}{\begin{tabular}{c|ccc|ccc|ccc|ccc}\hline\rowcolor{black!15} 进程&\multicolumn{3}{c|}{Max}&\multicolumn{3}{c|}{Allocation}&\multicolumn{3}{c|}{Need}&\multicolumn{3}{c}{Available}\\ &A&B&C&A&B&C&A&B&C&A&B&C\\\hline $\mathrm P_3$&2&2&2&2&1&1&0&1&1&—&—&—\\ $\mathrm P_4$&4&3&3&0&0&2&4&3&1&—&—&—\\\hline\end{tabular}}\par}
+再利用安全性检查算法检查此时的系统是否安全，检查结果如下表所示。
+\par
+{\centering\resizebox{.93\linewidth}{!}{\begin{tabular}{c|ccc|ccc|ccc|ccc|c}\hline\rowcolor{black!15} 进程&\multicolumn{3}{c|}{Work}&\multicolumn{3}{c|}{Need}&\multicolumn{3}{c|}{Allocation}&\multicolumn{3}{c|}{Work+Allocation}&Finish\\ &A&B&C&A&B&C&A&B&C&A&B&C&\\\hline $\mathrm P_1$&2&3&0&0&2&0&3&0&2&5&3&2&TRUE\\ $\mathrm P_3$&5&3&2&0&1&1&2&1&1&7&4&3&TRUE\\ $\mathrm P_4$&7&4&3&4&3&1&0&0&2&7&4&5&TRUE\\ $\mathrm P_0$&7&4&5&7&4&3&0&1&0&7&5&5&TRUE\\ $\mathrm P_2$&7&5&5&6&0&0&3&0&2&10&5&7&TRUE\\\hline\end{tabular}}\par}
+利用安全性检查算法可以找到一个安全序列$\mathrm P_1,\ \mathrm P_3,\ \mathrm P_4,\ \mathrm P_0,\ \mathrm P_2$，故系统是安全的，可以立即把$\mathrm P_1$所申请的资源分配给它。（2分）
+\par（3）$\mathrm P_4$发出请求Request（3，3，0），系统按银行家算法进行检查，Request（3，3，0）$\le$Need（4，3，1），Request（3，3，0）$\le$Available（2，3，0），条件不成立，因此让$\mathrm P_4$等待。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.application.003}{application}%
+\osq{3}\textbf{【答案解析及评分标准】}
+\par 在分页存储管理系统中进行地址转换时，地址转换机构将自动把逻辑地址分成页号和页内地址，如果页号不小于列表长度，则产生越界中断，否则便以页号为索引检索页表，从中获得对应的块号，并把块号和页内位移分别送入物理地址寄存器的块号和块内位移字段中，进而形成物理地址。
+\par 由题目所给的条件可知，分页存储管理系统的逻辑地址结构如下图所示。（2分）
+\par
+{\centering\begin{tikzpicture}[x=1cm,y=1cm,font=\small]\draw(0,0)rectangle(7.6,.54);\draw(3.8,0)--(3.8,.54);\node at(1.9,.27){页号};\node at(5.7,.27){页内位移};\node[above]at(.13,.54){15};\node[above]at(3.49,.54){11};\node[above]at(4.05,.54){10};\node[above]at(7.43,.54){0};\end{tikzpicture}\par}
+逻辑地址2F6AH的二进制表示如下图所示。（2分）
+\par
+{\centering\begin{tabular}{|c|c|}\hline 页号&页内位移\\\hline 0010&1111 0110 1010\\\hline\end{tabular}\par}
+由此可知，逻辑地址2F6AH的页号为2，小于页表长度3，故没有越界；该页存放在第11个物理块中，用十六进制表示块号为B，因此物理地址为BF6AH。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m1.application.004}{application}%
+\osq{4}\textbf{【答案解析及评分标准】}
+\par（1）按照FCFS调度算法，当发生缺页中断时，将淘汰最先进入内存的页面，具体过程如下图所示。
+\par
+{\centering\resizebox{.97\linewidth}{!}{\begin{tabular}{>{\columncolor{black!15}}c|c|c|c|c|c|c|c|c|c|c|c|c|c|c}\hline 页号&7&1&2&0&3&0&4&2&3&0&3&2&7&0\\\hline &7&7&7&7&3&3&3&3&3&3&3&3&3&3\\ 内存块&1&1&1&1&1&1&4&4&4&4&4&4&4&4\\ &2&2&2&2&2&2&2&2&2&2&2&2&7&7\\ &0&0&0&0&0&0&0&0&0&0&0&0&0&0\\ 淘汰页&&&&&7&&1&&&&&&2&\\\hline\end{tabular}}\par}

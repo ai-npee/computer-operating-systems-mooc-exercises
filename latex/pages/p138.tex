@@ -1,0 +1,43 @@
+\OSEPage{138}\OSERDense\par
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.92}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}semaphore total=2000;&//可容纳的参观者总人数\\
+\rowcolor{black!13}semaphore p=400;&//普通票\\
+\rowcolor{black!13}semaphore s=0;&//学生票\\
+\rowcolor{black!13}semaphore mutex=1;&//展览馆出入口每次只允许一人进出\\
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}putongpiao( )\{&//持普通票进程\\
+\rowcolor{black!13}\quad while(TURE) \{&\\
+\rowcolor{black!13}\quad \quad P(total);&//展览馆参观者进入人数减1\\
+\rowcolor{black!13}\quad \quad P(p);&//持普通票的参观者进入1人\\
+\rowcolor{black!13}\quad \quad P(mutex);&\\
+\rowcolor{black!13}\quad \quad 进入展览馆；&\\
+\rowcolor{black!13}\quad \quad V(mutex);&\\
+\rowcolor{black!13}\quad \quad V(s);&//持学生票的参观者进入人数加1\\
+\rowcolor{black!13}\quad \quad 参观展览馆；&\\
+\rowcolor{black!13}\quad \quad P(mutex);&\\
+\rowcolor{black!13}\quad \quad 退出展览馆；&\\
+\rowcolor{black!13}\quad \quad V(mutex);&\\
+\rowcolor{black!13}\quad \quad V(p);&//展览馆参观者进入人数加1\\
+\rowcolor{black!13}\quad \quad P(s);&//持学生票的参观者进入人数减1\\
+\rowcolor{black!13}\quad \}&\\
+\rowcolor{black!13}\}&\\
+\rowcolor{black!13}xueshengpiao( )\{&//持学生票进程\\
+\rowcolor{black!13}\quad while(TRUE)\{&\\
+\rowcolor{black!13}\quad \quad P(total);&//展览馆参观者进入人数减1\\
+\rowcolor{black!13}\quad \quad P(s);&//持学生票的参观者进入1人\\
+\rowcolor{black!13}\quad \quad P(mutex);&\\
+\rowcolor{black!13}\quad \quad 进入展览馆；&\\
+\rowcolor{black!13}\quad \quad V(mutex);&\\
+\rowcolor{black!13}\quad \quad V(p);&//持学生票的参观者退出1人\\
+\rowcolor{black!13}\quad \quad V(total);&//展览馆参观者进入人数加1\\
+\rowcolor{black!13}\quad \quad P(p);&//持普通票的参观者进入人数减1\\
+\rowcolor{black!13}\quad \}&\\
+\rowcolor{black!13}\}&\\
+\rowcolor{black!13}coend&\\
+\end{tabularx}\par}
+\end{answer}%
+\OSEChapter{5}{存储器管理}
+\OSERR{本章主要讲述存储器管理的基本概念和存储器的各种管理方式，具体包括存储器的层次结构，程序的装入和链接，以及分区式、页式、段式、段页式存储管理等内容。}
+\noindent\textbf{本章学习目标如下。}
+\OSERR{（1）理解存储器管理的概念；掌握程序的装入方式与链接方式。}
+\OSERR{（2）掌握连续分区存储管理的方式，理解并掌握单一连续分配、固定分区分配、动态分区}

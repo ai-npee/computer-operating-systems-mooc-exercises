@@ -1,0 +1,29 @@
+\OSEPage{100}\OSERDense
+\begin{question}{ose.p2.c02.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{2}{39}{105}}{请回答下列问题：}
+\OSERR{（1）若系统中没有运行进程，那么是否一定没有就绪进程？为什么？}
+\OSERR{（2）若系统中既没有运行进程，又没有就绪进程，那么系统中是否就没有进程？为什么？}
+\OSERR{（3）在采用优先级进程调度算法时，正在运行的进程是否一定是系统中优先级最高的进程？}
+\end{question}%
+\begin{question}{ose.p2.c02.application.040}{application}%
+\OSERQ{\OSEPairNumber{q}{2}{40}{105}}{某分时系统中的进程可能出现\OSEToPage{100}{图2-2-3}所示的状态变化情况，请回答下列问题：}
+\begin{center}\input{pages/figures/p100-queue}\end{center}
+\OSEFigure{2-2-3}{进程状态变化图}
+\OSERR{（1）根据\OSEToPage{100}{图2-2-3}可知，该系统应采用什么调度算法？}
+\OSERR{（2）把\OSEToPage{100}{图2-2-3}中每个状态变化的可能原因填写在\OSEToPage{100}{表2-2-1}中。}
+\OSETable{2-2-1}{状态变化的可能原因（空表）}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}p{.29\linewidth}|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}状态变化编号&可能原因\\\hline
+\OSEPoint{①}&\\\hline\OSEPoint{②}&\\\hline\OSEPoint{③}&\\\hline\OSEPoint{④}&\\\hline\OSEPoint{⑤}&\\\hline\OSEPoint{⑥}&\\\hline
+\end{tabularx}\par}
+\end{question}%
+\OSESection{2.3}{参考答案与解析}
+\OSERSub{2.3.1}{选择题}
+\begin{answer}{ose.p2.c02.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{1}{96}}{D}\OSERAnalysis 程序顺序执行时的封闭性是指程序在封闭的环境下运行，即程序运行时独占计算机系统的全部资源，只有本程序才能改变系统资源状态（除初始状态外）；程序一旦开始执行，其执行结果就不受外界因素影响。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{2}{96}}{D}\OSERAnalysis OS为了提高系统吞吐量和资源利用率，引入了进程来支持并发。程序是不能并发的，程序只有当被创建为进程后，才能并发执行。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{3}{96}}{B}\OSERAnalysis PCB是进程存在的唯一标志，它存储着进程的状态和优先级等信息。
+\end{answer}%

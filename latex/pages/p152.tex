@@ -1,0 +1,46 @@
+\OSEPage{152}\OSERDense
+\begin{question}{ose.p2.c06.choice.011}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{11}{156}}{\OSENP 当系统发生“抖动”时，可以采取的有效措施是\OSERBlank 。}
+\OSERR{Ⅰ．撤销部分进程\qquad Ⅱ．增加磁盘交换区的容量\qquad Ⅲ．提高用户进程的优先级}
+\OSERFour{仅Ⅰ}{仅Ⅱ}{仅Ⅲ}{仅Ⅰ、Ⅱ}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.012}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{12}{156}}{\OSENP 下列措施中，能加快虚/实地址转换的是\OSERBlank 。}
+\OSERR{Ⅰ．增大快表\qquad Ⅱ．让页表常驻内存\qquad Ⅲ．增大交换区}
+\OSERFour{仅Ⅰ}{仅Ⅱ}{仅Ⅰ、Ⅱ}{仅Ⅱ、Ⅲ}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.013}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{13}{156}}{\OSEMP 关于（进程）页表的页表项，基本分页存储管理方式和请求分页存储管理方式均须设立的字段为\OSERBlank 。}
+\OSERFour{状态位}{访问字段}{修改位}{物理块号}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.014}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{14}{156}}{\OSEMP 虚拟分页存储管理中有页表若干项，当内存中某一页面被淘汰时，可能根据下列哪项来决定是否将该页面写回外存？\OSERBlank }
+\OSERTwo{“是否在内存中”标志}{外存地址}{“修改”标志}{“访问”标志}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.015}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{15}{157}}{\OSENP 下列关于缺页处理的叙述中，错误的是\OSERBlank 。}
+\OSERLong{缺页是在地址转换时由CPU检测到的一种异常}{缺页处理是由OS提供的缺页处理程序完成的}{缺页处理程序根据页故障地址从外存读入所缺失的页面}{缺页处理完成后程序会返回发生缺页的指令的下一条指令继续执行}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.016}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{16}{157}}{\OSENP 在请求分页系统中，页面分配策略与页面置换策略不能组合使用的是\OSERBlank 。}
+\OSERTwo{可变分配，全局置换}{可变分配，局部置换}{固定分配，全局置换}{固定分配，局部置换}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.017}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{17}{157}}{（名校考研真题，单项选择题，1分）在一个请求分页系统中，系统为某进程分配了4个物理块，考虑以下页面8、1、3、6、9、8、6、1、7、0，若使用OPT页面置换算法，则访问页面9时会淘汰页面\OSERBlank 。}
+\OSERFour{8}{1}{3}{6}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.018}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{18}{157}}{\OSENP 在请求分页存储管理系统中，采用某些页面置换算法时会出现Belady异常现象，即进程的缺页次数会随着分配给该进程的页框个数的增加而增加。下列页面置换算法中，可能出现Belady异常现象的是\OSERBlank 。}
+\OSERR{Ⅰ．LRU页面置换算法\quad Ⅱ．FIFO页面置换算法\quad Ⅲ．OPT页面置换算法}
+\OSERFour{仅Ⅱ}{仅Ⅰ、Ⅱ}{仅Ⅰ、Ⅲ}{仅Ⅱ、Ⅲ}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.019}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{19}{157}}{\OSENP 系统为某进程分配了4个页框，该进程已访问的页号序列为2、0、2、9、3、4、2、8、2、4、8、4、5。若进程要访问的下一个页面的页号为7，依据LRU页面置换算法应淘汰的页面的页号是\OSERBlank 。}
+\OSERFour{2}{3}{4}{8}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.020}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{20}{157}}{\OSENP 某系统采用LRU页面置换算法和局部置换策略，若系统为进程P预分配了4个页框，进程P访问页面的页号序列为0、1、2、7、0、5、3、5、0、2、7、6，则进程P在访问上述页面的过程中，产生页面置换的总次数是\OSERBlank 。}
+\OSERFour{3}{4}{5}{6}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.021}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{21}{158}}{\OSENP 某系统采用改进型Clock页面置换算法，页表项}

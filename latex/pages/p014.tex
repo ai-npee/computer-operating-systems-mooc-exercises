@@ -1,0 +1,18 @@
+\OSEPage{14}
+\fontsize{9.85bp}{14.5bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c02.application.022}{application}\OSEQuestion{22}{（考研真题）现代 OS 一般都提供多进程（或称多任务）运行环境，回答以下问题。\par
+（1）为支持多进程的并发执行，系统必须建立哪些关于进程的数据结构？\par
+（2）为支持进程状态的变迁，系统至少应提供哪些进程控制原语？\par
+（3）在执行每一个进程控制原语时，进程状态会发生什么变化？相应的数据结构会发生什么变化？}
+\end{question}\begin{answer}{ose.p1.c02.application.022}{application}\OSEAnswer （1）为支持多进程的并发执行，系统必须建立关于进程的相关数据结构，包括PCB和队列结构（如就绪队列、等待队列、运行指针等）。\par
+（2）为支持进程状态的变迁，系统应提供的进程控制原语包括：创建原语、阻塞原语、唤醒原语、撤销原语。\par
+（3）在执行每一个进程控制原语时，进程状态及相应的数据结构有4种变化情况。\OSEPoint{①}创建原语：系统为进程创建PCB，并对它进行初始化。进程状态由无变为就绪状态，新创建的进程加入就绪队列中。\OSEPoint{②}阻塞原语：进程状态从运行状态变为阻塞状态，并将阻塞进程的PCB插入相应的阻塞队列中。\OSEPoint{③}唤醒原语：进程状态从阻塞状态变为就绪状态，从阻塞队列中删除该进程，并将其插入就绪队列中。\OSEPoint{④}撤销原语：进程状态从运行状态变为消亡状态，系统撤销该进程的PCB。
+\end{answer}\OSEChapter{3}{处理机调度与死锁}
+\OSESection{3.1}{简答题参考答案}
+\begin{question}{ose.p1.c03.short.001}{short}\OSEQuestion{1}{高级调度与低级调度的主要任务是什么？为什么要引入中级调度？}
+\end{question}\begin{answer}{ose.p1.c03.short.001}{short}\OSEAnswer \OSEPoint{①}高级调度的对象是作业。它的主要任务是根据某种算法，决定将外存上处于后备队列中的哪几个作业调入内存，为它们创建进程、分配必要的资源，并将它们放入就绪队列。\OSEPoint{②}低级调度的对象是进程（或内核级线程）。它的主要任务是根据某种算法，决定就绪队列中的哪个进程获得处理机，并由分派程序将处理机分配给被选中的进程。\par
+引入中级调度的主要目的是提高内存利用率和系统吞吐量。为此，应把那些暂时不能运行的进程调至外存等待，把进程状态改为就绪驻外存状态或挂起状态。当它们已具备运行条件且内存又有空间时，由中级调度来决定把外存上的那些已具备运行条件的就绪进程再重新调入内存，并修改它们的状态为就绪状态，挂在就绪队列上等待。
+\end{answer}\begin{question}{ose.p1.c03.short.002}{short}\OSEQuestion{2}{何谓作业和 JCB（job control block，作业控制块）？}
+\end{question}\begin{answer}{ose.p1.c03.short.002}{short}\OSEAnswer \OSEPoint{①}作业包含通常所说的程序和数据，还配有作业说明书。系统根据该说明书对程序的运行进行控制。批处理系统中是以作业为基本单位将其从外存调入内存的。\OSEPoint{②}JCB是作业在系统中存在的标志。为了管理和调度作业，为每个作业设置一个JCB，用于记录管理和调度作业所需的全部信息。
+\end{answer}\begin{question}{ose.p1.c03.short.003}{short}\OSEQuestion{3}{在什么情况下需要使用 JCB？其中包含了哪些内容？}
+\end{question}\begin{answer}{ose.p1.c03.short.003}{short}\OSEAnswer 当一个作业进入系统时，便由“作业注册”程序为该作业建立一个JCB，再

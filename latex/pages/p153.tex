@@ -1,0 +1,40 @@
+\OSEPage{153}\OSERDense
+\noindent 中字段A为访问位，M为修改位。A=0表示页最近没有被访问，A=1表示页最近被访问过。M=0表示页没有被修改过，M=1表示页被修改过。按（A，M）形式可将页分为4类：（0，0）、（1，0）、（0，0）、（1，1），则该页面置换算法淘汰页的次序为\OSERBlank：
+\OSERLong{（0，0）、（0，1）、（1，0）、（1，1）}{（0，0）、（1，0）、（0，1）、（1，1）}{（0，0）、（0，1）、（1，1）、（1，0）}{（0，0）、（1，1）、（0，1）、（1，0）}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.022}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{22}{158}}{\OSEMP 在请求分页存储管理中，缺页率与进程所分得的内存页面数、\OSERBlank 、进程页面流的走向等因素有关。}
+\OSERFour{页表的位置}{页面置换算法}{外存管理算法}{进程调度算法}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.023}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{23}{158}}{\OSENP 下列因素中，影响请求分页系统有效（平均）访存时间的是\OSERBlank 。}
+\OSERR{Ⅰ．缺页率\quad Ⅱ．磁盘读/写时间\quad Ⅲ．内存访问时间\quad Ⅳ．执行缺页处理程序的CPU时间}
+\OSERFour{仅Ⅱ、Ⅲ}{仅Ⅰ、Ⅳ}{仅Ⅰ、Ⅱ、Ⅲ}{Ⅰ、Ⅱ、Ⅲ、Ⅳ}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.024}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{24}{158}}{\OSENP 某进程访问页面的页号序列如\OSEToPage{153}{图2-6-2}所示。}
+\par{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]\draw[->] (-5,0)--(5.1,0) node[below left]{时间};\node[above left,inner sep=1pt] at (.3,0){\small $\cdots,\ 1,\ 3,\ 4,\ 5,\ 6,\ 0,\ 3,\ 2,\ 3,\ 2,$};\node[above right,inner sep=1pt] at (.3,0){\small $0,\ 4,\ 0,\ 3,\ 2,\ 9,\ 2,\ 1,\ \cdots$};\draw[->] (.3,-.44) node[below]{$t$}--(.3,.24);\end{tikzpicture}\par}
+\OSEFigure{2-6-2}{页面页号序列图}
+\OSERR{若工作集的窗口大小为6，则在$t$时刻的工作集为\OSERBlank。}
+\OSERTwo{$\{6,0,3,2\}$}{$\{2,3,0,4\}$}{$\{0,4,3,2,9\}$}{$\{4,5,6,0,3,2\}$}
+\end{question}%
+\begin{question}{ose.p2.c06.choice.025}{choice}%
+\OSERQ{\OSEPairNumber{q}{6}{25}{158}}{（名校考研真题，单项选择题，1分）“抖动”是指在请求分页存储管理系统中，由于\OSERBlank 设计不当或者进程分配的物理页面数量太少，刚被淘汰的页面很快又被调入内存，如此反复，使大量的CPU时间花费在了页面置换上的现象。}
+\OSERTwo{进程调度算法}{磁盘调度算法}{作业调度算法}{页面置换算法（即页面淘汰算法）}
+\end{question}%
+\OSERSub{6.2.2}{填空题}
+\begin{question}{ose.p2.c06.fill.026}{fill}%
+\OSERQ{\OSEPairNumber{q}{6}{26}{158}}{（名校考研真题，填空题，1分）在请求分页存储管理系统中，逻辑地址长度为16位，每页的大小为2KB，部分页表如\OSEToPage{153}{表2-6-1}所示。}
+\OSETable{2-6-1}{页表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}页号&物理块号&页号&物理块号\\\hline
+0&4&2&6\\\hline
+1&10&3&2\\\hline
+\end{tabularx}\par}
+\OSERR{则逻辑地址0EC5H所对应的物理地址为\OSERBlank H。}
+\end{question}%
+\begin{question}{ose.p2.c06.fill.027}{fill}%
+\OSERQ{\OSEPairNumber{q}{6}{27}{158}}{在请求分页系统中，地址转换过程可能会因为\OSERBlank 、\OSERBlank 和\OSERBlank 等原因而产生中断。}
+\end{question}%
+\begin{question}{ose.p2.c06.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{6}{28}{158}}{为了实现请求分页存储管理，应在基本分页的基础上增加\OSERBlank 、\OSERBlank 、\OSERBlank 和\OSERBlank 等数据项。}
+\end{question}%

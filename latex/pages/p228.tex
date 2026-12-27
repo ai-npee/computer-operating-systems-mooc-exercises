@@ -1,0 +1,40 @@
+\OSEPage{228}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}
+因此，平均周转时间$T=\dfrac{60+20+20+90}4=47.5\mathrm{min}$。（2分）
+\end{answer}%
+\begin{answer}{ose.p4.m2.short.005}{short}%
+\osq{5}\textbf{【参考答案及评分标准】}为了提高系统的适应性和均衡性，避免死锁的产生，设备分配必须考虑安全性问题。（2分）
+\par 设备无关性使得用户的应用程序独立于实际的物理设备，这不仅方便了用户，而且增加了设备分配的灵活性，也便于实现I/O重定向。（2分）
+\par 银行家算法就是检查系统安全性的一种典型算法。（2分）
+\end{answer}%
+\oslevel{4}{四、综合应用题（共2题，每题12分，共24分）}
+\begin{answer}{ose.p4.m2.application.001}{application}%
+\osq{1}\textbf{【参考答案及评分标准】}
+\par（1）页面大小为4KB。（2分）
+\par（2）依次访问的逻辑页面的页面号为：5、3、4、3、7、6、4、3、7。（3分）
+\par（3）页面置换过程如下图所示。
+\par
+{\centering\resizebox{.89\linewidth}{!}{\begin{tabular}{>{\columncolor{black!15}}c|c|c|c|c|c|c|c|c|c|c}\hline 页面号&3&5&3&4&3&7&6&4&3&7\\\hline &&3&5&3&4&3&7&6&4&3\\ 内存&&&&5&5&4&3&7&6&6\\ &&&&&&5&4&3&7&4\\ 缺页次数&&1&&2&&3&4&&&\\\hline\end{tabular}}\par}
+由上图可知，发生缺页中断的页为5、4、7、6，即共发生了4次缺页中断。（4分）
+\par（4）访问地址5E5FH的数据所需的时间$=1+10+1\,000+1+10=1\,022\mathrm{ns}$；
+\par 访问地址3E4FH的数据所需的时间$=1+10+10=21\mathrm{ns}$；
+\par 访问地址3EA4H的数据所需的时间$=1+10=11\mathrm{ns}$。（3分）
+\end{answer}%
+\begin{answer}{ose.p4.m2.application.002}{application}%
+\osq{2}\textbf{【参考答案及评分标准】}
+\par（1）FCFS调度算法：系统调度的次序为$\mathrm P_1,\ \mathrm P_2,\ \mathrm P_3,\ \mathrm P_4$或186、158、115、90。（2分）
+\par 存取臂移动总量$=(186-120)+(186-158)+(158-115)+(115-90)=162$。（2分）
+\par（2）SSTF调度算法：系统调度的次序为$\mathrm P_3,\ \mathrm P_4,\ \mathrm P_2,\ \mathrm P_1$或115、90、158、186。（2分）
+\par 存取臂移动总量$=(120-115)+(115-90)+(158-90)+(186-158)=126$。（2分）
+\par（3）电梯调度算法：系统调度的次序为$\mathrm P_2,\ \mathrm P_1,\ \mathrm P_3,\ \mathrm P_4$或158、186、115、90。（2分）
+\par 存取臂移动总量$=(158-120)+(186-158)+(186-115)+(115-90)=162$。（2分）
+\end{answer}%
+\oslevel{5}{五、程序设计题（共1题，每题11分，共11分）}
+\begin{answer}{ose.p4.m2.programming.001}{programming}%
+\par\textbf{【参考答案及评分标准】}
+\par（1）该问题是互斥问题，桥是汽车进程互斥使用的资源。（3分）
+\par（2）每辆汽车对应一个进程，进程数量不确定。用$\mathrm P_i$（$i=0,1,2,\ldots$）表示汽车进程；设互斥信号量为$S$，其初值为1。（2分）
+\par 汽车进程$\mathrm P_i$的执行过程可描述如下：
+\par\noindent\colorbox{black!11}{\begin{minipage}{.97\linewidth}\small 汽车进程$\mathrm P_i$（$i=0,1,2,\ldots$）\par\ttfamily
+\quad P(S);\hspace{35mm}（3分）\par\quad 汽车上桥；\par\quad 在桥上行驶；\par\quad 汽车下桥；\par\quad V(S);\hspace{35mm}（3分）\end{minipage}}
+\end{answer}%

@@ -1,0 +1,14 @@
+\OSEPage{59}\fontsize{9.65bp}{14.1bp}\selectfont
+\noindent\OSEPoint{①}在连续分配方式中，从文件的FCB中得到分配给该文件的起始物理盘块号，假设为$a0$，则字节偏移量3\,500对应的物理盘块号为$a0+3$，块内位移量为428。\par
+\OSEPoint{②}在隐式链接分配方式中，由于在每个盘块中都要留出4\,B（如最后的4\,B）来存放文件的下一个盘块号，因此字节偏移量3\,500的逻辑盘块号为$\left\lfloor\dfrac{3500}{1020}\right\rfloor=3$，而块内位移量为$3500\mathbin{\%}1020=440$。从文件的FCB中获得该文件的首个盘块的盘块号，如$b0$，通过读第$b0$块来获得分配给文件的第1个盘块的盘块号，如$b1$；再从$b1$盘块中得到第2块的盘块号，如$b2$；从$b2$盘块中得到第3块的盘块号，如$b3$。如此，便可得到字节偏移量3\,500对应的物理盘块号为$b3$，而块内位移量则为440。\par
+\OSEPoint{③}在显式链接分配方式中，从文件的FCB中得到分配给文件的首个盘块的盘块号，如$c0$，然后在FAT的第$c0$项中得到分配给文件的第1个盘块的盘块号，如$c1$；再在FAT的第$c1$项中得到文件的第2个盘块的盘块号，如$c2$；在FAT的第$c2$项中得到文件的第3个盘块的盘块号，如$c3$。如此，便可获得字节偏移量3\,500对应的物理盘块号为$c3$，而块内位移量则为428。\par
+\OSEPoint{④}在索引分配方式中，从文件的FCB中得到索引表的地址。从索引表的第3项（距离索引表首字节12\,B的位置）可获得字节偏移量3\,500对应的物理盘块号，而块内位移量为428。
+\end{answer}\begin{question}{ose.p1.c09.calculation.013}{calculation}\OSEQuestion{13}{（考研真题）对于容量为200\,GB的硬盘，若采用FAT文件系统且盘块大小设定为4\,KB，则请问其FAT表项长度应当选用16位还是32位（采用二进制表示）？其FAT共须占用多少字节的空间？}
+\end{question}\begin{answer}{ose.p1.c09.calculation.013}{calculation}\OSEAnswer \OSEPoint{①}该硬盘共有盘块号$N=\dfrac{200\,\mathrm{GB}}{4\,\mathrm{KB}}=50\mathrm M$个，因此FAT中至少要有50M个表项来记录各盘块的使用情况，由于$32\mathrm M<50\mathrm M<64\mathrm M$，表项长度至少用26位二进制表示。为了便于存取，FAT选用32位表示。\OSEPoint{②}因为FAT有50M个表项，FAT表项长度为32位，即$\dfrac{32}{8}=4\,\mathrm B$，因此，FAT共占用$50\mathrm M\times4\,\mathrm B=200\,\mathrm{MB}$的空间。
+\end{answer}\begin{question}{ose.p1.c09.calculation.014}{calculation}\OSEQuestion{14}{某个容量为1.44\,MB的软盘，共有80个柱面，每个柱面上有18个盘块，盘块大小为1\,KB，盘块和柱面均从0开始编号。文件A依次占据了20、500、750、900这4个盘块，其FCB位于51号盘块上，磁盘最后一次访问的是50号盘块。若采用隐式链接分配方式，则请计算顺序存取该文件的全部内容需要的磁盘寻道距离。}
+\end{question}\begin{answer}{ose.p1.c09.calculation.014}{calculation}\OSEAnswer 要想顺序存取该文件，须先访问其FCB，得到首个物理盘块号，然后依次访问文件的所有盘块。由此可知，该文件访问顺序为51、20、500、750、900号盘块，对应的磁道号依次为2、1、27、41、50，磁头当前位于50号盘块（即2号磁道）上，因此，磁盘寻道距离为
+\[(2-2)+(2-1)+(27-1)+(41-27)+(50-41)=50.\]
+\end{answer}\begin{question}{ose.p1.c09.calculation.015}{calculation}\OSEQuestion{15}{（考研真题）某文件系统采用索引物理结构存储文件，磁盘空间为1\,000GB。一个目录项可以存储10个盘块的地址，前9个为直接地址，最后一个为一级间址。若盘块的大小为512\,B，则该文件系统最大能支持的文件大小是多少？}
+\end{question}\begin{answer}{ose.p1.c09.calculation.015}{calculation}\OSEAnswer 9个直接地址支持的文件长度是$9\times512\,\mathrm B=4.5\,\mathrm{KB}$。由于一个目录项可以存放10个盘块的地址，因此一级间址可以存放10个目录项的地址，1个一级间址可以存放的文件大小为$10\times512\,\mathrm B=5\,\mathrm{KB}$。该系统能支持的最大文件长度为$9\times512\,\mathrm B+10\times512\,\mathrm B=9.5\,\mathrm{KB}$。
+\end{answer}\begin{question}{ose.p1.c09.calculation.016}{calculation}\OSEQuestion{16}{（考研真题）某文件系统采用混合索引分配方式，如图1-9-6所示，有10个直接块（每个直接块指向1个数据块）、1个一级间接块、1个二级间接块和1个三级间接块，间接块指向的是1个索引块，每个索引块和数据块的大小均为512\,B，索引块编号的大小为4\,B。\par
+（1）若只使用直接块，则文件最大为多少字节？\par（2）在该系统中能存储的文件最大是多少？\par（3）若读取某文件第10\,MB的内容，则需要访问磁盘几次？}

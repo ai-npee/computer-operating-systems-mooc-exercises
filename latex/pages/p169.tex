@@ -1,0 +1,46 @@
+\OSEPage{169}\input{pages/cn6-layout}\osesixstart
+\noindent 断驱动I/O方式，允许I/O设备中断CPU并请求服务，使CPU向I/O控制器发送读命令后可以继续做其他工作。直接存储器访问I/O方式是在一块数据传送结束时才中断CPU。I/O通道方式是当一组数据传送完毕后才请求CPU干预，可以有效实现CPU、通道和I/O设备三者的并行操作。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.007}{choice}%
+\osans{7}{D}
+\osexpl 设备独立性，即应用程序独立于具体使用的物理设备。为了实现设备独立性，引入了逻辑设备和物理设备这两个概念。在应用程序中，通过逻辑设备名请求使用某类设备。而系统在实际执行任务时，则必须通过物理设备名来使用实际设备。因此，系统要具有将逻辑设备名转换为对应的物理设备名的功能。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.008}{choice}%
+\osans{8}{A}
+\osexpl 用户程序对I/O设备发送请求时采用逻辑设备名，而系统在实际执行任务时采用物理设备名。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.009}{choice}%
+\osans{9}{D}
+\osexpl 访问设备的驱动程序与具体设备无关，因此在更换设备时，应用程序无须修改，其独立于具体使用的物理设备。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.010}{choice}%
+\osans{10}{B}
+\osexpl SPOOLing的核心思想是利用磁盘（输入井、输出井）来模拟独占设备的操作，使一台独占设备变成多台可并行操作的虚拟设备。用户向独占设备提交的请求实际上被提交到了I/O井里面。从I/O井到实际物理独占设备的数据传输由SPOOLing进程统一控制和调度。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.011}{choice}%
+\osans{11}{D}
+\osexpl 引入SPOOLing技术是为了缓和CPU与I/O设备速度不匹配的矛盾。该技术利用多道程序中的I/O进程将低速设备上的数据传送到高速磁盘上，或者将数据从磁盘传送到低速输出设备上，其中磁盘就是外存。SPOOLing技术的特点之一是将独占设备改造成共享设备，而设备与I/O井之间的数据传输是由系统实现的。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.012}{choice}%
+\osans{12}{C}
+\osexpl 通过虚拟技术将一台独占设备虚拟成多台逻辑设备，以供多个用户进程同时使用。我们通常把这种经过虚拟的设备称为虚拟设备。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.013}{choice}%
+\osans{13}{C}
+\osexpl 在单缓冲区中，当上一个磁盘块从缓冲区读入用户区这一操作完成时，下一个磁盘块才能开始读入，最后一个磁盘块读入用户区所用的时间为$150\times10=1\,500\mathrm{ms}$，加上处理最后一个磁盘块的时间50ms，得$1\,550\mathrm{ms}$。
+\par 在双缓冲区中，缓冲区读入用户区这一操作无须等待磁盘块，10个磁盘块可以连续地从外存读入内存缓冲区，再加上最后一个磁盘块从缓冲区到用户区的传输时间50ms和处理时间50ms，可得10个磁盘块传输数据的时间为
+\[
+100\times10+50+50=1\,100\mathrm{ms}.
+\]
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.014}{choice}%
+\osans{14}{B}
+\osexpl 引入的缓冲区可以在高速设备和低速设备之间起一个速度平滑作用，用于暂时存储数据。经常被访问的数据可以放入缓冲区，以减少对慢速设备的访问次数，进而提高系统效率。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.015}{choice}%
+\osans{15}{B}
+\osexpl 缓冲是使用专用硬件缓冲器或在内存中划出一个区域，来暂时存放I/O数据的器件。引入缓冲是为了协调速度相差很大的设备之间的数据传输，减少对CPU的中断频率，放宽对中断响应时间的限制以及提高CPU和I/O设备之间的并行性。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.016}{choice}%
+\osans{16}{C}
+\osexpl SCAN调度算法为电梯调度算法，磁头先从58向199移动，再从199向15移动，因此

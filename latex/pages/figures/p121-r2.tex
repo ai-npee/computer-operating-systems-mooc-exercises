@@ -1,0 +1,8 @@
+{\centering\begin{tikzpicture}[x=.85cm,y=.63cm,font=\scriptsize,>=stealth,p/.style={circle,draw,minimum size=5.5mm,inner sep=0pt},r/.style={draw,minimum width=10mm,minimum height=5mm,inner sep=0pt}]
+\node[p](p1) at(1.8,1.6){$\mathrm P_1$};\node[p](p2) at(1.6,-1.8){$\mathrm P_2$};\node[p](p3) at(4.3,-1.8){$\mathrm P_3$};\node[p](p4) at(7,0){$\mathrm P_4$};\node[p](p5) at(7,-1.8){$\mathrm P_5$};
+\foreach \i/\x in {1/0,2/3,3/5.3}{\node[r](r\i) at(\x,0){$\bigcirc\!\bigcirc$};\node[left] at(r\i.west){$\mathrm R_{\i}$};}
+\node[r,minimum width=6mm](r4) at(5.3,1.6){$\bigcirc$};\node[above]at(r4.north){$\mathrm R_4$};\node[r,minimum width=6mm](r5) at(9,0){$\bigcirc$};\node[above]at(r5.north){$\mathrm R_5$};
+\draw[->](r1.north west)--(p1.west);\draw[->](r1.north)--(p1.south west);
+\draw[->](p1)--(r2);\draw[->](p1)--(r4);\draw[->](p2)--(r1);\draw[->](r2)--(p2);\draw[->](r2.south)--(p3.west);\draw[->](p3.north west)--(r2.south east);\draw[->](p3)--(r3);
+\draw[->](r3)--(p5);\draw[->](p5)--(r5);
+\end{tikzpicture}\par}\OSEFigure{2-3-7}{进程资源分配图2}

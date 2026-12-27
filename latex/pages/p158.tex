@@ -1,0 +1,36 @@
+\OSEPage{158}\OSERDense
+\OSERR{因此，页面置换的总次数为5次。}
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.021}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{21}{152}}{A}\OSERAnalysis 改进型Clock页面置换算法将页面分为4类，页面淘汰次序为：
+\OSERR{（A=0，M=0）该页最近既未被访问，也未被修改，是最佳淘汰页；}
+\OSERR{（A=0，M=1）该页最近未被访问，但被修改过，并不是很好的淘汰页；}
+\OSERR{（A=1，M=0）该页最近已被访问，但未被修改，有可能会再次被访问；}
+\OSERR{（A=1，M=1）该页最近已被访问且被修改过，可能会再次被访问。}
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.022}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{22}{153}}{B}\OSERAnalysis 请求分页存储管理中，影响缺页率的因素除了进程所分得的内存页面数和进程页面流的走向之外，还有页面置换算法。不同的页面置换算法在相同的情况下所得到的缺页率可能会有所不同。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{23}{153}}{D}\OSERAnalysis 在请求分页存储管理系统中，有效（平均）访存时间不仅与访问页表和访问实际物理地址中数据的时间有关，还与缺页中断的处理时间有关。Ⅰ的缺页率影响缺页中断发生的频率；Ⅱ的磁盘读/写时间影响页面调入的时间和访问物理地址的时间；Ⅲ的内存访问时间影响缺页中断的处理时间；Ⅳ中的CPU时间影响缺页中断的处理时间。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.024}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{24}{153}}{A}\OSERAnalysis 工作集的窗口大小为6，表示工作集内存放的是最近6个被访问的页面。本题中最近被访问的6个页面分别是6、0、3、2、3、2，将重复的页面去掉，形成的工作集为$\{6,0,3,2\}$。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.025}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{25}{153}}{D}\OSERAnalysis “抖动”是指刚被调出的页面又立即被调入所形成的频繁调入/调出的现象。这显然是由页面置换算法设计不当或者进程分配的物理页面数量太少导致的。
+\end{answer}%
+\OSERSub{6.3.2}{填空题}
+\begin{answer}{ose.p2.c06.fill.026}{fill}%
+\OSERA{\OSEPairNumber{a}{6}{26}{153}}{56C5}\OSERAnalysis 在请求分页存储管理方式中，分页地址结构由页号和偏移量（页内地址）构成。由页面大小为2KB可知，页内地址占分页地址的低地址部分的开始11位。由0EC5H可得其二进制地址为0000 1110 1100 0101，则页内地址为110 1100 0101，高地址部分（0000 1）表示页号，得页号为1，查\OSEToPage{153}{表2-6-1}可得对应的物理块号为10（十进制）。10转化为二进制为1010，由“物理地址=块号$\times$页面大小+偏移量（页内地址）”可得，逻辑地址0EC5H所对应的物理地址：
+\[\begin{aligned}1010\times2^{11}+110\ 1100\ 0101&=0101\ 0110\ 1100\ 0101\\&=\mathrm{56C5\,H}.\end{aligned}\]
+\end{answer}%
+\begin{answer}{ose.p2.c06.fill.027}{fill}%
+\OSERA{\OSEPairNumber{a}{6}{27}{153}}{逻辑地址越界；缺页；访问权限错误}\OSERAnalysis 在请求分页存储管理系统的地址转换过程中，在页号超过页表长度时可能产生的逻辑地址越界，以及在访问页面时因该页不在内存而产生的缺页或是发生的访问权限错误等，均会导致系统产生中断。
+\end{answer}%
+\begin{answer}{ose.p2.c06.fill.028}{fill}%
+\OSERA{\OSEPairNumber{a}{6}{28}{153}}{状态位；访问字段；修改位；外存地址}\OSERAnalysis 为了满足页面换进/换出的需要，在请求页表中又增加了4个字段：状态位、访问字段、修改位、外存地址。
+\end{answer}%
+\begin{answer}{ose.p2.c06.fill.029}{fill}%
+\OSERA{\OSEPairNumber{a}{6}{29}{154}}{预调页策略；请求调页策略}\OSERAnalysis 为了确定系统将进程运行时所缺的页面调入内存的时机，可采取预调页策略或请求调页策略。
+\end{answer}%

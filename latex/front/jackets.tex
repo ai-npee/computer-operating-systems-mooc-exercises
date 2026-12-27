@@ -1,0 +1,38 @@
+\input{front/series-art}
+\definecolor{OSEBlue}{HTML}{3D7BB9}\definecolor{OSEPanel}{HTML}{507AAA}
+\newcommand{\OSEBadge}{\node[anchor=west,fill=black!75,text=white,inner sep=.7bp,font=\heiti\fontsize{8bp}{9bp}\selectfont] at(15,16.8){高等学校计算机专业核心课};
+\node[anchor=west,fill=red!63!black,text=white,inner sep=.65bp,font=\heiti\fontsize{8.2bp}{9bp}\selectfont] at(32,21.6){\bfseries 名师精品\,\textnormal{·系列教材}};}
+\newcommand{\OSEFrontCover}[1]{\begingroup
+\ifnum#1=1\OSELeaf{cover}{封面}{}\else\OSELeaf{inner}{内封}{}\selectcolormodel{gray}\fi
+\MOOCJacketBegin
+\ifnum#1=1\fill[OSEBlue](0,204.7)rectangle(185,260);\else\fill[white,opacity=.90](0,204.7)rectangle(185,260);\fi
+\OSEBadge
+\ifnum#1=1\fill[black!45](38.8,42.3)rectangle(148.8,176.7);\fill[white](37.4,40.8)rectangle(147.3,175.7);\fill[OSEPanel](40.1,43.5)rectangle(144.5,173);\def\fg{white}\def\subfg{white}\else
+\fill[black!55](37.4,40.8)rectangle(147.3,175.7);\fill[white!96!black](40.1,43.5)rectangle(144.5,173);\def\fg{black!88}\def\subfg{black!54}\fi
+\node[font=\MOOCDisplay\bfseries\fontsize{42bp}{52bp}\selectfont,align=center,text=\fg]at(92.3,76.4){计算机\\操作系统};
+\node[font=\heiti\fontsize{28bp}{31bp}\selectfont,text=\subfg]at(92.3,102.4){习题与考研真题解析};
+\node[font=\songti\fontsize{9.8bp}{15bp}\selectfont,align=center,text=\fg]at(92.3,121.6){姜华　赵阳　王艳秋　\textbf{主编}\\汤小丹　\textbf{主审}};
+\node[font=\bfseries\fontsize{15.9bp}{20bp}\selectfont,text=\subfg,align=center] at(92.3,155)
+{ANALYSIS OF EXERCISES AND\\POSTGRAD ENTRANCE EXAM FOR\\COMPUTER OPERATING SYSTEM};
+\ifnum#1=1
+\node[font=\songti\fontsize{8.8bp}{16bp}\selectfont,align=center,text=white]at(92.3,221){汤小丹《计算机操作系统（慕课版）》配套教材\\详解课后习题、考研真题与典型考题，题量充足，题型丰富\\提供多套考试模拟卷，配套录制复习指导微课视频};
+\begin{scope}[shift={(48.8,243.1)},draw=white,line width=.85mm,line join=miter]
+\draw(0,6.9)--(0,0)--(5.7,0)--(5.7,4.5)--(3.8,4.5)--(3.8,2.1)--(2,2.1)--(2,6.2)--(6.3,6.2)--(6.3,1.7);\end{scope}
+\node[anchor=west,inner sep=0pt,font=\songti\bfseries\fontsize{12.3bp}{13bp}\selectfont,text=white]at(58.5,246.5){中国工信出版集团};
+\begin{scope}[shift={(102.1,249.3)},draw=white,line width=.29mm]\foreach \h in {0,1,2,3,4}{\draw(0,-\h-.7)--(1.1,-\h)--(4.95,-\h-2.3);}\end{scope}
+\node[anchor=west,inner sep=0pt,font=\songti\bfseries\fontsize{11.4bp}{12bp}\selectfont,text=white]at(108.4,245){人民邮电出版社};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{4.8bp}{5bp}\selectfont,text=white]at(108.5,248.1){POSTS \& TELECOM PRESS};
+\else\node[font=\songti\fontsize{12bp}{18bp}\selectfont,align=center]at(92.3,246){人 民 邮 电 出 版 社\\{\small 北　京}};\fi
+\MOOCJacketEnd\endgroup}
+\newcommand{\OSEBackCover}{\OSELeaf{back}{封底}{}\MOOCJacketBegin
+\fill[white](37.4,40.8)rectangle(147.3,157.4);\fill[OSEPanel](40.1,43.5)rectangle(144.5,154.7);
+\node[align=center,text=white,font=\heiti\bfseries\fontsize{12bp}{14bp}\selectfont]at(92.3,53.1){本／书／特／色};
+\node[anchor=north,text width=92mm,inner sep=0pt,text=white,font=\songti\fontsize{9.1bp}{15bp}\selectfont]at(92.3,61.3){
+\textbf{1. 详细讲解课后习题，拓展解读考研真题}\\本书针对主教材各章节后的多类型习题（简答题、计算题、综合应用题）进行详细分析并给出参考答案，同时，拓展编排了足量考研真题，并进行了解题思路与参考答案解析，以帮助读者扎实巩固理论所学。\\[4pt]
+\textbf{2. 紧扣考研大纲要求，分析知识体系要点}\\根据操作系统考研大纲要求，编者不仅总结了各章学习目标，以指明学习方向，而且绘制了各章知识导图，分析知识体系要点，阐明实战能力提升思路，以帮助读者稳步提升知识技能。\\[4pt]
+\textbf{3. 配套建设多种教辅资源，助力教学工作顺利开展}\\在详解多类型习题的同时，编者编排了多套考试模拟卷（含评分标准），录制了与考研相关的各章内容复习指导微课视频，帮助读者系统梳理重点知识，助力教师顺利开展教学工作。};
+\node[anchor=west,font=\bfseries\heiti\fontsize{15bp}{18bp}\selectfont] at(35,218){人邮教育};\node[anchor=west,font=\small] at(35,228){教材服务热线：010-81055256};
+\node[anchor=west,font=\small] at(35,235){反馈／投稿／推荐信箱：315@ptpress.com.cn};
+\node[anchor=west,font=\small] at(35,242){人邮教育服务与资源下载社区：www.ryjiaoyu.com};
+\node[anchor=west,font=\scriptsize] at(16,252){封面设计：董志桢};
+\node[font=\sffamily\scriptsize] at(151,219){ISBN 978-7-115-56347-7};\MOOCJacketEnd}

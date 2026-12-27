@@ -1,0 +1,13 @@
+\OSEPage{53}\fontsize{9.9bp}{14.55bp}\selectfont
+\end{answer}\OSESection{8.2}{计算题参考答案}
+\begin{question}{ose.p1.c08.calculation.013}{calculation}\OSEQuestion{13}{一个文件系统中，FCB占64\,B，一个盘块大小为1\,KB，采用单级文件目录，假如文件目录中有3\,200个目录项，则检索一个文件平均需要访问磁盘大约多少次？}
+\end{question}\begin{answer}{ose.p1.c08.calculation.013}{calculation}\OSEAnswer 文件目录中共有3\,200个目录项，每个目录项占64\,B，因此，该目录文件共占用$3\,200\times64\,\mathrm B=200\,\mathrm{KB}$，相当于200个盘块。查找一个目录项，平均需要调入盘块$\dfrac{N+1}{2}=\dfrac{200+1}{2}\approx100$次。
+\end{answer}\begin{question}{ose.p1.c08.calculation.014}{calculation}\OSEQuestion{14}{在某个文件系统中，每个盘块为512\,B，FCB占64\,B，其中文件名占8\,B。如果索引节点编号占2\,B，则针对一个存放在磁盘上的、具有256个目录项的目录，请分别计算引入索引节点前后，为找到某个文件的FCB而平均启动磁盘的次数。}
+\end{question}\begin{answer}{ose.p1.c08.calculation.014}{calculation}\OSEAnswer \OSEPoint{①}在引入索引节点前，每个目录项中均会存放对应文件的FCB，故256个目录项的目录须占用$\dfrac{256\times64}{512}=32$个盘块。因此，该目录中检索到一个文件平均启动磁盘的次数为$\dfrac{32+1}{2}=16.5\approx17$次。\par
+\OSEPoint{②}在引入索引节点后，每个目录项中须存放文件名和索引节点编号，因此256个目录项的目录总共需要占用$\dfrac{256\times(8+2)}{512}=5$个盘块。因此，找到匹配的目录项平均需要启动$\dfrac{5+1}{2}=3$次磁盘；得到索引节点编号后，还须启动磁盘以将对应文件的索引节点读入内存，故平均需要启动磁盘4次。因此，引入索引节点后可减少启动磁盘的次数，提高了检索文件的速度。
+\end{answer}\begin{question}{ose.p1.c08.calculation.015}{calculation}\OSEQuestion{15}{（考研真题）设文件$\mathrm F_1$的当前引用计数值为1，先建立$\mathrm F_1$的符号链接（软链接）文件$\mathrm F_2$，再建立$\mathrm F_1$的硬链接文件$\mathrm F_3$，然后删除$\mathrm F_1$。此时，$\mathrm F_2$和$\mathrm F_3$的引用计数值分别是多少？}
+\end{question}\begin{answer}{ose.p1.c08.calculation.015}{calculation}\OSEAnswer \OSEPoint{①}建立符号链接（软链接）时，引用计数值直接被复制，因此$\mathrm F_2$的引用计数值为1。\OSEPoint{②}建立硬链接时，引用计数值加1，$\mathrm F_3$的引用计数值为2；但在删除文件时，对于硬链接，引用计数值减1，因此删除$\mathrm F_1$后$\mathrm F_3$的引用值变为1。
+\end{answer}\begin{question}{ose.p1.c08.calculation.016}{calculation}\OSEQuestion{16}{（考研真题）索引顺序文件可能是最常见的一种逻辑文件组织形式，其不仅有效克服了变长记录文件不便于直接存取的缺点，且付出的额外存储开销也不算大，对于包含40\,000条记录的主数据文件，为了能检索到指定关键字的记录，采用索引顺序文件组织方式，平均检索效率可提高到顺序文件组织方式的多少倍（假定主数据文件和索引表均采用顺序查找法）？}
+\end{question}\begin{answer}{ose.p1.c08.calculation.016}{calculation}\OSEAnswer 若顺序文件中所含有的记录数为$N$，则检索到指定关键字的记录平均须查找$\dfrac N2$个记录。但对于索引顺序文件，检索到指定关键字的记录平均须查找$\sqrt N$个记录，因而其检索效率比顺序文件提高了约$\dfrac{\sqrt N}{2}$倍。因此，包含40\,000条记录的文件，采用索引顺序文件组织方式的平均检索效率比顺序文件提高了$\dfrac{\sqrt{40\,000}}{2}=100$倍。
+\end{answer}\begin{question}{ose.p1.c08.calculation.017}{calculation}\OSEQuestion{17}{（考研真题）某文件系统的目录由文件名和索引节点编号构成。若每个目录项的长度均为64\,B，其中4\,B存放索引节点编号，60\,B存放文件名。文件名由小写英文字母构成，则该文件系统能创建的文件数量上限为多少？}
+\end{question}\begin{answer}{ose.p1.c08.calculation.017}{calculation}\OSEAnswer 创建的文件数量上限等于索引节点数量上限，索引节点为4\,B，即为32位，故最多有$2^{32}$个索引节点，即最多能创建$2^{32}$个文件。

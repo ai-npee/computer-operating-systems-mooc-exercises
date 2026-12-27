@@ -1,0 +1,27 @@
+\OSEPage{48}\fontsize{9.75bp}{14.2bp}\selectfont
+\noindent 每秒产生的中断次数多达几百万甚至更多，这同样会给CPU带来极大的计算资源开销。并且PC现在通常没有通道机制。因此DMA方式是DVD这种高速设备通常采用的I/O控制方式。
+\end{answer}\begin{question}{ose.p1.c07.application.020}{application}\OSEQuestion{20}{除了FCFS调度算法外，所有磁盘调度算法都不公平，例如会造成有些请求“饥饿”，试分析：\par（1）为什么不公平？\par（2）如何构建一种公平性调度算法？\par（3）为什么公平性在分时系统中是一个很重要的指标？}
+\end{question}\begin{answer}{ose.p1.c07.application.020}{application}\OSEAnswer\par
+（1）比如SSTF调度算法，其要求访问的磁道与当前磁头所在的磁道距离最近，以使每次的寻道时间最短，如果新进程请求要访问的磁道与磁头当前所在的磁道距离较近，则必会优先被满足，进而就会产生“饥饿”现象。在SCAN调度算法中，若磁头刚在某方向上越过某一磁道，某进程就发出此磁道的访问请求，则此时进程会等待，即等磁头继续从该方向访问剩余磁道后，反方向再扫描完所有要访问的磁道，然后处理此进程的请求，这会致使该进程的等待时间在最坏情况下为$2T$（$T$为由里向外或由外向里单向扫描完要访问的磁道所需的时间）。CSCAN调度算法会始终保持一个方向依次访问所有磁道；但当有进程反复地请求某个磁道的I/O操作时，该进程就会垄断整个磁盘设备，进而发生磁臂粘着现象。\par
+（2）公平性调度算法的整体思想是避免某请求长时间等待。为此，可划定一个时间界限，把这段时间内尚未得到服务的请求强制移到队列首部，并标记任务新请求不能插到这些请求前。在SSTF调度算法中，可以重新排列这些老请求，以优先处理它们。\par
+（3）公平性在分时系统中可避免分时进程等待时间过长而产生超长的响应时间。
+\end{answer}\begin{question}{ose.p1.c07.application.021}{application}\OSEQuestion{21}{假设有4个记录（A、B、C、D）被存放在磁盘的某个磁道上，该磁道被划分成4块，每块存放1个记录，其布局如表1-7-1所示。\par
+现在要顺序处理这些记录。假定磁盘转速为20\,ms/r，处理程序每次从磁盘读出一个记录后要花5\,ms对其进行处理，若磁头现在处于首个逻辑记录的始点位置，则请问：\par（1）处理程序处理完这4个记录所花费的时间是多少？\par（2）按最优化分布重新安排这4个逻辑记录，写出记录的安排顺序，并计算处理所需要的时间。}
+\end{question}\begin{answer}{ose.p1.c07.application.021}{application}\OSEAnswer\par
+（1）磁盘旋转速度为20\,ms/r，磁道划分为4块，每块存放一个记录，因此读出一个记录要花5\,ms。优化前处理记录所花费的总时间为
+\[(5+5)+(5\times4+5)+(5\times4+5)+(5\times4+5)=85\,\mathrm{ms}.\]
+（2）优化后记录的安排顺序为A、C、B、D，如表1-7-2所示。\par
+\noindent\begin{minipage}[t]{.46\linewidth}\OSETable{1-7-1}{记录存放布局情况}{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{1}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}块号&记录号\\\hline
+1&A\\\hline
+2&B\\\hline
+3&C\\\hline
+4&D\\\hline
+\end{tabularx}\par}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\OSETable{1-7-2}{优化后记录存放布局情况}{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{1}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}块号&记录号\\\hline
+1&A\\\hline
+2&C\\\hline
+3&B\\\hline
+4&D\\\hline
+\end{tabularx}\par}\end{minipage}

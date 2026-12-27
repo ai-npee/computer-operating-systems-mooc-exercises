@@ -1,0 +1,36 @@
+\OSEPage{215}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\begin{answer}{ose.p3.e1.application.012}{application}%
+\osq{12}（7分）\textbf{【答案解析】}
+\par（1）页面大小$=2^{12}\mathrm B=4\mathrm{KB}$，数组元素占4B，每个页面存放1K个数组元素，1080 0000H的虚页号为1080H，二维数组$a$中一行的元素个数与每个页面存放的元素个数相同，故$a[0]$存放的虚页号为1080H，$a[1]$存放的虚页号为1081H，$a[1][2]$的虚地址为
+\[
+ 1081\ 0000\mathrm H+2\times4=1081\ 0008\mathrm H.
+\]
+1081 0008H=0001 0000 1000 0001 0000 0000 0000 1000，对应的页目录号为66，页号为16。页目录的长度为4B，66号页目录项的物理地址为$0020\ 1000\mathrm H+66\times4=0020\ 1108\mathrm H$。该目录项中存放的页框号为00301H，故该页框的起始地址为0030 1000H，$a[1][2]$所在页的页号为16，每个页表项为4B，故$a[1][2]$所在页对应的页表项的物理地址为$0030\ 1000\mathrm H+16\times4=0030\ 1040\mathrm H$。
+\par（2）数组$a$在虚地址空间中所占的区域必须连续，在物理地址空间中所占的区域可以不连续。
+\par（3）按行遍历的局部性更好。二维数组$a$中行的元素个数与每个页面存放的元素个数相同，故一行中的所有元素均可存放在同一个页面中，行遍历时遍历同一行中的所有元素所须访问的是同一个页面。
+\end{answer}%
+\osexam{a2}{考研真题卷（二）参考答案与解析}
+\begin{center}\bfseries\fontsize{13.5bp}{16.5bp}\selectfont 2019年全国硕士研究生入学统一考试\\计算机科学与技术学科联考\\计算机学科专业基础综合试题（操作系统部分参考答案）\end{center}
+\oslevel{1}{一、单项选择题：每小题2分。下列每题给出的四个选项中，只有一个选项符合题目要求。}
+\par
+\begin{answerkey}{ose.p3.e2.choice}%
+{\centering\begin{tabularx}{\linewidth}{>{\columncolor{black!15}\centering\arraybackslash}X|*{9}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline 题号&1&2&3&4&5&6&7&8&9&10\\\hline 答案&\OSEAnswerCell{ose.p3.e2.choice.001}{B}&\OSEAnswerCell{ose.p3.e2.choice.002}{C}&\OSEAnswerCell{ose.p3.e2.choice.003}{C}&\OSEAnswerCell{ose.p3.e2.choice.004}{B}&\OSEAnswerCell{ose.p3.e2.choice.005}{C}&\OSEAnswerCell{ose.p3.e2.choice.006}{B}&\OSEAnswerCell{ose.p3.e2.choice.007}{C}&\OSEAnswerCell{ose.p3.e2.choice.008}{B}&\OSEAnswerCell{ose.p3.e2.choice.009}{A}&\OSEAnswerCell{ose.p3.e2.choice.010}{C}\\\hline\end{tabularx}\par}
+\end{answerkey}%
+\oslevel{2}{二、综合应用题}
+\begin{answer}{ose.p3.e2.application.011}{application}%
+\osq{11}（8分）\textbf{【答案解析】}
+\par\noindent\colorbox{black!11}{\begin{minipage}{.97\linewidth}\small\ttfamily
+\begin{tabular}{@{}ll@{}}// 信号量&\\
+semaphore bowl ;&// 用于协调哲学家对碗的使用\\
+semaphore chopsticks[n] ;&// 用于协调哲学家对筷子的使用\\
+for(int i=0 ; i<n ; i++)&\\
+\quad chopsticks[i].value=1 ;&// 设置两个哲学家之间筷子的数量\\
+bowl.value=m ;&// 碗的数量，初值为m\\
+pi()\{&\\
+\quad while(TRUE)\{&// 哲学家i的程序\\
+\qquad 思考 ;&\\
+\qquad P(bowl) ;&// 取碗\\
+\qquad P(chopsticks[i]) ;&// 取左边筷子\\
+\qquad P(chopsticks[(i+1)MOD n]) ;&// 取右边筷子
+\end{tabular}\end{minipage}}

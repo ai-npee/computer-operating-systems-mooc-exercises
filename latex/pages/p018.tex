@@ -1,0 +1,21 @@
+\OSEPage{18}
+\fontsize{9.5bp}{13.8bp}\selectfont
+\end{question}\begin{answer}{ose.p1.c03.calculation.019}{calculation}\OSEAnswer 本题分步解答如下。\par
+\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}\setlength{\parindent}{2em}
+（1）采用非抢占式优先级（短进程优先）调度算法，各进程执行次序如图1-3-1所示。在0时刻，进程$\mathrm P_1$到达，$\mathrm P_1$获得处理机。由于不可抢占，因此$\mathrm P_1$会一直运行到9时刻结束；在9时刻，所有进程到达，根据短进程优先调度，$\mathrm P_3$获得处理机，然后是$\mathrm P_5$；$\mathrm P_2$和$\mathrm P_4$的预计运行时间一样，按照FCFS原则，$\mathrm P_2$优先获得处理机，最后是$\mathrm P_4$。
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}\centering
+\input{pages/figures/p018-process-time}
+\OSEFigure{1-3-1}{进程运行时间关系图}\end{minipage}\par
+（2）周转时间$=$完成时间$-$作业到达时间。因此$\mathrm P_1$的周转时间是$9-0=9$，$\mathrm P_2$的周转时间是$16-0.4=15.6$，$\mathrm P_3$的周转时间是$10-1=9$，$\mathrm P_4$的周转时间是$20-5.5=14.5$，$\mathrm P_5$的周转时间是$12-7=5$。这5个进程的平均周转时间为
+\[\dfrac{9+15.6+9+14.5+5}{5}=10.62\text{。}\]
+\end{answer}\begin{question}{ose.p1.c03.calculation.020}{calculation}\OSEQuestion{20}{（考研真题）假定要在一台处理机上执行表1-3-2所示的作业，且假定这些作业在时刻0以1，2，3，4，5的顺序到达。请说明分别采用 FCFS、RR（时间片为1）、SJF及非抢占式优先级调度算法时，这些作业的执行情况（优先级的高低顺序依次为1到5）。针对上述每种调度算法，给出平均周转时间和平均带权周转时间。}
+\OSETable{1-3-2}{作业执行时间表}
+{\centering\small\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13} 作业&执行时间&优先级\\\hline
+1&10&3\\\hline 2&1&1\\\hline 3&2&3\\\hline 4&1&4\\\hline 5&5&2\\\hline
+\end{tabularx}\par}
+\end{question}\begin{answer}{ose.p1.c03.calculation.020}{calculation}\OSEAnswer 本题分步解答如下。\par
+（1）作业执行顺序如图1-3-2所示。\par
+{\centering\input{pages/figures/p018-gantt}\par}
+\OSEFigure{1-3-2}{作业执行顺序图}
+（2）各个作业对应于各个算法的周转时间和带权周转时间见表1-3-3。

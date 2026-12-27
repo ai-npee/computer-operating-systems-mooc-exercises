@@ -1,0 +1,52 @@
+\OSEPage{89}\OSERDense
+\begin{question}{ose.p2.c01.choice.022}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{22}{92}}{\OSENP 下列选项中，会导致用户进程从用户态切换到内核态的操作是\OSERBlank。}
+\OSERR{Ⅰ．整数除以零\qquad Ⅱ．sin()函数调用\qquad Ⅲ．read系统调用}
+\OSERFour{仅Ⅰ、Ⅱ}{仅Ⅰ、Ⅲ}{仅Ⅱ、Ⅲ}{Ⅰ、Ⅱ、Ⅲ}
+\end{question}%
+\begin{question}{ose.p2.c01.choice.023}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{23}{92}}{\OSEMP OS中有一组特殊的程序，它们不能被系统中断。在OS中它们称为\OSERBlank。}
+\OSERFour{初始化程序}{原语}{子程序}{控制模块}
+\end{question}%
+\begin{question}{ose.p2.c01.choice.024}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{24}{92}}{\OSENP 下列选项中，OS提供给应用程序的接口是\OSERBlank。}
+\OSERFour{系统调用}{中断}{库函数}{原语}
+\end{question}%
+\begin{question}{ose.p2.c01.choice.025}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{25}{92}}{\OSENP 若一个用户进程通过read系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是\OSERBlank。}
+\OSERR{Ⅰ．若该文件的数据不在内存中，则该进程进入睡眠等待状态}
+\OSERR{Ⅱ．请求read系统调用会导致CPU从用户态切换到内核态}
+\OSERR{Ⅲ．read系统调用的参数应包含文件名称}
+\OSERFour{仅Ⅰ、Ⅱ}{仅Ⅰ、Ⅲ}{仅Ⅱ、Ⅲ}{Ⅰ、Ⅱ、Ⅲ}
+\end{question}%
+\begin{question}{ose.p2.c01.choice.026}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{26}{93}}{\OSENP 执行系统调用的过程包括如下主要操作：\OSEPoint{①}返回用户态；\OSEPoint{②}执行陷入（trap）指令；\OSEPoint{③}传递系统调用参数；\OSEPoint{④}执行相应的服务程序。正确的执行顺序是\OSERBlank。}
+\OSERTwo{\OSEPoint{②}$\to$\OSEPoint{③}$\to$\OSEPoint{①}$\to$\OSEPoint{④}}{\OSEPoint{②}$\to$\OSEPoint{④}$\to$\OSEPoint{③}$\to$\OSEPoint{①}}{\OSEPoint{③}$\to$\OSEPoint{②}$\to$\OSEPoint{④}$\to$\OSEPoint{①}}{\OSEPoint{③}$\to$\OSEPoint{④}$\to$\OSEPoint{②}$\to$\OSEPoint{①}}
+\end{question}%
+\begin{question}{ose.p2.c01.choice.027}{choice}%
+\OSERQ{\OSEPairNumber{q}{1}{27}{93}}{\OSENP 下列关于系统调用的叙述中，正确的是\OSERBlank。}
+\OSERR{Ⅰ．在执行系统调用服务程序的过程中，CPU处于内核态}
+\OSERR{Ⅱ．OS通过提供系统调用来避免用户程序直接访问外设}
+\OSERR{Ⅲ．不同的OS为应用程序提供了统一的系统调用接口}
+\OSERR{Ⅳ．系统调用是OS内核为应用程序提供服务的接口}
+\OSERFour{仅Ⅰ、Ⅳ}{仅Ⅱ、Ⅲ}{仅Ⅰ、Ⅲ、Ⅳ}{仅Ⅰ}
+\end{question}%
+\OSERSub{1.2.2}{填空题}
+\begin{question}{ose.p2.c01.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{28}{93}}{\OSEMF OS是计算机系统中的一个\OSERBlank，它负责管理和控制计算机系统中的\OSERBlank。}
+\end{question}%
+\begin{question}{ose.p2.c01.fill.029}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{29}{93}}{\OSEMF 现代OS的基本特性是并发性、\OSERBlank、\OSERBlank 和异步性。}
+\end{question}%
+\begin{question}{ose.p2.c01.fill.030}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{30}{93}}{（全国统考真题，填空题，2分）某设备中断请求的响应时间和处理时间为100ns，每400ns发出一次中断请求，中断响应所允许的最长时延为50ns，则在该设备持续工作的过程中，CPU用于该设备的I/O时间占整个CPU时间的百分比至少是\OSERBlank。}
+\end{question}%
+\begin{question}{ose.p2.c01.fill.031}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{31}{93}}{\OSEMF 系统执行原语操作时，要\OSERBlank（允许/禁止）中断。}
+\end{question}%
+\begin{question}{ose.p2.c01.fill.032}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{32}{93}}{UNIX系统是一个\OSERBlank。}
+\end{question}%
+\begin{question}{ose.p2.c01.fill.033}{fill}%
+\OSERQ{\OSEPairNumber{q}{1}{33}{93}}{\OSEMF \OSERBlank 是指OS仅将应用必需的所有核心功能放入内核，其他功能都放在内核之外，由处在用户态运行的服务进程实现。}
+\end{question}%

@@ -1,0 +1,13 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ose-exercises}[2026/12/27 Editable problem-semantic boundaries]
+% Same transparent cross-folio contract as dsex-semantic.sty.
+\makeatletter
+\newcommand\ose@semopen{\endgroup\ignorespaces}
+\newcommand\ose@semclose[1]{\begingroup\def\@currenvir{#1}\ignorespacesafterend}
+\newenvironment{question}[2]{\ose@semopen}{\ose@semclose{question}}
+\newenvironment{answer}[2]{\ose@semopen}{\ose@semclose{answer}}
+\newenvironment{answerkey}[1]{\ose@semopen}{\ose@semclose{answerkey}}
+\newcommand{\OSEAnswerCell}[2]{#2}
+\newenvironment{questionfigure}[1]{\ose@semopen}{\ose@semclose{questionfigure}}
+\makeatother
+\endinput

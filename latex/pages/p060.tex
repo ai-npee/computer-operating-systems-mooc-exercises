@@ -1,0 +1,11 @@
+\OSEPage{60}\fontsize{9.75bp}{14.1bp}\selectfont
+\par\noindent\begin{center}\input{pages/figures/p060-mixed-index.tex}\end{center}
+\OSEFigure{1-9-6}{文件系统混合索引分配方式}
+\end{question}\begin{answer}{ose.p1.c09.calculation.016}{calculation}\OSEAnswer\par
+（1）直接块指向数据块的块数为10，因此若只使用直接块，则文件最大为$10\times512\,\mathrm B=5\,120\,\mathrm B$。\par
+（2）一级间接块指向的索引块指针数为$\dfrac{512\,\mathrm B}{4\,\mathrm B}=128$个，因此一级间接块指向数据块的块数是128块。二级间接块指向的索引块指针数也是128个，每个索引块里还有128个指针数据块，因此二级间接块指向的最大数据块数为$128\times128$个。同理，三级间接块指向数据块的块数是$128\times128\times128$块。因此该系统能存储的最大文件为
+\[(10+128+128^2+128^3)\times512\,\mathrm B=1\,082\,201\,088\,\mathrm B=1\,056\,837\,\mathrm{KB}.\]
+（3）10\,MB的文件需要的数据块个数为$\dfrac{10\,\mathrm{MB}}{512\,\mathrm B}=2\,048$块。直接块和一级间接块指向的数据块个数为$10+128=138\text{块}<2\,048\text{块}$。直接块、一级间接块和二级间接块指向的数据块个数为$10+128+128^2=16\,552\text{块}>2\,048\text{块}$，因此第10\,MB的数据应该存放在二级间接块下的某个数据块中，共需要访问磁盘3次。
+\end{answer}\begin{question}{ose.p1.c09.calculation.017}{calculation}\OSEQuestion{17}{在UNIX系统中，如果一个盘块的大小为1\,KB，每个盘块号占4\,B，即每块可放256个地址，一个文件索引节点中磁盘的物理盘块号结构如图1-9-7所示。请转换下列文件的字偏移量为物理地址：（1）9\,999；（2）18\,000；（3）420\,000。}
+\begin{center}\input{pages/figures/p060-unix-inode.tex}\end{center}
+\OSEFigure{1-9-7}{文件索引节点中磁盘的物理盘块号结构}

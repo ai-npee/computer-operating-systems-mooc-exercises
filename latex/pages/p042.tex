@@ -1,0 +1,27 @@
+\OSEPage{42}\fontsize{9.55bp}{13.8bp}\selectfont
+\end{question}\begin{answer}{ose.p1.c06.application.019}{application}\OSEAnswer\par
+（1）FIFO页面置换算法：按照先进先出规则，最先进入的页面应最先被换出，因此访问第4页时，缺页中断处理程序应选择的是3号页。由于该页的修改位是1，在换出内存后应先进行回写，即重新保存。\par
+（2）LRU页面置换算法：最近一次访问时间离当前最远的页面应被选择换出，因此缺页中断处理程序应选择的是1号页。
+\end{answer}\begin{question}{ose.p1.c06.application.020}{application}\OSEQuestion{20}{某系统有4个页，某个进程的页面使用情况如表1-6-4所示，问采用FIFO、LRU、简单Clock和改进型Clock页面置换算法，分别会置换哪一页？}
+\OSETable{1-6-4}{页面使用情况}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{4}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}页号&装入时间&上次引用时间&R（读）&M（修改）\\\hline
+0&126&279&0&0\\\hline
+1&230&260&1&0\\\hline
+2&120&272&1&1\\\hline
+3&160&280&1&1\\\hline
+\end{tabularx}\par}
+\end{question}\begin{answer}{ose.p1.c06.application.020}{application}\OSEAnswer\par
+（1）FIFO页面置换算法选择最先进入内存的页面进行替换。由表1-6-4中所示装入时间可知，2号页最先进入内存，因此FIFO页面置换算法将选择2号页替换。\par
+（2）LRU页面置换算法选择最近最长时间未使用的页面进行替换。由表1-6-4中所示的上次引用时间可知，1号页是最近最长时间未使用的页面，因此LRU页面置换算法将选择1号页替换。\par
+（3）简单Clock页面置换算法从上一次的位置开始扫描，选择第一个访问位为0的页面进行替换。由表1-6-4中的R（读）标志位可知，按装入顺序依次扫描，页面0未被访问，扫描结束，因此简单Clock页面置换算法将选择0号页替换。\par
+（4）改进型Clock页面置换算法从上一次的位置开始扫描，首先寻找未被访问和修改的页面。由表1-6-4中的R（读）标志位和M（修改）标志位可知，只有页面0满足$R=0$和$M=0$，因此改进型Clock页面置换算法将选择0号页替换。
+\end{answer}\begin{question}{ose.p1.c06.application.021}{application}\OSEQuestion{21}{（考研真题）请求分页管理系统中，假设某进程的页表内容如表1-6-5所示。}
+\OSETable{1-6-5}{进程页表内容}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}页号&页框号&有效位（存在位）\\\hline
+0&101H&1\\\hline
+1&—&0\\\hline
+2&254H&1\\\hline
+\end{tabularx}\par}
+{\heiti 页面大小为4\,KB，一次内存的访问时间是100\,ns，一次快表的访问时间是10\,ns，处理一次缺页的平均时间是$10^8$\,ns（已含更新快表和页表的时间），进程的驻留集大小固定为2，采用LRU页面置换算法和局部淘汰策略。假设：\OSEPoint{①}快表初始为空；\OSEPoint{②}地址转换时先访问快表，若快表未命中，则再访问页表（忽略访问页表之后的快表更新时间）；\OSEPoint{③}有效位为0表示页面不在内存中，产生缺页中断，缺页中断被处理后，返回产生缺页中断的指令处重新}

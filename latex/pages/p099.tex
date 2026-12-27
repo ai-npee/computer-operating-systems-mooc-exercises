@@ -1,0 +1,59 @@
+\OSEPage{99}\OSERDense
+\OSERR{B.\ 如果在一个进程的工作没有完成之前，另一个进程就可以开始工作，则称这些进程具有并发性}
+\OSERR{C.\ 并发进程是轮流占用处理机的}
+\OSERR{D.\ 单处理机系统中可同时执行若干进程是指若干进程同时占用着处理机}
+\OSERR{E.\ 进程并发执行时，其执行结果与进程执行的相对速度有关}
+\end{question}%
+\begin{question}{ose.p2.c02.choice.025}{choice}%
+\OSERQ{\OSEPairNumber{q}{2}{25}{103}}{（名校考研真题，多项选择题，3分）以下关于挂起进程的叙述，正确的有\OSERBlank 。}
+\OSERR{A.\ 挂起进程不能立即执行}
+\OSERR{B.\ 挂起进程一定在等待某一事件或某一资源}
+\OSERR{C.\ 挂起进程可以自己改变进程状态}
+\OSERR{D.\ 挂起进程可能提高CPU利用率}
+\OSERR{E.\ 挂起某进程可以缩短该进程的执行时间}
+\end{question}%
+\OSERSub{2.2.2}{填空题}
+\begin{question}{ose.p2.c02.fill.026}{fill}%
+\OSERQ{\OSEPairNumber{q}{2}{26}{103}}{进程的并发性是指多个进程在\OSERBlank 内同时发生。}
+\end{question}%
+\begin{question}{ose.p2.c02.fill.027}{fill}%
+\OSERQ{\OSEPairNumber{q}{2}{27}{103}}{进程的执行并不是“一气呵成”的，而是走走停停的，这种特征称为进程的\OSERBlank 。}
+\end{question}%
+\begin{question}{ose.p2.c02.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{2}{28}{103}}{\OSEMF 一个进程由\OSERBlank 、\OSERBlank 和\OSERBlank 构成。}
+\end{question}%
+\begin{question}{ose.p2.c02.fill.029}{fill}%
+\OSERQ{\OSEPairNumber{q}{2}{29}{103}}{\OSEMF OS通过\OSERBlank 来感知进程的存在。}
+\end{question}%
+\begin{question}{ose.p2.c02.fill.030}{fill}%
+\OSERQ{\OSEPairNumber{q}{2}{30}{103}}{信箱在逻辑上可分成\OSERBlank 和\OSERBlank 。}
+\end{question}%
+\OSERSub{2.2.3}{简答题}
+\begin{question}{ose.p2.c02.short.031}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{31}{103}}{（名校考研真题，简答题，4分）如何理解进程的顺序性与并发性？}
+\end{question}%
+\begin{question}{ose.p2.c02.short.032}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{32}{103}}{程序并发执行时为什么会产生间断性、失去封闭性和可再现性？}
+\end{question}%
+\begin{question}{ose.p2.c02.short.033}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{33}{103}}{（名校考研真题，简答题，4分）从OS设计的角度谈谈PCB的作用。}
+\end{question}%
+\noindent\begin{minipage}[t]{.53\linewidth}
+\begin{question}{ose.p2.c02.short.034}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{34}{104}}{父进程创建子进程和主程序调用子程序有何不同？}
+\end{question}%
+\begin{question}{ose.p2.c02.short.035}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{35}{104}}{（名校考研真题，简答题，10分）分析\OSEToPage{99}{图2-2-2}中给出的不完整的进程基本状态及其转换条件，在5个空格内填上对应的状态名称或者相应的转换条件。}
+\end{question}%
+\begin{question}{ose.p2.c02.short.036}{short}%
+\OSERQ{\OSEPairNumber{q}{2}{36}{104}}{在一个单处理机的多道程序设计系统中，若在某一时刻有$N$个进程同时存在，那么处于运行状态、阻塞状态和就绪状态的进程个数的最小值和最大值分别可能是多少？}
+\end{question}%
+\end{minipage}\hfill\begin{minipage}[t]{.45\linewidth}\vspace{0pt}\begin{questionfigure}{ose.p2.c02.short.035}\input{pages/figures/p099-states}\OSEFigure{2-2-2}{进程基本状态及其转换条件}\end{questionfigure}\end{minipage}
+\OSERSub{2.2.4}{综合应用题}
+\begin{question}{ose.p2.c02.application.037}{application}%
+\OSERQ{\OSEPairNumber{q}{2}{37}{104}}{（名校考研真题，综合应用题，5分）画出下面4条语句所对应的前驱图。}
+\OSERR{$\mathrm{P}_1:\ a=x+2y;\qquad \mathrm{P}_2:\ b=a+6;\qquad\mathrm{P}_3:\ c=4a-9;\qquad\mathrm{P}_4:\ d=2b+5c;$}
+\end{question}%
+\begin{question}{ose.p2.c02.application.038}{application}%
+\OSERQ{\OSEPairNumber{q}{2}{38}{104}}{进程和程序之间可以形成一对一、一对多、多对一、多对多的关系，请分别举例说明在什么情况下会形成这些关系。}
+\end{question}%

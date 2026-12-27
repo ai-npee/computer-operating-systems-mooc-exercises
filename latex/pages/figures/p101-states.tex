@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\scriptsize,every node/.style={inner sep=1mm}]
+\node[ellipse,draw,minimum width=14mm] (a) at(0,20){就绪};\node[ellipse,draw,minimum width=14mm](b) at(38,20){运行};\node[ellipse,draw,minimum width=14mm](c) at(20,0){阻塞};
+\draw[->](a.25)--(b.155) node[midway,above]{进程调度};\draw[->](b.205)--(a.335) node[midway,below]{时间片到};
+\draw[->](b.250)--(c.18) node[midway,below,sloped]{事件请求};\draw[->](c.155)--(a.285) node[midway,above,sloped]{事件发生};
+\end{tikzpicture}

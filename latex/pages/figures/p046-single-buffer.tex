@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=9mm,y=7mm,box/.style={draw,minimum width=28mm,minimum height=6mm,font=\footnotesize}]
+\node[box] (usr) at (0,2.8){用户工作区};\node[box] (buf) at (0,1.4){系统缓冲区};\node[box] (dev) at (0,0){外设};
+\draw[-latex] (dev.north)--node[right,font=\scriptsize]{100}(buf.south);
+\draw[-latex] (buf.north)--node[right,font=\scriptsize]{5}(usr.south);
+\draw[-latex] ([xshift=5mm]usr.north) .. controls +(0,8mm) and +(2mm,8mm) .. ([xshift=-5mm]usr.north);
+\node[font=\scriptsize] at (0,3.8){90};\end{tikzpicture}

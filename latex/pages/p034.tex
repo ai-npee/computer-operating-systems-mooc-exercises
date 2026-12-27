@@ -1,0 +1,27 @@
+\OSEPage{34}
+\fontsize{9.8bp}{14.3bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c05.calculation.016}{calculation}\OSEQuestion{16}{（考研真题）已知某系统页面大小为4KB，每个页表项的大小为4B，采用多层分页策略映射64位的用户地址空间。若限定最高层页表只占1页，问它可采用几层分页策略。}
+\end{question}\begin{answer}{ose.p1.c05.calculation.016}{calculation}\OSEAnswer 由题意可知，该系统的用户地址空间为$2^{64}\mathrm{B}$，而页的大小为4KB，故作业最多可有$\dfrac{2^{64}}{2^{12}}=2^{52}$个页，其页表的大小则为$2^{52}\times4=2^{54}\mathrm{B}$。因此，又可将页表分成$2^{42}$个页表项，并为它建立二级页表，二级页表的大小为$2^{44}\mathrm{B}$。依次类推，可知道它的3、4、5、6级页表的长度分别是$2^{34}\mathrm{B}$、$2^{24}\mathrm B$、$2^{14}\mathrm B$、$2^{4}\mathrm B$，故必须采取6层分页策略。
+\end{answer}\begin{question}{ose.p1.c05.calculation.017}{calculation}\OSEQuestion{17}{对于表1-5-1所示的段表，请将逻辑地址 $(0,137)$，$(1,4\,000)$，$(2,3\,600)$，$(5,230)$ 转换成物理地址。}
+\OSETable{1-5-1}{段表}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13}段号&内存起始地址&段长\\\hline
+0&50K&10K\\\hline
+1&60K&3K\\\hline
+2&70K&5K\\\hline
+3&120K&8K\\\hline
+4&150K&4K\\\hline
+\end{tabularx}\par}
+\end{question}\begin{answer}{ose.p1.c05.calculation.017}{calculation}\OSEAnswer 本问题分步解答如下。\par
+（1）段号0小于段表长度5，故段号合法；由段表的第0项可获得段的内存起始地址为50K，段长为10K；由于段内地址137小于段长10K，故段内地址也合法，因此可得出对应的物理地址为$50\mathrm{K}+137=51\,337$。\par
+（2）段号1小于段表长度，故段号合法；由段表的第1项可获得段的内存起始地址为60K，段长为3K；经检查，段内地址4000超过了段长3K，因此产生越界中断。\par
+（3）段号2小于段表长度，故段号合法；由段表的第2项可获得段的内存起始地址为70K，段长为5K；故段内地址3600也合法。因此，可得出对应的物理地址为$70\mathrm{K}+3\,600=75\,280$。\par
+（4）段号5等于段表长度，故段号不合法，产生越界中断。
+\end{answer}\OSESection{5.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c05.application.018}{application}\OSEQuestion{18}{（考研真题）某系统采用动态分区分配方式管理内存，内存空间为640KB，低端40KB存放OS。系统为用户作业分配空间时，从低地址区开始。对下列作业请求序列，画图表示使用首次适应算法进行内存分配和回收后内存的最终映像。作业请求序列如下：\par
+作业1申请200KB，作业2申请70KB；\par
+作业3申请150KB，作业2释放70KB；\par
+作业4申请80KB，作业3释放150KB；\par
+作业5申请100KB，作业6申请60KB；\par
+作业7申请50KB，作业6释放60KB。}
+\end{question}\begin{answer}{ose.p1.c05.application.018}{application}\OSEAnswer 首次适应算法的思想是把空闲分区按照地址递增的顺序组成一个链表，为进程分配内存时从链首开始查找，直至找到能容纳进程的分区。本题使用首次适应算法进行内存分配与回收后，具体过程如下。

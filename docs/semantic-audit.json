@@ -1,0 +1,27 @@
+{
+  "source_pages": 228,
+  "expected_pages": 228,
+  "missing_pages": [],
+  "counts": {
+    "question": 787,
+    "answer": 725,
+    "questionfigure": 1,
+    "answerkey": 6
+  },
+  "question_types": {
+    "short": 260,
+    "calculation": 38,
+    "application": 87,
+    "choice": 316,
+    "fill": 84,
+    "programming": 2
+  },
+  "cross_page_environments": 157,
+  "duplicate_role_keys": [],
+  "unmatched_question_keys": [],
+  "unmatched_answer_keys": [],
+  "answer_cells": 62,
+  "duplicate_answer_cells": [],
+  "orphan_questionfigures": [],
+  "boundary_errors": []
+}

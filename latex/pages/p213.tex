@@ -1,0 +1,43 @@
+\OSEPage{213}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\begin{question}{ose.p3.e2.choice.004}{choice}%
+\osq{4}下列选项中，可用于文件系统管理空闲磁盘块的数据结构是\osb。
+\osline{Ⅰ. 位图\qquad Ⅱ. 索引节点\qquad Ⅲ. 空闲磁盘块链\qquad Ⅳ. 文件分配表}
+\osfour{仅Ⅰ、Ⅱ}{仅Ⅰ、Ⅲ、Ⅳ}{仅Ⅰ、Ⅲ}{仅Ⅱ、Ⅲ、Ⅳ}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.005}{choice}%
+\osq{5}系统采用二级反馈队列调度算法进行进程调度。就绪队列$\mathrm Q_1$采用RR调度算法，时间片为10ms；就绪队列$\mathrm Q_2$采用短进程优先调度算法；系统优先调度$\mathrm Q_1$中的进程，当$\mathrm Q_1$为空时，系统才会调度$\mathrm Q_2$中的进程；新创建的进程首先进入$\mathrm Q_1$；$\mathrm Q_1$中的进程执行一个时间片后，若未结束，则转入$\mathrm Q_2$。若当前$\mathrm Q_1$、$\mathrm Q_2$为空，系统依次创建进程$\mathrm P_1$、$\mathrm P_2$后即开始进程调度，$\mathrm P_1$、$\mathrm P_2$需要的CPU时间分别为30ms和20ms，则进程$\mathrm P_1$、$\mathrm P_2$在系统中的平均等待时间为\osb。
+\osfour{25ms}{20ms}{15ms}{10ms}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.006}{choice}%
+\osq{6}在分段存储管理系统中，用共享段表描述所有被共享的段。若进程$\mathrm P_1$和$\mathrm P_2$共享段S，则下列叙述中错误的是\osb。
+\osline{A. 在物理内存中仅保存一份段S的内容}\osline{B. 段S在$\mathrm P_1$和$\mathrm P_2$中应该具有相同的段号}\osline{C. $\mathrm P_1$和$\mathrm P_2$共享段S在共享段表中的段表项}\osline{D. $\mathrm P_1$和$\mathrm P_2$都不再使用段S时才回收段S所占的内存空间}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.007}{choice}%
+\osq{7}某系统采用LRU页面置换算法和局部置换策略，若系统为进程P预分配了4个页框，进程P访问的页所对应的页号序列为0，1，2，7，0，5，3，5，0，2，7，6，则进程在访问上述页的过程中，产生页置换的总次数是\osb。
+\osfour{3}{4}{5}{6}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.008}{choice}%
+\osq{8}下列关于死锁的叙述中，正确的是\osb。
+\osline{Ⅰ. 可以通过剥夺进程资源来解除死锁}\osline{Ⅱ. 死锁的预防方法能确保系统不发生死锁}
+\osline{Ⅲ. 银行家算法可以判断系统是否处于死锁状态}\osline{Ⅳ. 当系统出现死锁时，必然有两个或两个以上的进程处于阻塞状态}
+\osfour{仅Ⅱ、Ⅲ}{仅Ⅰ、Ⅱ、Ⅳ}{仅Ⅰ、Ⅱ、Ⅲ}{仅Ⅰ、Ⅲ、Ⅳ}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.009}{choice}%
+\osq{9}某计算机内存按字节编址，采用二级分页存储管理，地址结构如下所示：
+\par
+{\centering\begin{tabular}{|c|c|c|}\hline 页目录号（10位）&页号（10位）&页内偏移量（12位）\\\hline\end{tabular}\par}
+虚拟地址2050 1225H对应的页目录号、页号分别是\osb。
+\osfour{081H、101H}{081H、401H}{201H、101H}{201H、401H}
+\end{question}%
+\begin{question}{ose.p3.e2.choice.010}{choice}%
+\osq{10}在下列动态分区分配算法中，最容易产生内部碎片的是\osb。
+\osfour{首次适应算法}{最坏适应算法}{最佳适应算法}{循环首次适应算法}
+\end{question}%
+\oslevel{2}{二、综合应用题}
+\begin{question}{ose.p3.e2.application.011}{application}%
+\osq{11}（8分）有$n$（$n\ge3$）位哲学家围坐在一张圆桌旁，每位哲学家交替地进行进餐与思考。在圆桌中心有$m$（$m\ge1$）个碗，每相邻的两位哲学家之间有1根筷子。每位哲学家必须取到一个碗及其两侧的筷子之后才能进餐。进餐完毕后，将碗和筷子放回原位，并继续思考。为使尽可能多的哲学家同时进餐，且防止出现死锁现象，请使用信号量的P、V操作（wait()、signal()操作）描述上述过程中的互斥与同步，并说明所用信号量及其初值的含义。
+\end{question}%
+\begin{question}{ose.p3.e2.application.012}{application}%
+\osq{12}（7分）某计算机系统中的磁盘有300个柱面，每个柱面有10个磁道，每个磁道有200个扇区，扇区大小为512B。文件系统的每个簇均包含2个扇区。请回答下列问题。
+\par（1）磁盘的容量是多少？

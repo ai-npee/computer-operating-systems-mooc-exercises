@@ -1,0 +1,39 @@
+\OSEPage{108}\OSERDense
+\OSERLong{时间片越短，进程切换的次数越多，系统开销越大}{当前进程的时间片用完后，该进程的状态由执行状态变为阻塞状态}{时钟中断发生后，系统会修改当前进程在时间片内的剩余时间}{影响时间片大小的主要因素包括响应时间、系统开销和进程数量等}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.007}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{7}{114}}{\OSEMP 对于相同的进程序列，下列进程调度算法中平均周转时间最短的是\OSERBlank 。}
+\OSERTwo{FCFS调度算法}{SJF调度算法}{优先级调度算法}{RR调度算法}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.008}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{8}{114}}{\OSEMP \OSERBlank 优先级是在创建进程时确定的，确定之后在进程的整个运行期间不再改变。}
+\OSERFour{动态}{FCFS}{短作业}{静态}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.009}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{9}{114}}{\OSENP 下列选项中，降低进程优先级的合理时机是\OSERBlank 。}
+\OSERTwo{进程时间片用完}{进程刚完成I/O操作，进入就绪队列}{进程长期处于就绪队列}{进程从就绪状态转为运行状态}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.010}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{10}{114}}{\OSENP 某系统正在执行3个进程$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$，各进程的计算时间和I/O时间占比如\OSEToPage{108}{表2-3-2}所示。}
+\OSETable{2-3-2}{进程运行时间占比}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}进程&计算时间占比&I/O时间占比\\\hline
+$\mathrm P_1$&90\%&10\%\\\hline
+$\mathrm P_2$&50\%&50\%\\\hline
+$\mathrm P_3$&15\%&85\%\\\hline
+\end{tabularx}\par}
+为了提高系统资源利用率，合理的进程优先级设置应为\OSERBlank。
+\OSERFour{$\mathrm P_1>\mathrm P_2>\mathrm P_3$}{$\mathrm P_3>\mathrm P_2>\mathrm P_1$}{$\mathrm P_2>\mathrm P_1=\mathrm P_3$}{$\mathrm P_1>\mathrm P_2=\mathrm P_3$}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.011}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{11}{114}}{\OSENP 某系统采用基于优先级的非抢占式进程调度策略，完成一次进程调度和进程切换的系统时间开销为$1\,\mu\mathrm{s}$。在$T$时刻，就绪队列中有3个进程$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$，它们在就绪队列中的等待时间、需要的CPU时间和优先级如\OSEToPage{108}{表2-3-3}所示。}
+\OSETable{2-3-3}{进程运行时间表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}进程&等待时间&需要的CPU时间&优先级\\\hline
+$\mathrm P_1$&$30\,\mu\mathrm{s}$&$12\,\mu\mathrm{s}$&10\\\hline
+$\mathrm P_2$&$15\,\mu\mathrm{s}$&$24\,\mu\mathrm{s}$&30\\\hline
+$\mathrm P_3$&$18\,\mu\mathrm{s}$&$36\,\mu\mathrm{s}$&20\\\hline
+\end{tabularx}\par}
+若优先级高的进程优先获得CPU，且从$T$时刻起系统开始进程调度，则系统的平均周转时间为\OSERBlank。
+\OSERFour{$54\,\mu\mathrm s$}{$73\,\mu\mathrm s$}{$74\,\mu\mathrm s$}{$75\,\mu\mathrm s$}
+\end{question}%
+\begin{question}{ose.p2.c03.choice.012}{choice}%
+\OSERQ{\OSEPairNumber{q}{3}{12}{114}}{\OSENP 系统采用两级反馈队列调度算法进行进程调度。就绪队列$\mathrm Q_1$采用RR调度算法，时间片为10ms；就绪队列$\mathrm Q_2$采用短进程优先调度算法。系统优先调度$\mathrm Q_1$队列中的进程，当$\mathrm Q_1$为空时系统才会调度$\mathrm Q_2$中的进程；新创建的进程首先进入$\mathrm Q_1$；$\mathrm Q_1$中}

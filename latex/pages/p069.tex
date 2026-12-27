@@ -1,0 +1,14 @@
+\OSEPage{69}\fontsize{9.75bp}{14.15bp}\selectfont
+\noindent 号（或标号）V的序号，然后使ticket自动加1，一系列的ticket操作形成了一个非负的、增加的整数序列，然后把打上标号的事件送至等待服务队列排队。与此同时，系统将所有已服务事件的编号保留，并形成一个称为事件计数E的栈。实际上，E是保存已出现的某特定类型事件编号计数的对象（Object），其初值为0，当前值是栈顶的编号。
+\end{answer}\begin{question}{ose.p1.c10.short.019}{short}\OSEQuestion{19}{什么是任务流时间和调度流时间？举例说明。}
+\end{question}\begin{answer}{ose.p1.c10.short.019}{short}\OSEAnswer 本题分步解答如下。\par
+（1）任务流时间。把完成任务所需要的时间定义为任务流时间。如图1-10-4所示，图中有3个处理机$\mathrm P_1\sim\mathrm P_3$和5个任务$\mathrm T_1\sim\mathrm T_5$，调度从时间0开始，共运行了7个时间单位，在处理机$\mathrm P_1$上运行任务$\mathrm T_1$和$\mathrm T_2$，分别需要5个和1.5个时间单位；在处理机$\mathrm P_2$上运行任务$\mathrm T_1$和$\mathrm T_2$，分别用了5个和2个时间单位；在处理机$\mathrm P_3$上运行任务$\mathrm T_3$、$\mathrm T_4$和$\mathrm T_5$，它们每个都需要2个时间单位。因此，完成任务$\mathrm T_1$共需要$5+2=7$个时间单位，而完成任务$\mathrm T_2$共需要$1.5+5=6.5$个时间单位。
+\begin{center}\input{pages/figures/p069-schedule.tex}\end{center}
+\OSEFigure{1-10-4}{任务流和调度流示意}
+（2）调度流时间。在MPS中，任务可以被分配到多个处理机上运行。一个调度流时间是系统中所有处理机上的任务流时间的总和。在图1-10-4所示的例子中，3个处理机上的调度流时间$=\mathrm T_1\text{流}+\mathrm T_2\text{流}+\mathrm T_3\text{流}+\mathrm T_4\text{流}+\mathrm T_5\text{流}=7+6.5+2+2+2=19.5$个时间单位。
+\end{answer}\begin{question}{ose.p1.c10.short.020}{short}\OSEQuestion{20}{试比较多处理机OS中的静态分配方式和动态分配方式。}
+\end{question}\begin{answer}{ose.p1.c10.short.020}{short}\OSEAnswer \OSEPoint{①}静态分配方式是指一个进程从开始执行直至完成，都被固定地分配到一个处理机上去执行。此时，须为每一处理机设置一专用的就绪队列，该队列中的各进程先后都是被分配到该处理机上执行的。在进程阻塞后再次就绪时，其仍会被挂在这个就绪队列中，因而下次它仍在此处理机上执行。这种方式与单机环境下的进程调度一样。其优点是进程调度的开销小；缺点是会使各处理机的忙闲不均。换言之，系统中有些处理机的就绪队列可能很快就变成了空队列，即处理机处于空闲状态，而有些处理机则一直忙碌。\par
+\OSEPoint{②}动态分配方式是指为了防止系统中的多个处理机忙闲不均，在系统中仅设置一个公共的就绪队列，系统中的所有就绪进程都被放在该队列中。分配进程时，可将进程分配到任何一个处理机上。这样，对一个进程的整个运行过程而言，在每次被调度执行时，进程都会被随机地分配到当时是空闲的某一处理机上去执行。
+\end{answer}\begin{question}{ose.p1.c10.short.021}{short}\OSEQuestion{21}{何谓自调度方式？该方式有何优缺点？}
+\end{question}\begin{answer}{ose.p1.c10.short.021}{short}\OSEAnswer 本题分步解答如下。\par
+（1）自调度方式，是由单处理机调度方式演变而来的，即在系统中设置有一个公共的进程或线程就绪队列，所有的处理机在空闲时都可到该队列中取得一进程（或线程）加以运行。在自调度方式中，可采用在单机环境下所用的调度算法，如FCFS调度算法、最高优先级优先调度算法等。

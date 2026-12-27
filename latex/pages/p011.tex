@@ -1,0 +1,20 @@
+\OSEPage{11}
+\fontsize{9.75bp}{14.45bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c02.short.010}{short}\OSEQuestion{10}{在终止一个进程时，OS 要完成的主要工作是什么？}
+\end{question}\begin{answer}{ose.p1.c02.short.010}{short}\OSEAnswer 如果系统中发生了要求终止进程的事件，OS便会调用进程终止原语，按下述过程终止指定的进程：\par
+（1）根据被终止进程标识符，从PCB集中检索出指定进程的PCB，读出该进程的状态；\par
+（2）若被终止进程处于执行状态，则立即终止该进程的执行，置调度标志为真，用于指示该进程被终止后应重新进行调度；\par
+（3）若该进程还有子孙进程，则应将其所有子孙进程也都予以终止，以防它们成为不可控的进程；\par
+（4）将被终止进程拥有的全部资源或者归还给其父进程，或者归还给系统；\par
+（5）将被终止进程的PCB从所在队列或链表中移出，等待其他程序来搜集信息。
+\end{answer}\begin{question}{ose.p1.c02.short.011}{short}\OSEQuestion{11}{试说明引起进程阻塞或被唤醒的主要事件。}
+\end{question}\begin{answer}{ose.p1.c02.short.011}{short}\OSEAnswer 引起进程阻塞或被唤醒的主要事件介绍如下。\OSEPoint{①}向系统请求共享资源失败。进程在向系统请求共享资源时，由于系统已无足够的资源分配给它，此时进程会因不能继续运行而转变为阻塞状态。\OSEPoint{②}等待完成某种操作。当进程启动某种操作后，如果该进程必须在操作完成之后才能继续执行，则应先阻塞该进程。\OSEPoint{③}尚未到达新数据。对于相互合作的进程，如果一个进程需要获得另一个进程提供的数据后才能处理该数据，但所需数据尚未到达，则进程阻塞。\OSEPoint{④}等待到达新任务。在某些系统中，特别是在网络环境下的OS中，往往会设置一定量的系统进程，这种进程每当完成任务后便会把自己阻塞起来，等待新任务的到来。
+\end{answer}\begin{question}{ose.p1.c02.short.012}{short}\OSEQuestion{12}{试比较进程间的低级与高级通信工具。}
+\end{question}\begin{answer}{ose.p1.c02.short.012}{short}\OSEAnswer 用户使用低级通信工具实现进程通信效率低，通信对用户不透明，所有操作都必须由程序员来实现；高级通信工具弥补了这些缺陷，用户可以直接利用OS提供的一组通信命令来高效地传送大量的数据。
+\end{answer}\begin{question}{ose.p1.c02.short.013}{short}\OSEQuestion{13}{当前有哪几种高级通信机制？}
+\end{question}\begin{answer}{ose.p1.c02.short.013}{short}\OSEAnswer 高级通信机制可以归结为4类。\OSEPoint{①}共享存储器系统通信机制：在共享存储器系统中，相互通信的进程共享某些数据结构或存储区，进程之间通过这些“空间”进行通信。\OSEPoint{②}管道通信系统通信机制：发送进程和接收进程利用管道进行通信。\OSEPoint{③}消息传递系统通信机制：进程不必借助任何共享存储区或数据结构，而是以格式化的消息（message）为单位，将通信的数据封装在消息中，并利用OS提供的一组通信命令在进程间进行消息传递，完成进程间的数据交换。\OSEPoint{④}客户机–服务器系统通信机制：在网络环境的各种应用领域，客户机–服务器系统的通信机制已成为当前主流的通信实现机制。
+\end{answer}\begin{question}{ose.p1.c02.short.014}{short}\OSEQuestion{14}{说明使用管道文件（pipe 文件）进行通信的优缺点。}
+\end{question}\begin{answer}{ose.p1.c02.short.014}{short}\OSEAnswer 在Linux、UNIX和OS/2等系统中都可以使用管道文件实现进程间的相互通信。其优点是可以在进程间不断地传递大量信息，且无须占用宝贵的内存空间。缺点是进程之间的信息传递要启动读／写磁盘，相对于消息缓冲队列而言通信速度较慢。另外，接收进程和发送进程间的同步也比较复杂，需要一定的时间开销。
+\end{answer}\begin{question}{ose.p1.c02.short.015}{short}\OSEQuestion{15}{试比较直接通信方式和间接通信方式。}
+\end{question}\begin{answer}{ose.p1.c02.short.015}{short}\OSEAnswer 可以从以下几个方面来比较直接通信方式和间接通信方式。\par
+（1）发送原语和接收原语。直接通信原语通常为send（receiver，message）、receive（sender，message）；间接通信原语通常为send（mailbox，message）、receive（mailbox，

@@ -1,0 +1,30 @@
+\OSEPage{20}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\OSETable{1-3-4}{进程资源分配情况}
+{\centering\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{*{3}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline\rowcolor{black!13} &Allocation&Max&Available\\\cline{2-4}
+\rowcolor{black!13}\multirow{-2}{*}{进程}&A\quad B\quad C&A\quad B\quad C&A\quad B\quad C\\\hline
+$\mathrm P_0$&0\quad0\quad3&0\quad0\quad4&\multirow{5}{*}{$x\quad y\quad z$}\\\cline{1-3}
+$\mathrm P_1$&1\quad0\quad0&1\quad7\quad5&\\\cline{1-3}
+$\mathrm P_2$&1\quad3\quad5&2\quad3\quad5&\\\cline{1-3}
+$\mathrm P_3$&0\quad0\quad2&0\quad6\quad4&\\\cline{1-3}
+$\mathrm P_4$&0\quad0\quad1&0\quad6\quad5&\\\hline
+\end{tabularx}\par}\vspace{2mm}
+{\heiti 请问当$x,y,z$取下列值时，系统是否处于安全状态？}\par
+（1）1，4，0；（2）0，6，2；（3）1，1，1；（4）0，4，7。
+\end{question}\begin{answer}{ose.p1.c03.calculation.022}{calculation}\OSEAnswer 由银行家算法中Need、Max、Allocation间的关系可得：
+\[
+\mathrm{Need}=\mathrm{Max}-\mathrm{Allocation}
+=\begin{bmatrix}0&0&4\\1&7&5\\2&3&5\\0&6&4\\0&6&5\end{bmatrix}
+-\begin{bmatrix}0&0&3\\1&0&0\\1&3&5\\0&0&2\\0&0&1\end{bmatrix}
+=\begin{bmatrix}0&0&1\\0&7&5\\1&0&0\\0&6&2\\0&6&4\end{bmatrix}\text{。}
+\]
+（1）当Available为（1，4，0）时，根据Need矩阵可知，可满足$\mathrm P_2$的需求；$\mathrm P_2$结束后释放资源，Available为（2，7，5）可满足$\mathrm P_0\text{、}P_1\text{、}P_3\text{、}P_4$中任一进程的需求，因此系统不会出现死锁，处于安全状态。\par
+（2）当Available为（0，6，2）时，可满足进程$\mathrm P_0\text{、}P_3$的需求；进程结束后释放资源，Available为（0，6，7），可满足$\mathrm P_4$的需求；$\mathrm P_4$结束后释放资源，Available为（0，6，8），此时不能满足其余任一进程的需求，系统出现死锁，因此当前处在非安全状态。\par
+（3）当Available为（1，1，1）时，可满足进程$\mathrm P_0\text{、}P_2$的需求；这两个进程结束后释放资源，Available为（2，4，9），此时不能满足其余任一进程的需求，系统出现死锁，处于非安全状态。\par
+（4）当Available为（0，4，7）时，可满足$\mathrm P_0$的需求，进程结束后释放资源，Available为（0，4，10），此时不能满足其余任一进程的需求，系统出现死锁，处于非安全状态。
+\end{answer}\OSESection{3.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c03.application.023}{application}\OSEQuestion{23}{（考研真题）假设系统中有下述3种解决死锁的方法：\par
+（1）银行家算法；\par
+（2）检测死锁，终止处于死锁状态的进程，释放该进程所占有的资源；\par
+（3）资源预分配。}

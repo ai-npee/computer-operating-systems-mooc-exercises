@@ -1,0 +1,23 @@
+\OSEPage{19}
+\fontsize{9.85bp}{14.3bp}\selectfont
+\OSETable{1-3-3}{作业运行情况比较表}
+{\small\centering\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\columncolor{black!13}\centering\arraybackslash}m{4.3em}|>{\columncolor{black!13}\centering\arraybackslash}m{6.0em}|*{5}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline&时间类型&$\mathrm P_1$&$\mathrm P_2$&$\mathrm P_3$&$\mathrm P_4$&$\mathrm P_5$&平均时间\\\cline{2-8}
+\multirow{-2}{*}{算法}&运行时间&10&1&2&1&5&3.8\\\hline
+&周转时间&10&11&13&14&19&13.4\\\cline{2-8}
+\multirow{-2}{*}{FCFS}&带权周转时间&1&11&6.5&14&3.8&7.26\\\hline
+&周转时间&19&2&7&4&14&9.2\\\cline{2-8}
+\multirow{-2}{*}{RR}&带权周转时间&1.9&2&3.5&4&2.8&2.84\\\hline
+&周转时间&19&1&4&2&9&7\\\cline{2-8}
+\multirow{-2}{*}{SJF}&带权周转时间&1.9&1&2&2&1.8&1.74\\\hline
+&周转时间&16&1&18&19&6&12\\\cline{2-8}
+\multirow{-2}{*}{\shortstack{非抢占式\\优先级}}&带权周转时间&1.6&1&9&19&1.2&6.36\\\hline
+\end{tabularx}\par}\vspace{2mm}
+因此，FCFS的平均周转时间为13.4，平均带权周转时间为7.26。RR的平均周转时间为9.2，平均带权周转时间为2.84。SJF的平均周转时间为7，平均带权周转时间为1.74。非抢占式优先级的平均周转时间为12，平均带权周转时间为6.36。注意：SJF的平均周转时间最短。
+\end{answer}\begin{question}{ose.p1.c03.calculation.021}{calculation}\OSEQuestion{21}{（考研真题）将一组进程分为4类，如图1-3-3所示。各类进程之间采用优先级调度算法，而各类进程的内部采用 RR 调度算法。请简述 $\mathrm P_1,P_2,P_3,P_4,P_5,P_6,P_7,P_8$ 进程的调度过程。}
+{\centering\input{pages/figures/p019-queues}\par}
+\OSEFigure{1-3-3}{进程分类图}
+\end{question}\begin{answer}{ose.p1.c03.calculation.021}{calculation}\OSEAnswer 由于不同类进程间采用优先级调度算法，同类进程间采用RR调度算法，因此，系统首先对优先级为4的进程$\mathrm P_1\text{、}P_2\text{、}P_3$采用RR调度算法进行运行；当$\mathrm P_1\text{、}P_2\text{、}P_3$运行结束或阻塞时，再对优先级为3的进程$\mathrm P_4\text{、}P_5$采用RR调度算法进行运行。\par
+在此期间，若$\mathrm P_1\text{、}P_2\text{、}P_3$队列中有转为就绪状态的进程，则优先级3队列的当前时间片用完后回到优先级4队列进行进程调度。类似地，当进程$\mathrm P_1\sim P_5$运行结束或阻塞时，对优先级为2的进程$\mathrm P_6\text{、}P_7\text{、}P_8$采用RR调度算法进行运行，一旦进程$\mathrm P_1\sim P_5$中有一个转为就绪状态，当前时间片用完后就立即回到相应的优先级队列进行RR调度。
+\end{answer}\begin{question}{ose.p1.c03.calculation.022}{calculation}\OSEQuestion{22}{由5个进程组成进程集合 $\mathrm P=\{P_0,P_1,P_2,P_3,P_4\}$，系统中有3类资源 A，B，C，假设在某时刻有表1-3-4所示的进程资源分配情况。}

@@ -1,0 +1,62 @@
+\OSEPage{221}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\oslevel{2}{二、单项选择题（共10题，每题2分，共20分）}
+\begin{question}{ose.p4.m2.choice.001}{choice}%
+\osq{1}位示图方法可以用于\osb。
+\osAB{A. 盘空间的管理}{B. 盘的驱动调度}\osAB{C. 文件目录的查找}{D. 页式虚拟存贮管理中的页面调度}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.002}{choice}%
+\osq{2}设有5个进程共享1个互斥段，如果最多允许2个进程同时进入互斥段，则所采用的互斥信号量的初值应该是\osb。
+\osfour{5}{2}{1}{0}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.003}{choice}%
+\osq{3}通道又称为I/O处理机，它用于实现\osb 之间的信息传输。
+\osfour{内存与外设}{CPU与外设}{内存与外存}{CPU与外存}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.004}{choice}%
+\osq{4}采用直接存取法来读/写盘上的物理记录时，效率最高的是\osb 文件。
+\osfour{链接结构}{索引结构}{连续结构}{其他结构}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.005}{choice}%
+\osq{5}最适用于分时系统的进程调度算法是\osb。
+\osfour{FCFS}{SSJF}{优先数法}{RR}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.006}{choice}%
+\osq{6}\osb 不是文件的存储结构。
+\osfour{索引文件}{记录式文件}{链接文件}{连续文件}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.007}{choice}%
+\osq{7}如果要使装入内存的目标程序在内存中移动后能正常运行，则必须要有\osb。
+\osfour{静态重定位}{动态重定位}{动态链接}{静态链接}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.008}{choice}%
+\osq{8}一个程序能否占用处理机执行，是由\osb 机构决定的。
+\osfour{内存管理}{设备管理}{进程调度}{作业调度}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.009}{choice}%
+\osq{9}\osb 与进程是一对一的关系，OS通过它来实现地址转换。
+\osfour{JCB}{线程}{目录}{页表}
+\end{question}%
+\begin{question}{ose.p4.m2.choice.010}{choice}%
+\osq{10}在分页存储管理方式中，对于一个逻辑页面访问请求量，已知OPT页面置换算法发生了10次缺页，并推断出其他页面置换算法可能发生的缺页次数如下，最可信的是\osb。
+\osfour{FCFS\quad 15次}{LFU\quad 9次}{FIFO\quad 6次}{LRU\quad 8次}
+\end{question}%
+\oslevel{3}{三、简答题（共5题，每题6分，共30分）}
+\begin{question}{ose.p4.m2.short.001}{short}%
+\osq{1}举例说明OS中采用的时间换空间和空间换时间技术。
+\end{question}%
+\begin{question}{ose.p4.m2.short.002}{short}%
+\osq{2}文件系统采用多重索引结构搜索文件内容。设块长为512B，每个块号长3B，假设不考虑逻辑块号在物理块中所占的位置，分别求二级索引和三级索引时可寻址的文件最大长度。
+\end{question}%
+\begin{question}{ose.p4.m2.short.003}{short}%
+\osq{3}一个计算机中包含6台磁带机，有$n$个进程在竞争使用它们，每个进程最多需要2台。请问$n$为多少时系统才不会存在死锁的危险？
+\end{question}%
+\begin{question}{ose.p4.m2.short.004}{short}%
+\osq{4}在一个单道批处理系统中，一组作业的提交时间和运行时间如下表所示。
+\par
+{\centering\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}c|c|c}\hline\rowcolor{black!15} 作业&提交时间&运行时间（min）\\\hline 1&8:00&60\\2&8:50&50\\3&9:00&20\\4&9:10&10\\\hline\end{tabular*}\par}
+采用SJF调度算法，请给出作业的调度次序并计算平均周转时间$T$。
+\end{question}%
+\begin{question}{ose.p4.m2.short.005}{short}%
+\osq{5}分配设备时为什么要考虑安全性以及与设备的无关性？试给出一个检查系统安全性的算法。
+\end{question}%

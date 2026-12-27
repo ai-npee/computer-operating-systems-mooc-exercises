@@ -1,0 +1,20 @@
+{\centering
+\begin{minipage}[b]{.33\linewidth}\centering
+\begin{tikzpicture}[x=7.8mm,y=-4mm,font=\scriptsize,line width=.3pt]
+\draw(0,0)rectangle(2.1,8.2);
+\foreach \y/\l in{0/0K,.9/40K,2.45/240K,3.5/340K,4.5/400K,5.65/450K,6.45/460K,7.48/540K,8.2/640K}{\draw(0,\y)--(2.1,\y);\node[left]at(0,\y){\l};}
+\foreach \y/\l in{.45/OS,1.6/作业1,3.0/作业5,5.04/作业7,6.95/作业4}{\node at(1.05,\y){\l};}
+\end{tikzpicture}\OSEFigure{1-5-2}{内存最终映像}
+\end{minipage}\hfill
+\begin{minipage}[b]{.65\linewidth}\centering
+\begin{tikzpicture}[x=7.8mm,y=-4mm,font=\scriptsize,line width=.3pt]
+\begin{scope}\draw(0,0)rectangle(2.3,9.2);
+\foreach \y/\l in{0/0KB,3/150KB,3.9/200KB,5.4/290KB,5.95/300KB,7.55/400KB,9.2/512KB}{\draw(0,\y)--(2.3,\y);\node[left]at(0,\y){\l};}
+\foreach \y/\l in{1.5/req150KB,3.45/req50KB,4.65/req90KB,6.75/req100KB}{\node at(1.15,\y){\l};}
+\node[below]at(.85,9.4){（a）首次适应算法};\end{scope}
+\begin{scope}[xshift=43mm]\draw(0,0)rectangle(2.3,9.2);
+\foreach \y/\l in{0/0KB,3/150KB,4.55/240KB,5.95/300KB,7.55/400KB,8.2/450KB,9.2/512KB}{\draw(0,\y)--(2.3,\y);\node[left]at(0,\y){\l};}
+\foreach \y/\l in{1.5/req150KB,3.77/req90KB,6.75/req100KB,7.88/req50KB}{\node at(1.15,\y){\l};}
+\node[below]at(.85,9.4){（b）最佳适应算法};\end{scope}
+\end{tikzpicture}\OSEFigure{1-5-3}{内存分配情况}
+\end{minipage}\par}

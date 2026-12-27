@@ -1,0 +1,35 @@
+\OSEPage{194}\input{pages/cn6-layout}\osesixstart
+\begin{answer}{ose.p2.c09.application.038}{application}%
+\osans{38}{}
+\par（1）根据位示图位置$(i,j)$，得出盘块序号$b=i\times16+j$；用$C$表示柱面号，$H$表示磁头号，$S$表示扇区号，则有：
+\[
+ C=\left\lfloor\dfrac b{20\times8}\right\rfloor,\quad H=\left\lfloor\dfrac{b\bmod(20\times8)}8\right\rfloor,\quad S=b\bmod8.
+\]
+\par（2）分配过程：顺序扫描位示图，找出1个值为“0”的二进制位，利用上述公式将其转换成对应的盘块序号$b$，并修改位示图位置$\mathrm{map}[i,j]=1$。回收过程：将回收盘块的盘块号转换成位示图中的$i$和$j$，转换公式为：
+\[
+ b=C\times20\times8+H\times8+S,\quad i=\left\lfloor\dfrac b{16}\right\rfloor,\quad j=b\bmod16.
+\]
+最后令$\mathrm{map}[i,j]=0$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.039}{application}%
+\osans{39}{}
+\par（1）两个目录文件dir和dir1的内容如表2-9-3和表2-9-4所示。
+\par\noindent\begin{minipage}[t]{.48\linewidth}\OSETable{2-9-3}{dir1目录文件}\centering\begin{tabular}{c|c}\hline 文件名&簇号\\\hline dir1&48\\\hline\end{tabular}\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\OSETable{2-9-4}{dir目录文件}\centering\begin{tabular}{c|c}\hline 文件名&簇号\\\hline file 1&100\\file 2&200\\\hline\end{tabular}\end{minipage}
+\par（2）FAT的最大长度为$2^{16}\times2\mathrm B=128\mathrm{KB}$，文件的最大长度为$2^{16}\times4\mathrm{KB}=256\mathrm{MB}$。
+\par（3）file1的簇号106存放在FAT的100号表项中，簇号108存放在FAT的106号表项中。
+\par（4）访问dir1目录文件所在的48号簇，以及file1文件所在的106号簇。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.040}{application}%
+\osans{40}{}
+\par（1）文件系统空间的最大容量为4TB，磁盘块的大小为1KB。因此该文件系统存储空间的盘块数是$\frac{2^{42}}{2^{10}}=2^{32}$。为了表示$2^{32}$个盘块号，一个索引表项至少要32位，32bit=4B。FCB包含一个512B的索引表区，即可存放$2^7$个索引表项。因此，文件最大长度为$2^7\times2^{10}=2^{17}\mathrm B=128\mathrm{KB}$。
+\par（2）起始块号占6B，块数占2B（16位）。剩余504B采用直接索引结构，一个索引项占6B，可以有$\frac{504}6=84$个索引项。最大文件长度为$2^{16}\times2^{10}+84\times2^{10}=64\mathrm{MB}+84\mathrm{KB}=65\,620\mathrm{KB}$。合理的起始块号和块数所占的字节分别是4、4（或1、7，或2、6，或3、5）。块数占4B以上即可表示$2^{32}=4\mathrm{TB}$大小的文件长度，达到了文件系统空间的上限。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.041}{application}%
+\osans{41}{}
+\par（1）每个簇可存放的地址项为$\frac{4\mathrm{KB}}{4\mathrm B}=1\,024$，该文件系统能支持的最大文件长度为$(8+1\,024+1\,024^2+1\,024^3)\times4\mathrm{KB}=32\mathrm{KB}+4\mathrm{MB}+4\mathrm{GB}+4\mathrm{TB}$。{\small〔校注：原书将两个幂的指数与底数排在同一行，这里按计算含义恢复上标。〕}
+\par（2）1M个簇存储文件索引节点，每个索引节点占64B，则最多可以存储$\frac{1\mathrm M\times4\mathrm{KB}}{64\mathrm B}=64\mathrm M$个索引项；一个图像文件的大小为$5\,600$B，因此该文件要占用2个簇。对于512M个簇，其最多可存储文件256M个，但该文件的索引项只有64M个，因此，该文件系统最多可以存储这样的文件64M个。
+\par（3）若文件F1的大小为6KB，文件F2的大小为40KB，则该文件系统获取F1和F2最后一个簇的簇号需要的时间不相同，因为F1有6KB，它的最后一个簇的簇号可直接从索引项的直接地址项中得到，而F2有40KB，要获得其最后一个簇的簇号就要访问一级间接地址索引表。
+\end{answer}%
+\begin{answer}{ose.p2.c09.application.042}{application}%
+\osans{42}{本题考查的是采用成组链接法管理磁盘空闲空间时（在分配和回收物理块）的过程中栈的特点。}
+\par（1）进程A申请3个物理块后的盘块链接情况如图2-9-5所示。

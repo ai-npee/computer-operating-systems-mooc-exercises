@@ -1,0 +1,46 @@
+\OSEPage{191}\input{pages/cn6-layout}\osesixstart
+\noindent 块中，因索引节点已在内存中，故可先访盘2次得到文件所在的磁盘块地址，再访盘1次读出内容，因此共须访盘3次。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.015}{choice}%
+\osans{15}{A}
+\osexpl 磁盘中簇的总数为$\frac{10\mathrm{GB}}{4\mathrm{KB}}=2.5\mathrm M$个。每个簇用1位标志，则2.5M个簇共需2.5M个位标识符，需要的空间为$\frac{2.5\mathrm M}{8}=320\mathrm{KB}$，故共需$\frac{320}{4}=80$个簇。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.016}{choice}%
+\osans{16}{A}
+\osexpl 空闲链表法用于对文件存储空间进行管理，它会将所有空闲盘区拉成一条空闲链。在空闲链表法中，链表可分为空闲盘块链和空闲盘区链。因此，空闲链表法可用于文件的空闲盘块组织。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.017}{choice}%
+\osans{17}{B}
+\osexpl UNIX系统采用空闲块成组链接法对空闲磁盘进行管理，即把所有的空闲块按照固定数量进行分组，组和组之间会形成链接关系。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.018}{choice}%
+\osans{18}{C}
+\osexpl 位示图是利用二进制的1位来表示磁盘中1个盘块的使用情况的。因此，位示图可用于磁盘空间管理。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.019}{choice}%
+\osans{19}{C}
+\osexpl $\left\lfloor\frac{409\,612}{8\times1\,024}\right\rfloor=50$，$409\,612\%\,(8\times1\,024)=12$，盘块号$=$起始块号$+$偏移量$=32+50=82$；块内字节序号为$\left\lfloor\frac{12}{8}\right\rfloor=1$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.020}{choice}%
+\osans{20}{D}
+\osexpl 文件存储空间的管理方式中的空闲表用于将所有的空闲块记录在一张表中，并为每个空闲块建立一个表目。空闲链表将盘上的所有空闲块用链接指针或索引结构组织成一个空白文件。位示图将文件存储器的存储空间用二进制位建立一张二维表，以反映盘空间的分配情况。成组链接法是把空闲块分为若干组，每组的第一个空闲块记录了空闲块总数和下一组空闲块的物理盘块号，第一组记录在空闲盘块号栈中，所有的分配和回收操作都通过这个栈来完成。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.021}{choice}%
+\osans{21}{B}
+\osexpl 文件系统管理空闲磁盘块时常用的数据结构有空闲磁盘块表和空闲磁盘块链、位示图、文件分配表。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.022}{choice}%
+\osans{22}{C}
+\osexpl 第25个逻辑记录对应5个物理块（$\left\lfloor\frac{25\times120}{512}\right\rfloor=5$，$(25\times120)\%512=440$），即在第6个物理块中，由于文件采用链接文件的物理结构，因此要从目录项所指的第一个物理块开始顺序读取，共访问磁盘6次，完成修改后还须写回记录，写回时已经获得了该块的物理地址，故只须访问磁盘1次。因此共须访问磁盘7次。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.023}{choice}%
+\osans{23}{A}
+\osexpl 磁盘高速缓存是指在内存中为磁盘盘块设置的缓冲区，在该类缓冲区中保存了某些盘块的副本。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.024}{choice}%
+\osans{24}{A}
+\osexpl 访问磁盘的开销远大于访问内存的开销。磁盘缓冲区便是利用内存中的存储空间来暂存从磁盘中读出（或写入）的信息的，频繁使用的一部分磁盘数据和信息会暂时存放在磁盘缓存中，这样可减少访问磁盘的次数。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.025}{choice}%
+\osans{25}{B}
+\osexpl 重排I/O请求次序、预读和滞后写、优化文件物理块的分布等都能改善磁盘设备的

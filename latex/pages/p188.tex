@@ -1,0 +1,25 @@
+\OSEPage{188}\input{pages/cn6-layout}\osesixstart
+\noindent 的FCB（或索引节点）包含10个直接地址项、1个一级间址项、1个二级间址项以及1个三级间址项。若磁盘盘块的大小是2KB，而磁盘盘块地址（即盘块号）占4B，则该文件系统支持的最大文件长度是多少？
+\end{question}%
+\begin{question}{ose.p2.c09.application.037}{application}%
+\osq{37}（名校考研真题，计算与编程题，12分）某文件系统采用混合索引方式组织文件的存储空间，其盘块大小是4KB，每个目录项中包括13个地址项，其中0～9是直接地址，10为一级间址，11为二级间址，12为三级间址。已知1个地址占4B，现有文件A、B、C，它们的大小分别为5KB、40.5KB、$4\,138$KB，若不计目录项，则请问这些文件分别占用多大的磁盘空间？
+\end{question}%
+\begin{question}{ose.p2.c09.application.038}{application}%
+\osq{38}某计算机系统利用位示图来管理磁盘文件空间。假定该磁盘组共有100个柱面，每个柱面有20个磁道，每个磁道分成8个扇区（盘块），每个盘块的大小为1KB，位示图如图2-9-2所示。
+\par
+\input{pages/figures/p188-bitmap}\OSEFigure{2-9-2}{磁盘文件空间位示图}
+\par（1）试给出位示图中位置$(i,j)$与对应盘块所在的物理位置（柱面号，磁头号，扇区号）之间的计算公式。假定柱面号、磁头号、扇区号都从0开始编号。
+\par（2）试说明分配和回收1个盘块的过程。
+\end{question}%
+\begin{question}{ose.p2.c09.application.039}{application}%
+\osq{39}（全国统考真题，综合应用题，8分）某磁盘文件系统使用链接组织方式来组织文件，簇大小为4KB。目录文件的每个目录项包括文件名和文件的第一个簇号，其他簇号存放在FAT中。
+\par（1）假定目录树如图2-9-3所示，各文件占用的簇号及顺序如表2-9-1所示，其中dir、dir1是目录，file1、file2是用户文件。请给出所有目录文件的内容。
+\par\noindent\begin{minipage}[t]{.43\linewidth}\vspace{0pt}\input{pages/figures/p188-dirtree}\OSEFigure{2-9-3}{目录树}\end{minipage}\hfill\begin{minipage}[t]{.55\linewidth}\vspace{0pt}\OSETable{2-9-1}{文件占用簇号顺序}
+{\centering\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!15}文件名&簇号\\\hline dir&1\\\hline dir1&48\\\hline file1&100、106、108\\\hline file2&200、201、202\\\hline\end{tabularx}\par}
+\end{minipage}
+\par（2）若FAT的每个表项仅存放簇号，占2B，则FAT的最大长度为多少字节？该文件系统支持的文件长度最大是多少？
+\par（3）系统通过目录文件和FAT实现对文件的按名存取，请说明file1的106、108两个簇号分别存放在FAT的哪个表项中？
+\par（4）假设仅FAT和dir目录文件已读入内存，若要将文件dir/dir1/file1的第$5\,000$个字节读入内存，则要访问哪几个簇？
+\end{question}%
+\begin{question}{ose.p2.c09.application.040}{application}%
+\osq{40}（全国统考真题，综合应用题，8分）某文件系统空间的最大容量为4TB（$1\mathrm T=2^{40}$），以磁盘块为基本分配单位，磁盘块大小为1KB。FCB包含一个大小为512B的索引表区。请回答

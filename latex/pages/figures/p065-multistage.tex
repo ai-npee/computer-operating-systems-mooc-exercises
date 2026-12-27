@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=8mm,y=4.25mm,font=\fontsize{6.7bp}{7.8bp}\selectfont,b/.style={draw,inner sep=1.3pt}]
+\draw(-4.56,-6.8) rectangle(-3.46,-7.76);
+\foreach \a/\z/\y in {A/X/-7.04,B/Y/-7.52}{\node[left]at(-5,-7.04+\y+7.04){\a};\draw(-5,\y)--(-4.56,\y);\draw(-3.46,\y)--(-3.01,\y);\node[right]at(-3.01,\y){\z};}
+\node at(-4.06,-8.6){（a）$2\times2$交叉开关};
+\foreach \s[count=\i from 0] in {000,001,010,011,100,101,110,111}{\node[b](c\i) at(0,-\i){\s};\node[b](m\i) at(8,-\i){\s};}
+\node at(0,.75){CPU};\node at(8,.75){存储器};
+\foreach \s[count=\j from 0] in {A,B,C,D}{\foreach \k in {1,2,3}{\node[b](n\k\s) at(\k*2,-\j*2.28-.08){\k\s};}}
+\foreach \n/\s/\a in {0/A/.11,1/B/.11,2/C/.11,3/D/.11,4/A/-.11,5/B/-.11,6/C/-.11,7/D/-.11}{\draw(c\n.east)--++(.4,0)--([xshift=-3.4mm,yshift=\a cm]n1\s.west)--([yshift=\a cm]n1\s.west);}
+\foreach \k/\l in {1/2,2/3}{\foreach \s/\os/\t/\is in {A/.11/A/.11,A/-.11/B/.11,B/.11/C/.11,B/-.11/D/.11,C/.11/A/-.11,C/-.11/B/-.11,D/.11/C/-.11,D/-.11/D/-.11}{\draw([yshift=\os cm]n\k\s.east)--++(.28,0)--([xshift=-2.3mm,yshift=\is cm]n\l\t.west)--([yshift=\is cm]n\l\t.west);}}
+\foreach \s/\y/\n in {A/.11/0,A/-.11/1,B/.11/2,B/-.11/3,C/.11/4,C/-.11/5,D/.11/6,D/-.11/7}{\draw([yshift=\y cm]n3\s.east)--++(.28,0)--([xshift=-3mm]m\n.west)--(m\n.west);}
+\foreach \x/\y/\t in {.96/-1.1/b,1.31/-1.6/b,1.35/-5.88/a,3.54/-4.1/b,3.22/-7.23/a,5.24/-7.23/a,5.52/-.9/b,6.96/-1.08/b,6.98/-6.13/a}{\node at(\x,\y){\t};}
+\draw(2,.42) .. controls (2,.75) and (2.45,.75) .. (2.65,.75) --(3.76,.75) .. controls (3.98,.75) and (4,.81) .. (4,.96) .. controls(4,.81) and (4.1,.75) .. (4.25,.75)--(5.45,.75) .. controls(5.72,.75) and (6,.68) .. (6,.42);\node at(4,1.32){3级};
+\node at(4,-8.6){（b）多级交叉开关网络};\end{tikzpicture}

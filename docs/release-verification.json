@@ -1,0 +1,143 @@
+{
+  "schema": "release-verification-v1",
+  "verified_date_utc": "2026-12-27",
+  "status": "passed",
+  "scope": "Generated PDF comparison against frozen independently reviewed pre-insertion baselines; no source scan text extraction.",
+  "ordinary": {
+    "file": "dist/计算机操作系统习题与考研真题解析.pdf",
+    "sha256": "8383962d39ac85dcb8cf0ca9259f99664d523c9510bb84b958f40b7948caad2a",
+    "pages": 238,
+    "named_destinations": 1629,
+    "bookmarks": 217,
+    "links": 743,
+    "embedded_bitmap_occurrences": 0,
+    "out_of_page_text_words": 0,
+    "baseline": {
+      "sha256": "2457d99dcaf50dbc78b8bf0d50bebbd58cfb605f4ddc8d90b6463f15c50b5815",
+      "pages": 237,
+      "old_bookmarks": 216,
+      "old_links": 740,
+      "old_named_destinations": 1627,
+      "preserved_nonmetadata_named_destinations": 1626,
+      "unchanged_rgb216dpi_pages": 237,
+      "page_label_mismatches": 0,
+      "anchor_mismatches": 0,
+      "link_mismatches": 0,
+      "outline_mismatches": 0,
+      "intentional_metadata_anchor_changes": [],
+      "new_named_destinations": [
+        "opensource.info.0",
+        "page.info"
+      ]
+    },
+    "info_page": {
+      "physical_page": 2,
+      "repository_url": "https://github.com/ai-npee/computer-operating-systems-mooc-exercises",
+      "qq_invite_url": "https://qm.qq.com/q/saxNRxmHaC",
+      "qq_group": "496182293",
+      "vector_qr_decoded": "https://qm.qq.com/q/saxNRxmHaC",
+      "qr_render_decode_dpi": 300,
+      "external_uri_annotations": [
+        "https://github.com/ai-npee/computer-operating-systems-mooc-exercises",
+        "https://qm.qq.com/q/saxNRxmHaC",
+        "https://qm.qq.com/q/saxNRxmHaC"
+      ],
+      "real_info_bookmark_count": 1,
+      "vector_drawings": 229
+    },
+    "errors": [],
+    "notes": []
+  },
+  "workbook": {
+    "file": "dist/[做题本] 计算机操作系统习题与考研真题解析（慕课版）.pdf",
+    "sha256": "9f465dc66bdb2f2ebc7c12474403b21fd0339bb26074fa9724ce9d4309de60a3",
+    "pages": 439,
+    "named_destinations": 1397,
+    "bookmarks": 901,
+    "links": 252,
+    "embedded_bitmap_occurrences": 0,
+    "out_of_page_text_words": 0,
+    "baseline": {
+      "sha256": "316176f1c1e2fedc3f6861f142ea9d996d7d4d17f4a398c77b11e982dedf05c6",
+      "pages": 438,
+      "old_bookmarks": 900,
+      "old_links": 249,
+      "old_named_destinations": 1396,
+      "preserved_nonmetadata_named_destinations": 1395,
+      "unchanged_rgb216dpi_pages": 438,
+      "page_label_mismatches": 0,
+      "anchor_mismatches": 0,
+      "link_mismatches": 0,
+      "outline_mismatches": 0,
+      "intentional_metadata_anchor_changes": [
+        "Doc-Start"
+      ],
+      "new_named_destinations": [
+        "opensource.info.0"
+      ]
+    },
+    "info_page": {
+      "physical_page": 1,
+      "repository_url": "https://github.com/ai-npee/computer-operating-systems-mooc-exercises",
+      "qq_invite_url": "https://qm.qq.com/q/saxNRxmHaC",
+      "qq_group": "496182293",
+      "vector_qr_decoded": "https://qm.qq.com/q/saxNRxmHaC",
+      "qr_render_decode_dpi": 300,
+      "external_uri_annotations": [
+        "https://github.com/ai-npee/computer-operating-systems-mooc-exercises",
+        "https://qm.qq.com/q/saxNRxmHaC",
+        "https://qm.qq.com/q/saxNRxmHaC"
+      ],
+      "real_info_bookmark_count": 1,
+      "vector_drawings": 229
+    },
+    "errors": [],
+    "notes": []
+  },
+  "workbook_semantic_qa": {
+    "question_count": 787,
+    "source_question_kinds": {
+      "short": 260,
+      "calculation": 38,
+      "application": 87,
+      "choice": 316,
+      "fill": 84,
+      "programming": 2
+    },
+    "source_cross_folio_questions": 42,
+    "source_inline_answers": 725,
+    "source_group_answer_cells": 62,
+    "source_group_answer_tables": 6,
+    "source_pages_sha256": "1a31ad133acd139b5cbf974618197c974023e18b6a0ebdc12b1b32a126b4465f",
+    "workbook_entry_sha256": "5474f2fb2dce91ff9190e1fdd68f9d8a3c5feb1702a8e0f281f94fadbe01c2d3",
+    "workbook_index_sha256": "93b9d982f106cf8bd6194de94252c21fcec0c23174723effdacaf82fd84986b7",
+    "entry_diff_only_approved_info_insertion": true,
+    "question_index_byte_identical_to_baseline": true,
+    "validated_matches": 787,
+    "unchanged_normalized_question_bodies": 783,
+    "unique_pdf_question_anchors": 787,
+    "valid_pdf_internal_links": 249,
+    "valid_external_link_annotations": 3,
+    "additional_workbook_safety_omissions": [
+      "ose.p1.c12.short.018",
+      "ose.p1.c12.short.021",
+      "ose.p1.c12.short.024",
+      "ose.p1.c12.short.025"
+    ],
+    "preserved_existing_question_omissions": [
+      "ose.p2.c12.fill.018",
+      "ose.p2.c12.fill.019"
+    ],
+    "ordinary_source_safety_omissions_preserved_by_pixel_equivalence": true,
+    "source_answer_text_candidate_count": 0,
+    "pdf_answer_text_candidate_count": 0,
+    "errors": [],
+    "warnings": [],
+    "baseline_report": "docs/workbook-qa.json",
+    "baseline_report_note": "The report is intentionally the 438-page pre-info baseline. The public 439-page workbook has precisely one inserted info page, all 438 original pages render identically at RGB 216 dpi, and the full semantic audit of the 439-page artifact was rerun successfully."
+  },
+  "info_sources": {
+    "latex/info/info.tex": "e4960807936035a78a2fb9994651cac36c41bd08802085d51d0cd168b682e32e",
+    "latex/info/info-qq-vector.tex": "26c246f54a2713780b8fb3009cc7a1e7b83d614c7a4e898adcc56d24999695dd"
+  }
+}

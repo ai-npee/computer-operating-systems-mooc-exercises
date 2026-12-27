@@ -1,0 +1,37 @@
+\OSEPage{198}\input{pages/cn6-layout}\osesixstart
+\begin{question}{ose.p2.c10.fill.017}{fill}%
+\osq{17}在CC-NUMA结构中，为每个CPU配置了各自的\osb，其主要目的是\osb。
+\end{question}%
+\begin{question}{ose.p2.c10.fill.018}{fill}%
+\osq{18}与单处理机OS不同，多处理机OS具有\osb、\osb、\osb 和\osb 等新特征。
+\end{question}%
+\begin{question}{ose.p2.c10.fill.019}{fill}%
+\osq{19}自旋锁和信号量均可用来实现进程互斥，在单机系统中不适合用\osb；在MPS中，当临界资源被占用的时间非常短暂时比较适合用\osb，否则更适合用\osb。
+\end{question}%
+\begin{question}{ose.p2.c10.fill.020}{fill}%
+\osq{20}在对称MPS中，静态分配方式是指\osb，因此须为\osb 设置一个就绪队列；而动态分配方式则可以为\osb 设置一个就绪队列。
+\end{question}%
+\OSESection{10.3}{参考答案与解析}\OSESection{10.3.1}{选择题}
+\begin{answer}{ose.p2.c10.choice.001}{choice}%
+\osans{1}{B}\osexpl 紧密耦合MPS通常是通过高速总线或高速交叉开关来实现多个处理机之间的互连的，系统中的所有资源和进程都由OS实施统一控制和管理。多个处理机可以共享内存，即每个处理机都可以访问整个内存。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.002}{choice}%
+\osans{2}{D}\osexpl 在这种总线结构中，系统中所有的CPU不仅共享一个高速缓存，还各自都拥有（私有）一个本地存储器。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.003}{choice}%
+\osans{3}{C}\osexpl NUMA结构的MPS拥有多个处理机模块（也称为节点），各节点之间通过一条公用总线或互连模块进行连接和信息交互。系统中的公共存储器、各处理机的本地存储器以及节点内的群共享存储器，共同构成了系统的全部存储空间。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.004}{choice}%
+\osans{4}{A；C}\osexpl 访问一个本地存储器需要10ns～50ns。每个CPU能访问自己的私有存储器或存储器模块，CPU之间通过消息进行通信，消息传递需要10\osus～50\osus。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.005}{choice}%
+\osans{5}{C}\osexpl 在UMA结构的MPS中，处理机对于每个存储器单元的读/写速度是相同的。而在NUMA结构的MPS中，各节点之间通过一条公用总线或互连模块进行连接和信息交互，但每个处理机对本地存储器、公共存储器以及远程存储器的读/写速度是不同的。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.006}{choice}%
+\osans{6}{A}\osexpl 在主从式OS中，OS始终只运行在主处理机上，它负责管理整个系统的资源，并负责为从处理机分配任务。从处理机不具有调度功能，只能运行主处理机分配给它的任务。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.007}{choice}%
+\osans{7}{C}\osexpl 浮动监督式OS常用于紧密耦合的对称MPS中。在这种系统中，在某段时间内可以指定任何一台（或多台）处理机为系统的控制处理机，即所谓的“主”处理机（或组），并由它（或它们）运行OS程序，负责全面管理系统，但根据需要，“主”处理机是可以浮动的，即可以从一台处理机切换到另一台处理机。
+\end{answer}%
+\begin{answer}{ose.p2.c10.choice.008}{choice}%
+\osans{8}{B}\osexpl 独立监督式OS一般适用于松散耦合的MPS中。在这种系统中，每个处理机都有自

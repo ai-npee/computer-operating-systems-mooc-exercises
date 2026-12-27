@@ -1,0 +1,44 @@
+\OSEPage{211}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\osAB{Ⅲ. 初始化中断向量表}{Ⅳ. 保存中断屏蔽字}
+\osfour{Ⅰ，Ⅱ}{Ⅰ，Ⅱ，Ⅳ}{Ⅲ，Ⅳ}{Ⅱ，Ⅲ，Ⅳ}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.004}{choice}%
+\osq{4}下列与进程调度有关的因素中，在设计多级反馈队列调度算法时需要考虑的是\osb。
+\osAB{Ⅰ. 就绪队列的数量}{Ⅱ. 就绪队列的优先级}\osAB{Ⅲ. 各就绪队列所采用的调度算法}{Ⅳ. 进程在就绪队列间的迁移条件}
+\osfour{Ⅰ，Ⅱ}{Ⅲ，Ⅳ}{Ⅱ，Ⅲ，Ⅳ}{Ⅰ，Ⅱ，Ⅲ，Ⅳ}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.005}{choice}%
+\osq{5}某系统中有A、B两类资源各6个，$t$时刻的资源分配与需求情况如下表所示：
+\par
+{\centering\small\begin{tabular}{c|c|c|c|c}\hline\rowcolor{black!15} 进程&A已分配资源数量&B已分配资源数量&A需求资源总量&B需求资源总量\\\hline
+$\mathrm P_1$&2&3&4&4\\$\mathrm P_2$&2&1&3&1\\$\mathrm P_3$&1&2&3&4\\\hline\end{tabular}\par}
+\osline{$t$时刻的安全检测结果是\osb。}
+\osAB{A. 存在安全序列$\mathrm P_1,\ \mathrm P_2,\ \mathrm P_3$}{B. 存在安全序列$\mathrm P_2,\ \mathrm P_1,\ \mathrm P_3$}
+\osAB{C. 存在安全序列$\mathrm P_2,\ \mathrm P_3,\ \mathrm P_1$}{D. 不存在安全序列}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.006}{choice}%
+\osq{6}下列因素影响请求分页系统有效（平均）访存时间的是\osb。
+\osAB{Ⅰ. 缺页率}{Ⅱ. 磁盘读/写时间}\osAB{Ⅲ. 内存访问时间}{Ⅳ. 执行缺页处理程序的CPU时间}
+\osfour{Ⅱ，Ⅲ}{Ⅰ，Ⅳ}{Ⅰ，Ⅲ，Ⅳ}{Ⅰ，Ⅱ，Ⅲ，Ⅳ}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.007}{choice}%
+\osq{7}下列关于父进程与子进程的叙述中错误的是\osb。
+\osline{A. 父进程与子进程可以并发执行}\osline{B. 父进程与子进程共享虚拟地址空间}\osline{C. 父进程与子进程具有不同的PCB}\osline{D. 父进程与子进程不能同时使用同一临界资源}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.008}{choice}%
+\osq{8}对于具有设备独立性的系统，下列叙述中错误的是\osb。
+\osline{A. 可以使用文件名访问物理设备}\osline{B. 用户程序使用逻辑设备与物理设备之间的映射关系}\osline{C. 用户程序中使用的是逻辑设备名}\osline{D. 更换物理设备后必须修改访问该设备的应用程序}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.009}{choice}%
+\osq{9}某文件系统的目录由文件名和索引节点编号构成。若每个目录项的长度为64B，其中4B存放索引节点编号，60B存放文件名，文件名由小写英文字母构成，则该文件系统能创建的文件数量的上限为\osb。
+\osfour{$2^{26}$}{$2^{32}$}{$2^{60}$}{$2^{64}$}
+\end{question}%
+\begin{question}{ose.p3.e1.choice.010}{choice}%
+\osq{10}下列准则中，在实现临界区互斥机制时所必须遵循的是\osb。
+\osline{Ⅰ. 两个进程不能同时进入临界区}\osline{Ⅱ. 允许进程访问空闲的临界资源}\osline{Ⅲ. 进程等待进入临界区的时间是有限的}\osline{Ⅳ. 不能进入临界区且处于执行状态的进程立即放弃CPU}
+\osfour{Ⅰ，Ⅳ}{Ⅱ，Ⅲ}{Ⅰ，Ⅱ，Ⅲ}{Ⅰ，Ⅲ，Ⅳ}
+\end{question}%
+\oslevel{2}{二、综合应用题}
+\begin{question}{ose.p3.e1.application.011}{application}%
+\osq{11}（8分）现有5个操作A、B、C、D、E，操作C必须在操作A和操作B完成后执行，操作

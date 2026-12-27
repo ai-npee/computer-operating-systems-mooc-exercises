@@ -1,0 +1,45 @@
+\OSEPage{187}\input{pages/cn6-layout}\osesixstart
+\begin{question}{ose.p2.c09.choice.025}{choice}%
+\osq{25}（全国统考真题，单项选择题，2分）下列选项中，不能改善磁盘设备I/O性能的是\osb。
+\osAB{A.\ 重排I/O请求次序}{B.\ 在一个磁盘上设置多个分区}
+\osAB{C.\ 预读和滞后写}{D.\ 优化文件物理块的分布}
+\end{question}%
+\begin{question}{ose.p2.c09.choice.026}{choice}%
+\osq{26}（全国统考真题，单项选择题，2分）下列优化方法中，可以提高文件访问速度的是\osb。
+\osline{Ⅰ.\ 提前读\quad Ⅱ.\ 为文件分配连续的簇\quad Ⅲ.\ 延迟写\quad Ⅳ.\ 采用磁盘高速缓存}
+\osfour{仅Ⅰ、Ⅱ}{仅Ⅱ、Ⅲ}{仅Ⅰ、Ⅲ、Ⅳ}{Ⅰ、Ⅱ、Ⅲ、Ⅳ}
+\end{question}%
+\OSESection{9.2.2}{填空题}
+\begin{question}{ose.p2.c09.fill.027}{fill}%
+\osq{27}（名校考研真题，填空题，2分）OS以\osb 为单位给文件分配磁盘空间。
+\end{question}%
+\begin{question}{ose.p2.c09.fill.028}{fill}%
+\osq{28}（名校考研真题，填空题，2分）磁带、磁盘这样的存储设备都是以\osb 为单位与内存进行信息交换的。
+\end{question}%
+\begin{question}{ose.p2.c09.fill.029}{fill}%
+\osq{29}（名校考研真题，填空题，4分）文件是带标志的信息的集合，可以通过标志对其内容进行存取，该标志称为\osb。文件的逻辑结构有两种，分别是\osb 和\osb。文件信息在存储介质上的组织方式称为文件的\osb，其中，\osb 组织方式具有存取速度快的优点，但不能支持动态增长。
+\end{question}%
+\begin{question}{ose.p2.c09.fill.030}{fill}%
+\osq{30}（名校考研真题，填空题，1分）文件逻辑块映射到磁盘物理块的方法有连续分配、\osb 和\osb。
+\end{question}%
+\begin{question}{ose.p2.c09.fill.031}{fill}%
+\osq{31}文件系统采用两级索引分配方式，若每个磁盘块的大小为1KB，每个盘块号占4B，则在该系统中单个文件的最大长度是\osb。
+\end{question}%
+\begin{question}{ose.p2.c09.fill.032}{fill}%
+\osq{32}（名校考研真题，填空题，1分）使用位示图（28行，35列）表示空闲盘块状态。当分配了一个盘块的盘块号为177时，该盘块在位示图中的行列数为\osb（注：行列始下标为0）。
+\end{question}%
+\OSESection{9.2.3}{简答题}
+\begin{question}{ose.p2.c09.short.033}{short}%
+\osq{33}（名校考研真题，简答题，9分）OS在为文件分配外存空间时所要考虑的主要问题是：怎样才能有效地利用外存空间和如何提高对文件的访问速度？请简要阐明UNIX System V文件系统采用混合索引组织方式如何达到上述目的，并比较混合索引组织方式相对于连续组织方式、链接组织方式和索引组织方式的优势。
+\end{question}%
+\begin{question}{ose.p2.c09.short.034}{short}%
+\osq{34}假设某文件为链接文件，由5个逻辑记录组成，每个逻辑记录的大小与磁盘块的大小相等，均为512B，并依次存放在50、121、75、80、63号磁盘块上。若要存取文件的第1569逻辑字节处的信息，则要访问哪个磁盘块？
+\end{question}%
+\OSESection{9.2.4}{综合应用题}
+\begin{question}{ose.p2.c09.application.035}{application}%
+\osq{35}（名校考研真题，计算题，10分）假定磁盘的盘块大小为1KB（$1\mathrm K=1\,024$），若采用FAT文件系统进行管理，FAT表项大小要求为半字节的整数倍，且FAT占用的空间要求尽可能小，则请回答以下问题：
+\par（1）当硬盘容量为800MB时，其FAT占用多少存储空间？
+\par（2）当硬盘容量为2GB时，其FAT占用多少存储空间？
+\end{question}%
+\begin{question}{ose.p2.c09.application.036}{application}%
+\osq{36}（名校考研真题，计算题，7分）假设某文件系统采用混合索引文件物理结构，各文件

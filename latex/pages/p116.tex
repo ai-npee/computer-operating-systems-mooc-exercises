@@ -1,0 +1,32 @@
+\OSEPage{116}\OSERDense
+\OSETable{2-3-10}{系统资源分配情况分析表}
+\par{\centering\begin{tabularx}{.98\linewidth}{*{7}{>{\centering\arraybackslash}X}}\hline
+\rowcolor{black!13}进程&\multicolumn{3}{c}{Need}&\multicolumn{3}{c}{Available}\\
+\rowcolor{black!13}&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$&$\mathrm R_1$&$\mathrm R_2$&$\mathrm R_3$\\\hline
+$\mathrm P_0$&2&3&7&&&\\
+$\mathrm P_1$&1&3&3&&&\\
+$\mathrm P_2$&0&0&6&2&3&3\\
+$\mathrm P_3$&2&2&1&&&\\
+$\mathrm P_4$&1&1&0&&&\\\hline\end{tabularx}\par}
+\OSERR{通过比较Need和Available可以发现，初始时进程$\mathrm P_1$与$\mathrm P_3$可满足需求。若尝试给$\mathrm P_1$分配资源，则$\mathrm P_1$完成后Available将变为（6，3，6），此时无法满足$\mathrm P_0$的需求。若尝试给$\mathrm P_3$分配资源，则$\mathrm P_3$完成后Available将变为（4，3，7），该向量能满足其他所有进程的需求。因此，以$\mathrm P_3$开头的所有序列都是安全序列。}
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{23}{110}}{B}\OSERAnalysis 3个并发进程分别需要3、4、5台设备，当系统只有$(3-1)+(4-1)+(5-1)=9$台设备时，第1个进程分配2台，第2个进程分配3台，第3个进程分配4台。这种情况下，3个进程均无法继续执行下去，即会发生死锁。当系统中再增加1台设备，即共有10台设备时，最后1台设备分配给任意一个进程，都可以使这些进程顺利执行并完成，因此确保系统不发生死锁的最小设备数为10。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.024}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{24}{110}}{C}\OSERAnalysis 因为$\mathrm P_4$只申请一个资源，所以当系统将$\mathrm R_2$分配给$\mathrm P_4$后，$\mathrm P_4$执行完成后将释放$\mathrm R_2$。这时，系统满足死锁的条件是将$\mathrm R_1$分配给$\mathrm P_1$、$\mathrm R_2$分配给$\mathrm P_2$、$\mathrm R_3$分配给$\mathrm P_3$，或者将$\mathrm R_2$分配给$\mathrm P_1$、$\mathrm R_3$分配给$\mathrm P_2$、$\mathrm R_1$分配给$\mathrm P_3$。穷举其他情况，如将$\mathrm P_1$申请的资源$\mathrm R_1$和$\mathrm R_2$先都分配给$\mathrm P_1$，待其运行完并释放占有的资源后，可分别将$\mathrm R_1$、$\mathrm R_2$和$\mathrm R_3$分配给$\mathrm P_3$、$\mathrm P_4$和$\mathrm P_2$，这样也满足系统死锁的条件。各种情况需要使得处于死锁状态的进程数至少为3。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.025}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{25}{110}}{A}\OSERAnalysis 由题意可知，仅剩最后1个资源，若将其分配给$\mathrm P_1$或$\mathrm P_2$，则它们均无法正常执行；若将其分配给$\mathrm P_3$，则$\mathrm P_3$正常执行完成后，其释放的这1个资源仍无法使$\mathrm P_1$或$\mathrm P_2$正常执行，因此不存在安全序列。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.026}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{26}{110}}{B}\OSERAnalysis 资源剥夺法允许一个进程强行剥夺其他进程所占有的系统资源。撤销进程会强行释放一个进程已占有的系统资源，其与资源剥夺法同理，亦是通过破坏死锁的“请求和保持”条件来解除死锁的。拒绝分配新资源只能维持死锁的现状，而无法解除死锁。
+\end{answer}%
+\OSERSub{3.3.2}{填空题}
+\begin{answer}{ose.p2.c03.fill.027}{fill}%
+\OSERA{\OSEPairNumber{a}{3}{27}{111}}{就绪；后备}\OSERAnalysis 进程调度是从就绪状态队列中按照某种策略选择合适的进程，使其获得CPU，其他状态的进程不能再获得CPU。作业调度按照某种策略从后备作业队列中选中一个作业，并为它分配必要的内存，在创建相应的进程之后，该作业会由后备状态转变为运行状态。
+\end{answer}%
+\begin{answer}{ose.p2.c03.fill.028}{fill}%
+\OSERA{\OSEPairNumber{a}{3}{28}{111}}{$\mathrm J_1\to J_3\to J_2$}
+\OSERR{\textbf{【参考答案】}作业的周转时间是指从作业被提交给系统开始，到作业完成为止的这段时间。由于3个作业同时到达，为使平均周转时间最小，须按SJF执行，故执行顺序是$\mathrm J_1\to J_3\to J_2$。}
+\end{answer}%

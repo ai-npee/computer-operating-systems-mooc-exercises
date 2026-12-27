@@ -1,0 +1,34 @@
+\OSEPage{130}\OSERDense
+\begin{answer}{ose.p2.c04.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{3}{123}}{C}\OSERAnalysis 进程同步是指进程之间以一种直接的协同工作关系并发执行，共同完成一项任务，这些进程是异步的。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{4}{123}}{D}\OSERAnalysis 算法实现互斥的主要思想在于设置一个turn变量，用于进程间的互相谦让。如果进程P0试图访问临界资源，flag[0]=TRUE，则表示希望访问。此时，如果进程P1还未试图访问临界资源，则flag[1]在进程上一次访问完临界资源并退出临界区后已设置为FALSE。因此进程P0在执行循环判断条件时，第一个条件不满足，进程P0可以正常进入临界区，且满足互斥条件。请注意两个进程同时试图访问临界资源的情况。turn变量的含义：进程在试图访问临界资源时，首先设置自己的flag变量为TRUE，表示希望访问；但又会设置turn变量为对方的进程编号，表示谦让，若在turn变量不是进程编号时就循环等待，则两个进程就会互相谦让，由于turn变量会有一个最终值，因此先做出谦让的进程先进入临界区，后做出谦让的进程则需要循环等待，不会造成“饥饿”现象。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{5}{124}}{C}\OSERAnalysis 当两个操作的执行顺序不同而导致结果不同时，就必须互斥执行。A选项，进程P1中两个对a赋值的操作并不影响最终结果，不必互斥执行；B选项，两个赋值操作的执行顺序不影响a与b的结果，不必互斥执行；C选项，对x进行不同的加法操作，执行顺序不同，最终x的结果也会不同，必须互斥执行；D选项，两个操作不在同一进程中，互不影响，不必互斥执行。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{6}{124}}{A}\OSERAnalysis A选项正确，访问不同临界区的两个进程，不要求必须互斥地进入临界区。B选项中，临界区是访问临界资源的那段程序，而不是包含临界资源的那段数据区。临界区不是用于进程同步的机制。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{7}{124}}{D}\OSERAnalysis 临界区是代码段、程序段，其特点是访问了临界资源或共享变量。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{8}{124}}{C}\OSERAnalysis 实现让权等待的主要方法是信号量机制。Peterson方法是软件方法，Swap指令和Test-and-Set指令是硬件指令，没有实现让权等待。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{9}{124}}{C}\OSERAnalysis 实现临界区互斥机制所必须遵循的准则：\OSEPoint{①}空闲让进$\to$Ⅱ；\OSEPoint{②}忙则等待$\to$Ⅰ；\OSEPoint{③}有限等待$\to$Ⅲ；\OSEPoint{④}让权等待。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{10}{124}}{D}\OSERAnalysis 同步机制遵循的准则是空闲让进、忙则等待、有限等待、让权等待。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{11}{125}}{B}\OSERAnalysis 根据信号量的物理含义：$\mathrm{S.value}>0$表示有S.value个资源可用；$\mathrm{S.value}=0$表示无资源可用；$\mathrm{S.value}<0$表示等待队列中有S.value的绝对值个进程。信号量的当前值为1，则表示该资源的可用个数为1，没有等待该资源的进程。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{12}{125}}{C}\OSERAnalysis S为1（值大于0），说明允许进程访问资源，当前没有阻塞等待的进程。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.013}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{13}{125}}{B}\OSERAnalysis 对于记录型信号量，每执行一次P操作，信号量的值都会减1；当信号量的值小于0时，说明系统中无可用临界资源，进程变为阻塞状态。
+\end{answer}%

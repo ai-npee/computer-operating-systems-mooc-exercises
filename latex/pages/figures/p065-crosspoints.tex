@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=4.8mm,y=4.7mm,font=\fontsize{6.6bp}{7.8bp}\selectfont,>=latex]
+\foreach \s[count=\i from 0] in {000,001,010,011,100,101,110,111}{\node[draw,inner sep=.8pt,rotate=90] at(\i,1.48){\s};\node[draw,inner sep=.8pt] at(-1.46,-\i){\s};
+\draw(\i,.9)--(\i,-7.1);\draw(-.9,-\i)--(7,-\i);\foreach \j in {0,...,7}{\draw(\i,-\j)circle(.17);}}
+\foreach \x/\y in {6/-2,5/-5,2/-6}{\draw(\x,\y)circle(.34);}
+\node at(1,-8.52){关闭的交叉点开关};\draw[->](1.55,-8.16)--(2,-6.37);
+\node at(6.38,-8.97){打开的交叉点开关};\draw[->](6,-8.55)--(6,-7.2);
+\foreach \dy/\st in {-.4/打开,-6.8/关闭}{\begin{scope}[shift={(12.1,\dy)}]
+\draw(0,0) circle(1.64);\draw(-2.25,0)--(-.1,0) .. controls (.25,0) and (.25,.22) .. (0,.24) -- (0,2.15);
+\draw(0,-2.1)--(0,-.15) .. controls (.20,-.15) and (.2,0) .. (.22,0)--(2.35,0);
+\draw(0,.93)--(.34,.93);\draw(.47,.93)circle(.13);\draw(.79,0)--(.79,.32);\draw(.79,.46)circle(.14);
+\ifdim\dy pt<-1pt\draw(.78,.59)--(.56,.84);\else\draw(.79,.61)--(.95,1.17);\fi
+\node at(3.2,1.6){交叉点开关\st};\draw[->](2.28,1.37)--(1.12,.95);\end{scope}}
+\draw[->](7.12,-1)--(10.44,-.4);\draw[->](5.26,-5.1)--(10.43,-6.38);\node at(12.1,-2.66){（b）};\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=9mm,y=3.9mm,font=\fontsize{7bp}{8bp}\selectfont,>=latex]
+\foreach \v[count=\i from 0] in {4\,096,135,192,0,3,123,245,111,367,6,428,9\,123,8\,034}{\draw(0,-\i)rectangle(1,-\i-1);\node at(.5,-\i-.5){\v};\node[left]at(0,-\i-.5){i.addr(\i)};}
+\newcommand{\OSEINCol}[3]{\begin{scope}[shift={(#1,#2)}]\foreach \a/\b[count=\i from 0] in {#3}{\draw (0,-\i)rectangle(1.08,-\i-1);\draw(1.08,-\i)rectangle(1.78,-\i-1);\node at(.54,-\i-.5){\a};\node at(1.43,-\i-.5){\b};}\end{scope}}
+\OSEINCol{2.26}{.65}{100/0,34/1,35/2,70/3,75/4,98/5,181/6,633/7,$\vdots$/{},428\#/{}}
+\OSEINCol{5}{-6.7}{331/0,82/1,162/2,$\vdots$/{},1\,146/255,9\,123\#/{}}
+\OSEINCol{8.05}{-4.5}{$\vdots$/{},342/143,335/144,984/145,$\vdots$/{},198/255,331\#/{}}
+\draw[->](1,-10.5)--(1.62,-10.5)|-(2.26,.65);\draw[->](1,-11.5)--(4.39,-11.5)|-(5,-6.7);\draw[->](6.78,-7.2)--(7.4,-7.2)|-(8.05,-4.5);
+\end{tikzpicture}

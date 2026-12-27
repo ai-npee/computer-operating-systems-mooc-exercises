@@ -1,0 +1,50 @@
+\OSEPage{134}\OSERDense\par
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}buffer array [1000];&//用于存放产品信息的缓冲区\\
+\rowcolor{black!13}buffer nextp;&//用于临时存放生产者生产的产品信息\\
+\rowcolor{black!13}buffer nextc [10];&//用于临时存放消费者取出的产品信息\\
+\rowcolor{black!13}semaphore empty=1000;&//空缓冲区的数目\\
+\rowcolor{black!13}semaphore full=0;&//满缓冲区的数目\\
+\rowcolor{black!13}semaphore mutex1=1;&//用于生产者与消费者之间的互斥\\
+\rowcolor{black!13}semaphore mutex2=1;&//用于消费者之间的互斥\\
+\rowcolor{black!13}int in=0;&//指示生产者的存位置\\
+\rowcolor{black!13}int out=0;&//指示消费者的取位置\\
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}Producer( )&//生产者进程\\
+\rowcolor{black!13}\{&\\
+\rowcolor{black!13}\quad Produce an item put in nextp;&//生产一个产品信息，存在临时缓冲区中\\
+\rowcolor{black!13}\quad P(empty);&//申请一个空缓冲区\\
+\rowcolor{black!13}\quad P(mutex1);&//生产者申请使用缓冲区\\
+\rowcolor{black!13}\quad array[in]=nextp;&//将产品信息存入缓冲区\\
+\rowcolor{black!13}\quad in=(in+1)\%1000;&//指针后移\\
+\rowcolor{black!13}\quad V(mutex1);&//生产者缓冲区使用完毕，释放互斥信号量\\
+\rowcolor{black!13}\quad V(full);&//增加一个满缓冲区\\
+\rowcolor{black!13}\}&\\
+\rowcolor{black!13}Consumer( )&//消费者进程\\
+\rowcolor{black!13}\{&\\
+\rowcolor{black!13}\quad P(mutex2);&//消费者申请使用缓冲区\\
+\rowcolor{black!13}\quad for(int i = 0;i$<$10;i++)&//一个消费者进程须从缓冲区连续取走10个产品信息\\
+\rowcolor{black!13}\quad \{&\\
+\rowcolor{black!13}\quad \quad P(full);&//申请一个满缓冲区\\
+\rowcolor{black!13}\quad \quad P(mutex1);&\\
+\rowcolor{black!13}\quad \quad nextc[i]=array[out];&//将产品信息取出，存在临时缓冲区中\\
+\rowcolor{black!13}\quad \quad out=(out+1)\%1000;&//指针后移\\
+\rowcolor{black!13}\quad \quad V(mutex1);&\\
+\rowcolor{black!13}\quad \quad V(empty);&//增加一个空缓冲区\\
+\rowcolor{black!13}\quad \}&\\
+\rowcolor{black!13}\quad V(mutex2);&//消费者缓冲区使用完毕，释放互斥信号量\\
+\rowcolor{black!13}\quad Consume the items in nextc;&//消费掉这10个产品信息\\
+\rowcolor{black!13}\}&\\
+\rowcolor{black!13}coend&\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.035}{application}%
+\OSERA{\OSEPairNumber{a}{4}{35}{127}}{完整的过程描述如下：}
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}semaphore Now\_A=x;&// Now\_A代表信箱A中当前的邮件数量\\
+\rowcolor{black!13}semaphore Else\_A=M$-$x;&// Else\_A代表信箱A中还可以存放的邮件数量\\
+\rowcolor{black!13}semaphore Now\_B=y;&// Now\_B代表信箱B中当前的邮件数量\\
+\rowcolor{black!13}semaphore Else\_B=N$-$y;&// Else\_B代表信箱B中还可以存放的邮件数量\\
+\rowcolor{black!13}semaphore mutex\_A=1;&// mutex\_A作为信箱A的互斥条件\\
+\rowcolor{black!13}semaphore mutex\_B=1;&// mutex\_B作为信箱B的互斥条件\\
+\end{tabularx}\par}

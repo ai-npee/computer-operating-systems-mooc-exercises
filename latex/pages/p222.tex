@@ -1,0 +1,36 @@
+\OSEPage{222}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\oslevel{4}{四、综合应用题（共2题，每题12分，共24分）}
+\begin{question}{ose.p4.m2.application.001}{application}%
+\osq{1}在分页存储管理系统中，页内地址为12位，一次内存访问时间为10ns，查询快表时间为1ns，缺页处理时间为1000ns。现系统开始执行一进程，第3号逻辑页面已在内存中，并连续访问5E5FH、3E4FH、435FH、3EA4H、7E41H、6B41H、431AH、3E40H、7D88H逻辑地址上的数据。假设：该进程的驻留集为4，采用局部置换策略，缺页处理后指令重新开始执行，快表容量足够大。若采用LRU页面置换算法，则求：
+\par（1）页面大小是多少？
+\par（2）这个进程会依次访问哪些逻辑页面？
+\par（3）访问上述地址序列时，哪些地址发生了缺页中断？共发生了几次？请写出分析过程。
+\par（4）访问地址5E5FH、3E4FH、3EA4H的数据需要的时间是多少？请列式说明。
+\end{question}%
+\begin{question}{ose.p4.m2.application.002}{application}%
+\osq{2}假设磁盘共有200个柱面，编号为0～199。当前存取臂在120号柱面上服务，并刚刚完成了105号柱面的请求。如果现有进程$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$、$\mathrm P_4$分别请求的柱面号为186、158、115、90，则按下列3种算法进行调度时，试问：系统调度的次序是什么？存取臂移动总量为多少？
+\par（1）FCFS调度算法；\qquad （2）SSTF调度算法；\qquad （3）电梯调度算法。
+\end{question}%
+\oslevel{5}{五、程序设计题（共1题，每题11分，共11分）}
+\begin{question}{ose.p4.m2.programming.001}{programming}%
+公路上有一座桥，一次只允许一辆汽车在桥上行驶。当桥上有汽车时，其他汽车不能上桥。试问：
+\par（1）这是一个同步问题还是互斥问题？
+\par（2）用信号量和P、V操作来描述并发过程。
+\end{question}%
+\osexam{a1}{考试模拟卷（一）参考答案与评分标准}
+\begin{center}\bfseries\Large《操作系统》期末考试模拟卷一\\参考答案与评分标准\end{center}
+\oslevel{a1}{一、填空题（共6题，每空1分，共10分）}
+\par
+\begin{answerkey}{ose.p4.m1.fill}%
+{\centering\resizebox{.98\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c|c}\hline\cellcolor{black!15}题号&1&2&3&4&5&6\\\hline\cellcolor{black!15}答案&\OSEAnswerCell{ose.p4.m1.fill.001}{共享}&\OSEAnswerCell{ose.p4.m1.fill.002}{命令；程序}&\OSEAnswerCell{ose.p4.m1.fill.003}{线程；进程}&\OSEAnswerCell{ose.p4.m1.fill.004}{$1\sim1-M$}&\OSEAnswerCell{ose.p4.m1.fill.005}{64MB}&\OSEAnswerCell{ose.p4.m1.fill.006}{字节；数据块；一组数据块}\\\hline\end{tabular}}\par}
+\end{answerkey}%
+\oslevel{a2}{二、单项选择题（共15题，每题2分，共30分）}
+\par
+\begin{answerkey}{ose.p4.m1.choice}%
+{\centering\resizebox{.98\linewidth}{!}{\begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c}\hline\cellcolor{black!15}题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline\cellcolor{black!15}答案&\OSEAnswerCell{ose.p4.m1.choice.001}{B}&\OSEAnswerCell{ose.p4.m1.choice.002}{B}&\OSEAnswerCell{ose.p4.m1.choice.003}{C}&\OSEAnswerCell{ose.p4.m1.choice.004}{B}&\OSEAnswerCell{ose.p4.m1.choice.005}{C}&\OSEAnswerCell{ose.p4.m1.choice.006}{A}&\OSEAnswerCell{ose.p4.m1.choice.007}{A}&\OSEAnswerCell{ose.p4.m1.choice.008}{A}&\OSEAnswerCell{ose.p4.m1.choice.009}{B}&\OSEAnswerCell{ose.p4.m1.choice.010}{B}&\OSEAnswerCell{ose.p4.m1.choice.011}{C}&\OSEAnswerCell{ose.p4.m1.choice.012}{B}&\OSEAnswerCell{ose.p4.m1.choice.013}{C}&\OSEAnswerCell{ose.p4.m1.choice.014}{C}&\OSEAnswerCell{ose.p4.m1.choice.015}{B}\\\hline\end{tabular}}\par}
+\end{answerkey}%
+\oslevel{a3}{三、简答题（共5题，每题4分，共20分）}
+\begin{answer}{ose.p4.m1.short.001}{short}%
+\osq{1}\textbf{【答案解析及评分标准】}
+\par 作业通常是指用户在一次计算或一次事务处理过程中要求计算机系统所做工作的集合，包

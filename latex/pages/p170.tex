@@ -1,0 +1,46 @@
+\OSEPage{170}\input{pages/cn6-layout}\osesixstart
+\noindent 磁头移过的磁道数为$(199-58)+(199-15)=325$。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.017}{choice}%
+\osans{17}{A}
+\osexpl 一个或几个进程对某一磁道有着较高的访问频率，即它们会反复地对一个磁道进行I/O请求，这称为磁臂粘着。在SSTF、SCAN及CSCAN这几种调度算法的应用过程中，都有可能出现磁臂停留在某个位置不动的情况。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.018}{choice}%
+\osans{18}{A}
+\osexpl SCAN调度算法在磁头当前的移动方向上会选择与当前磁头所在磁道距离最近的请求作为下一次服务的对象。磁头向序号增加的方向移动，当前位于第105号磁道，故距离最近的下一个磁道应该是第110号磁道，依次递增到（最高）第195号磁道，再向序号减小的方向移动，离当前第195号磁道最近的是第68号磁道，依次递减到所有的请求完成，因此磁道访问序列为110、170、180、195、68、45、35、12。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.019}{choice}%
+\osans{19}{C}
+\osexpl 转速为$3\,000\,\mathrm{r/min}$，故1转耗时$\frac{60\,000}{3\,000}=20\mathrm{ms}$；一个磁道分成10个扇区，则读取一个扇区耗时$\frac{20\mathrm{ms}}{10}=2\mathrm{ms}$。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.020}{choice}%
+\osans{20}{B}
+\osexpl 按设备的共享属性，设备可以分为独占设备、共享设备和虚拟设备。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.021}{choice}%
+\osans{21}{BD}
+\osexpl I/O子系统的结构可分为5个层次：用户I/O软件、设备独立性软件、设备驱动程序、中断处理程序和硬件设备。为了实现即插即用以及设备的识别与控制，须安装设备驱动软件和设备独立性软件。题目中的引导程序是系统启动时需要的，故本题选BD。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.022}{choice}%
+\osans{22}{C}
+\osexpl 中断要经历保护CPU现场环境、分析中断原因、转入中断处理子程序、恢复CPU现场环境这几个过程。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.023}{choice}%
+\osans{23}{CD}
+\osexpl 在DMA控制方式中，CPU会直接从内存读取数据并通过外设输出，或者将外设输入的数据直接传输到指定的内存单元。通道I/O控制方式也是以内存为中心，启动通道，并在内存中调出通道程序加以执行，进而实现设备与内存之间的数据交换的。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.024}{choice}%
+\osans{24}{ABD}
+\osexpl 设备独立性，即应用程序独立于具体使用的物理设备。为了实现设备独立性而引入了逻辑设备和物理设备这两个概念。在应用程序中，通过逻辑设备名请求使用某类设备；而系统在实际执行任务时，则必须使用物理设备名。因此，系统必须具有将逻辑设备名转换为物理设备名的功能。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.025}{choice}%
+\osans{25}{ABCD}
+\osexpl 设备驱动程序的主要功能包括：
+\par\osc{①}接收由I/O进程发来的命令和参数，并将命令中的抽象要求转换为具体要求，例如，将磁盘块号转换为磁盘的盘面、磁道号及扇区号；
+\par\osc{②}检查用户I/O请求的合法性，了解I/O设备的状态，传递有关参数，设置设备的工作方式；
+\par\osc{③}发出I/O命令，如果设备空闲，便立即启动I/O设备去完成指定的I/O操作；如果设备处于忙碌状态，则将请求者的请求块挂在设备队列上进行等待；
+\par\osc{④}及时响应由控制器或通道发来的中断请求，并根据其中断类型调用相应的中断处理程序进行处理。因此，本题选ABCD。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.026}{choice}%
+\osans{26}{ABD}
+\osexpl 要想确定数据在磁盘上的位置，首先须确定数据所在的盘面，然后须通过寻道来

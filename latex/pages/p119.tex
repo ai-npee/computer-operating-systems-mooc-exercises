@@ -1,0 +1,30 @@
+\OSEPage{119}\OSERDense
+\OSERR{进程$\mathrm P_3$的带权周转时间$=\dfrac{5-3}{2}=1$。}
+\OSERR{进程$\mathrm P_4$的带权周转时间$=\dfrac{14-6}{5}=1.6$。}
+\OSERR{进程$\mathrm P_5$的带权周转时间$=\dfrac{10-8}{2}=1$。}
+\OSERR{系统的平均带权周转时间$=\dfrac{1.75+1+1+1.6+1}{5}=1.27$。}
+\end{answer}%
+\begin{answer}{ose.p2.c03.application.038}{application}%
+\OSERA{\OSEPairNumber{a}{3}{38}{112}}{（1）处理机的调度分为高级调度、中级调度和低级调度。\OSEPoint{①}高级调度：又称为长程调度或作业调度，主要任务是根据某种算法从外存上在处于后备队列的作业中选取一个或多个作业调入内存，给它们创建进程，分配必要资源，并将它们放入就绪队列。}
+\OSERR{\OSEPoint{②}中级调度：又称为中程调度或内存调度，主要任务是根据某种算法将处于外存对换区中的具备运行条件的进程调入内存，或将内存中的暂时不能运行的进程调至外存对换区等待。}
+\OSERR{\OSEPoint{③}低级调度：又称为短程调度或进程调度，主要任务是根据某种算法从就绪队列中选取一个进程，并将处理机分配给它。进程调度是OS中最基本的调度方式，在OS中必须进行配置。}
+\OSERR{（2）4道作业并非同时到达，7:00只有作业1到达，故首先运行的是作业1，其在9:00运行完毕，此时其余3道作业已全部到达，根据高响应比优先调度算法的计算公式计算出这3道作业的响应比，响应比高的作业先运行，故运行作业3，其在9:06运行完毕，此时再计算其余两道作业的响应比，可知应先运行作业2，后运行作业4。各个作业的运行时间情况如\OSEToPage{119}{表2-3-12}所示。}
+\OSETable{2-3-12}{作业运行时间表（完整）}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}作业号&进入系统时间&运行时间（小时）&开始运行时间&完成时间&周转时间（小时）&带权周转时间\\\hline
+1&7:00&2.00&7:00&9:00&2.00&1.00\\\hline
+3&8:00&0.10&9:00&9:06&1.10&11.00\\\hline
+2&7:50&0.50&9:06&9:36&1.77&3.54\\\hline
+4&8:50&0.20&9:36&9:48&0.97&4.85\\\hline
+\end{tabularx}\par}
+\OSERR{作业的运行顺序为$1\to3\to2\to4$。}
+\OSERR{平均周转时间$=\dfrac{2+1.1+1.77+0.97}{4}=1.46$小时。}
+\OSERR{平均带权周转时间$=\dfrac{1+11+3.54+4.85}{4}=5.10$。}
+\end{answer}%
+\begin{answer}{ose.p2.c03.application.039}{application}%
+\OSERA{\OSEPairNumber{a}{3}{39}{112}}{根据调度算法的思想，确定调度的先后顺序。}
+\OSERR{（1）FCFS调度算法的调度顺序如图2-3-3所示。}
+\input{pages/figures/p119-fcfs}
+\OSERR{（2）RR调度顺序的调度顺序如图2-3-4所示。}
+\input{pages/figures/p119-rr}
+\OSERR{（3）优先级调度算法的调度顺序如图2-3-5所示。}
+\input{pages/figures/p119-pri}

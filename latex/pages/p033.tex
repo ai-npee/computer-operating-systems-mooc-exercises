@@ -1,0 +1,25 @@
+\OSEPage{33}
+\fontsize{9.65bp}{13.9bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c05.calculation.014}{calculation}\OSEQuestion{14}{某系统采用分页存储管理方式，拥有逻辑空间32页，每页2KB；拥有物理空间1MB。\par
+（1）写出逻辑地址的格式。\par
+（2）若不考虑访问权限等，则进程的页表有多少项？每项至少有多少位？\par
+（3）如果物理空间减少一半，则页表结构应相应地做怎样的改变？}
+\end{question}\begin{answer}{ose.p1.c05.calculation.014}{calculation}\OSEAnswer （1）该系统拥有逻辑空间32页，故逻辑地址中页号必须用5位来描述。而每页为2KB，因此，页内地址必须用11位来描述，这样即可得到它的逻辑地址格式如下。\par
+{\centering\begin{tikzpicture}[x=6mm,y=4mm,font=\small]
+\draw(0,0) rectangle(7,1.15);\draw(3,0)--(3,1.15);
+\node at(1.5,.575){页号};\node at(5,.575){页内地址};
+\node[above] at(0,1.15){15};\node[above left]at(3,1.15){11};\node[above right]at(3,1.15){10};\node[above]at(7,1.15){0};
+\end{tikzpicture}\par}
+（2）每个进程最多有32个页面，因此，进程的页表项最多为32项。若不考虑访问权限等，则页表项中只须给出页所对应的物理块块号，1MB的物理空间可分成$2^9$个内存块，故每个页表项至少有9位。\par
+（3）如果物理空间减少一半，则页表中的页表项数仍不变，但每项的长度可减少1位。
+\end{answer}\begin{question}{ose.p1.c05.calculation.015}{calculation}\OSEQuestion{15}{已知某分页系统，内存容量为64KB，页面大小为1KB，对一个4页大的作业，其0、1、2、3页分别被分配到内存的2、4、6、7块中。\par
+（1）将十进制的逻辑地址1\,023、2\,500、3\,500、4\,500转换为物理地址。\par
+（2）以十进制的逻辑地址1\,023为例，画出地址转换过程图。}
+\end{question}\begin{answer}{ose.p1.c05.calculation.015}{calculation}\OSEAnswer （1）对上述逻辑地址，可首先计算出它们的页号和页内地址（逻辑地址除以页面大小，得到的商为页号，余数为页内地址），然后通过页表将其转换成对应的物理地址。\par
+\OSEPoint{①} 逻辑地址$1\,023$。$\left\lfloor\dfrac{1\,023}{1\mathrm K}\right\rfloor=0$，$1\,023\mathbin{\%}1\mathrm K=1\,023$，因此页号为0，页内地址为$1\,023$，查页表找到对应的物理块号为2，故物理地址为$2\times1\mathrm K+1\,023=3\,071$。\par
+\OSEPoint{②} 逻辑地址$2\,500$。$\left\lfloor\dfrac{2\,500}{1\mathrm K}\right\rfloor=2$，$2\,500\mathbin{\%}1\mathrm K=452$，因此页号为2，页内地址为452，查页表找到对应的物理块号为6，故物理地址为$6\times1\mathrm K+452=6\,596$。\par
+\OSEPoint{③} 逻辑地址$3\,500$。$\left\lfloor\dfrac{3\,500}{1\mathrm K}\right\rfloor=3$，$3\,500\mathbin{\%}1\mathrm K=428$，因此页号为3，页内地址为428，查页表找到对应的物理块号为7，故物理地址为$7\times1\mathrm K+428=7\,596$。\par
+\OSEPoint{④} 逻辑地址$4\,500$。$\left\lfloor\dfrac{4\,500}{1\mathrm K}\right\rfloor=4$，$4\,500\mathbin{\%}1\mathrm K=404$，因此页号为4，页内地址为404，因页号大于页表长度，故产生越界中断。\par
+（2）逻辑地址$1\,023$的地址转换过程如图1-5-1所示。\par
+{\centering\input{pages/figures/p033-translate}\par}
+\OSEFigure{1-5-1}{地址转换过程图}

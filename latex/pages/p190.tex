@@ -1,0 +1,51 @@
+\OSEPage{190}\input{pages/cn6-layout}\osesixstart
+\noindent 续文件，效率最低的是链接文件。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.004}{choice}%
+\osans{4}{B}
+\osexpl 连续结构不易于文件扩展，链式结构无法实现随机访问，索引结构会为每个文件建立一张索引表，既适合随机访问，又易于文件扩展。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.005}{choice}%
+\osans{5}{A}
+\osexpl 为了实现快速随机播放，需要保证最短的查询时间。因为连续结构存放的盘块连续，磁盘读取次数少，磁头移动距离也比较短，所以连续结构最优。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.006}{choice}%
+\osans{6}{A}
+\osexpl 索引分配既支持文件长度可变，也支持随机访问；链接分配不支持随机访问；连续分配不支持长度可变；动态分区分配是一种内存管理方式。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.007}{choice}%
+\osans{7}{A}
+\osexpl 一个文件中逻辑上连续的信息存放到依次相邻的盘块上所形成的文件叫作顺序文件，其支持顺序存取和随机存取，顺序存取速度快，所需的磁盘寻道次数和寻道时间最少。链接文件的信息存放在若干个不连续的物理块中，各块之间通过指针链接，前一个物理块指向下一个物理块，只能顺序存取。目录文件不是文件的物理结构类型。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.008}{choice}%
+\osans{8}{A}
+\osexpl 若文件的物理结构采用连续结构，则磁盘会为文件分配连续的物理块，因此在FCB中要包括分配给文件的首块地址，然后根据文件分配的物理块数就可以找到分配给该文件的所有物理块。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.009}{choice}%
+\osans{9}{B}
+\osexpl 顺序文件采用连续分配方式，占用连续的磁盘空间，容易导致产生存储碎片（外部碎片）。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.010}{choice}%
+\osans{10}{D}
+\osexpl 磁盘空间按簇分配，$1\,026$B占用2个簇，磁盘空间为$2\,048$B。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.011}{choice}%
+\osans{11}{B}
+\osexpl 对磁盘进行分区和确定磁盘扇区校验码所占位数等工作，是在磁盘逻辑格式化之前完成的。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.012}{choice}%
+\osans{12}{C}
+\osexpl 每个FAT的表项为12位，则FAT中最多允许存在$2^{12}=4\,096$个表项，如果采用盘块作为基本分配单位，每个盘块的大小为512B，则每个表项记录1个盘块的物理地址，所支持的磁盘分区容量为$2^{12}\times512\mathrm B=2\mathrm{MB}$。
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.013}{choice}%
+\osans{13}{C}
+\osexpl 单个文件的最大长度为
+\[
+\left(4\times256+2\times\tfrac{256}{4}\right)\times256+
+1\times\left(\tfrac{256}{4}\right)\times\left(\tfrac{256}{4}\right)\times256=1\,057\mathrm{KB}.
+\]
+\end{answer}%
+\begin{answer}{ose.p2.c09.choice.014}{choice}%
+\osans{14}{B}
+\osexpl 10个直接索引指针指向的数据块大小为$10\times1\mathrm{KB}=10\mathrm{KB}$；每个索引指针占4B，则每个磁盘块可存放$\frac{1\mathrm{KB}}{4\mathrm B}=256$个索引指针，一级索引指针指向的数据块大小为$256\times1\mathrm{KB}=256\mathrm{KB}$；二级索引指针指向的数据块大小为$256\times256\times1\mathrm{KB}=2^{16}\mathrm{KB}=64\mathrm{MB}$。
+\par 按字节编址，偏移量为$1\,234$时，因$1\,234\mathrm B<10\mathrm{KB}$，故由直接索引指针可以得到其所在的磁盘块地址。文件的索引节点已在内存中，则地址可直接得到，故访盘1次即可。偏移量为$307\,400$时，由$10\mathrm{KB}+256\mathrm{KB}<307\,400\mathrm B<64\mathrm{MB}$可知，该偏移量的内容在二级索引指针所指向的某个磁盘

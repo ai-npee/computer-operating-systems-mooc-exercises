@@ -1,0 +1,35 @@
+\OSEPage{93}\OSERDense
+\noindent 都被调入内存后才会唤醒该进程，Ⅰ正确；read系统调用通过陷入将CPU从用户态切换到内核态，从而获取相应的系统服务，Ⅱ正确；读文件时首先用open系统调用打开该文件，open系统调用中的参数包含文件的路径名和文件名，read系统调用仅使用open系统调用返回文件描述符，而不使用文件名作为参数，Ⅲ错误。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.026}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{26}{89}}{D}\OSERAnalysis 在OS中，用户进程执行系统调用时，首先传递系统调用所需的参数；其次执行陷入指令，从用户态进入内核态；然后执行相应的服务程序；最后将处理结果返回给用户进程，并从内核态返回用户态。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.027}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{27}{89}}{C}\OSERAnalysis 用户可以在用户态调用OS的服务，但是执行具体的系统调用服务程序是在内核态下进行的，Ⅰ正确；设备管理是OS的功能之一，其包括对I/O设备的分配、初始化、维护等，用户程序通过系统调用使用OS的设备管理服务，Ⅱ正确；若OS不同，则底层逻辑与实现方式也不同，为应用程序提供的系统调用接口也不同，Ⅲ错误；系统调用是指用户在程序中调用OS提供的子功能，Ⅳ正确。
+\end{answer}%
+\OSERSub{1.3.2}{填空题}
+\begin{answer}{ose.p2.c01.fill.028}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{28}{89}}{系统软件；软硬件资源}\OSERAnalysis OS是一组负责控制和管理计算机软件、组织计算机工作流程以及方便用户使用计算机的程序集合，是一个系统软件。
+\end{answer}%
+\begin{answer}{ose.p2.c01.fill.029}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{29}{89}}{共享性；虚拟性}\OSERAnalysis 现代OS的主要特性是并发性、共享性、虚拟性和异步性，其中，最基本的特性是并发性和共享性。
+\end{answer}%
+\begin{answer}{ose.p2.c01.fill.030}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{30}{89}}{25\%}\OSERAnalysis 无论50ns时延是否存在，每400ns的中断请求都需要花费100ns进行中断响应和处理，因此CPU用于该设备的I/O时间占整个CPU时间的百分比至少是
+\[
+\dfrac{100}{400}\times100\%=25\%.
+\]
+\end{answer}%
+\begin{answer}{ose.p2.c01.fill.031}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{31}{89}}{禁止}\OSERAnalysis 原语是原子操作，故系统执行原语时要禁止中断。
+\end{answer}%
+\begin{answer}{ose.p2.c01.fill.032}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{32}{89}}{多用户多任务交互式分时系统}\OSERAnalysis UNIX系统应用于一台主机挂接若干终端的分时系统，每个用户使用一台终端与主机进行交互。为了及时响应各终端用户的请求，UNIX系统采用了基于时间片的轮转策略。
+\end{answer}%
+\begin{answer}{ose.p2.c01.fill.033}{fill}%
+\OSERA{\OSEPairNumber{a}{1}{33}{89}}{微内核OS}\OSERAnalysis 为了提高OS的正确性、灵活性、易维护性和可扩充性，在进行现代OS结构设计时，即使在单处理机环境下，也大都采用基于客户/服务器模式的微内核结构。微内核OS的微内核中只放最基本的部分，通常包含与硬件处理紧密相关的部分，并会实现一些基本功能以及客户和服务器之间的通信功能。
+\end{answer}%
+\OSERSub{1.3.3}{简答题}
+\begin{answer}{ose.p2.c01.short.034}{short}%
+\OSERA{\OSEPairNumber{a}{1}{34}{90}}{本题分步解答如下。}
+（1）方便性。例如，OS提供了多种接口方式，用户按需要输入命令后，OS会按命令去控制程序的执行；用户也可以在程序中调用OS的功能模块来完成相应服务，而不必了解硬件的物

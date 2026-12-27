@@ -1,0 +1,39 @@
+\OSEPage{128}\OSERDense
+\OSERR{当信箱不为空时，辩论者才能从信箱中取邮件，否则等待。当信箱不满时，辩论者才能将新邮件放入信箱，否则等待。请添加必要的信号量和P、V操作或wait()、signal()操作，以实现上述过程的同步。要求写出完整的过程，并说明信号量的含义和初值。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.036}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{36}{135}}{（全国统考真题，综合应用题，8分）某进程中有3个并发执行的线程Thread1、Thread2和Thread3，它们的伪代码如下所示：}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XXX}
+\rowcolor{black!13}//复数的结构类型定义&Thread1 \{&Thread3 \{\\
+\rowcolor{black!13}typedef struct \{&\quad cnum w;&\quad cnum w;\\
+\rowcolor{black!13}\quad float a,b;&\quad w=add(x,y);&\quad w.a=1;\\
+\rowcolor{black!13}\} cnum;&\quad …&\quad w.b=1;\\
+\rowcolor{black!13}cnum x,y,z; //全局变量&\}&\quad z=add(z,w);\\
+\rowcolor{black!13}//计算两个复数之和&Thread2 \{&\quad y=add(y,w);\\
+\rowcolor{black!13}cnum add(cnum p,cnumq) \{&\quad cnum w;&\quad …\\
+\rowcolor{black!13}\quad cnum s;&\quad w = add(y,z);&\}\\
+\rowcolor{black!13}\quad s.a=p.a+q.a;&\quad …&\\
+\rowcolor{black!13}\quad s.b=p.b+q.b;&\}&\\
+\rowcolor{black!13}\quad return s;&&\\
+\rowcolor{black!13}\}&&\\
+\end{tabularx}\par}
+\OSERR{请添加必要的信号量和P、V操作或wait()、signal()操作，要求确保线程互斥地访问临界资源，并且最大限度地并发执行。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.037}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{37}{135}}{（名校考研真题，计算与编程题，8分）有一组相互合作的进程P1、P2、P3、P4、P5、P6，它们的执行过程须满足图2-4-2所示的同步关系，请使用信号量机制对该组进程进行同步。}
+\input{pages/figures/p128-sync}
+\end{question}%
+\begin{question}{ose.p2.c04.application.038}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{38}{136}}{（名校考研真题，算法题，15分）Alice有一个私有信箱mbox，其中最多可以存放$N$封邮件。Alice可以从该信箱中读邮件，且每读1封邮件该信箱就会将其自动删除；其他用户都可以向该信箱发送邮件。请设计Alice读邮件和其他用户发邮件操作的同步互斥算法。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.039}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{39}{136}}{（名校考研真题，算法题，10分）两个进程P1、P2并发执行，并用信号量M1、M2分别实现对两个互斥共享的资源R1和R2的互斥访问。这两个进程以什么次序执行会导致死锁？在不影响程序功能的情况下，请修改算法以防止死锁，同时尽可能高地保持资源利用率。}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}var M1, M2:semaphore=1,1;\\
+\rowcolor{black!13}begin\\
+\rowcolor{black!13}\quad parbegin\\
+\rowcolor{black!13}\quad P1\\
+\rowcolor{black!13}\quad \quad begin:\\
+\rowcolor{black!13}\quad \quad \quad wait (M1);\\
+\rowcolor{black!13}\quad \quad \quad access R1;\\
+\end{tabularx}\par}

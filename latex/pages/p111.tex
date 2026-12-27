@@ -1,0 +1,44 @@
+\OSEPage{111}\OSERDense
+\OSERSub{3.2.2}{填空题}
+\begin{question}{ose.p2.c03.fill.027}{fill}%
+\OSERQ{\OSEPairNumber{q}{3}{27}{116}}{进程调度是指根据一定的调度算法，从\OSERBlank 队列中挑选出一个进程，并分配给它CPU。作业调度程序从处于\OSERBlank 状态的队列中先取适当的作业调入内存运行。}
+\end{question}%
+\begin{question}{ose.p2.c03.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{3}{28}{116}}{\OSEMF 现有3个同时到达的作业$\mathrm J_1\text{、}J_2$和$\mathrm J_3$，它们的执行时间分别为$T_1$、$T_2$和$T_3$，且$T_1<T_3<T_2$。若这3个作业在同一个处理机上以单道方式执行，则平均周转时间最小的执行顺序是\OSERBlank 。}
+\end{question}%
+\begin{question}{ose.p2.c03.fill.029}{fill}%
+\OSERQ{\OSEPairNumber{q}{3}{29}{117}}{为多道程序提供的可共享资源不足时，可能出现死锁；不适当的\OSERBlank 也可能产生死锁。}
+\end{question}%
+\begin{question}{ose.p2.c03.fill.030}{fill}%
+\OSERQ{\OSEPairNumber{q}{3}{30}{117}}{某系统中有11台打印机，$n$个进程共享打印机资源，每个进程要求获得3台打印机；当$n$的取值不超过\OSERBlank 时，系统不会发生死锁。}
+\end{question}%
+\begin{question}{ose.p2.c03.fill.031}{fill}%
+\OSERQ{\OSEPairNumber{q}{3}{31}{117}}{某系统中有3个并发进程都需要4个同类资源，则保证该系统不会发生死锁的最少资源数是\OSERBlank 。}
+\end{question}%
+\OSERSub{3.2.3}{简答题}
+\begin{question}{ose.p2.c03.short.032}{short}%
+\OSERQ{\OSEPairNumber{q}{3}{32}{117}}{（名校考研真题，简答题，8分）将“I/O为主”的进程定义为：当此类进程单独运行时，I/O的处理时间远大于处理机的处理时间。将“计算为主”的进程定义为：当此类进程单独运行时，处理机的处理时间远大于I/O的处理时间。若系统中运行的主要是这两类进程，那么用什么样的调度算法更有利于提高系统资源的利用率？为什么？}
+\end{question}%
+\begin{question}{ose.p2.c03.short.033}{short}%
+\OSERQ{\OSEPairNumber{q}{3}{33}{117}}{（名校考研真题，简答题，12分）请简要阐明RR调度算法的基本思想。请分析：\OSEPoint{①}假设时间片的长度无限长，这时的RR调度算法具有什么样的特点？\OSEPoint{②}假设时间片的长度被无限缩短，这时的RR调度算法又具有什么样的特点？}
+\end{question}%
+\begin{question}{ose.p2.c03.short.034}{short}%
+\OSERQ{\OSEPairNumber{q}{3}{34}{117}}{（名校考研真题，简答题，4分）多级反馈队列调度算法是如何工作的？}
+\end{question}%
+\begin{question}{ose.p2.c03.short.035}{short}%
+\OSERQ{\OSEPairNumber{q}{3}{35}{117}}{（名校考研真题，简答题，4分）死锁预防中采用什么方法来破坏“循环等待”条件？请证明该方法。}
+\end{question}%
+\begin{question}{ose.p2.c03.short.036}{short}%
+\OSERQ{\OSEPairNumber{q}{3}{36}{118}}{（名校考研真题，简答题，10分）已知某系统中所有资源都是相同的，系统中的进程严格按照一次一个的方式申请或释放资源。该系统中没有所需资源数量超过系统所拥有资源总量的进程。请说明在\OSEToPage{111}{表2-3-6}所示的4种情况下是否可能发生死锁。}
+\OSETable{2-3-6}{进程资源使用情况}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}情况&系统中的进程数&资源总量\\\hline
+A&1&2\\\hline
+B&2&1\\\hline
+C&2&2\\\hline
+D&2&3\\\hline
+\end{tabularx}\par}
+\end{question}%
+\OSERSub{3.2.4}{综合应用题}
+\begin{question}{ose.p2.c03.application.037}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{37}{118}}{（名校考研真题，综合应用题，8分）某系统采用抢占式SJF调度算法，\OSEToPage{112}{表2-3-7}给出了5个进程的到达时间和要求运行时间。}
+\OSERR{（1）请将表格填写完整。}

@@ -1,0 +1,32 @@
+\OSEPage{28}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c04.application.019}{application}\OSEQuestion{19}{有3个进程 $\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$ 协作解决文件打印问题。$\mathrm P_1$ 将文件记录从磁盘读入内存的缓冲区1，每执行一次读一个记录；$\mathrm P_2$ 将缓冲区1中的内容复制到缓冲区2中，每执行一次复制一个记录；$\mathrm P_3$ 将缓冲区2中的内容打印出来，每执行一次打印一个记录。缓冲区的大小与记录大小一样。请用信号量机制来保证文件的正确打印。}
+\end{question}\begin{answer}{ose.p1.c04.application.019}{application}\OSEAnswer 对缓冲区1来说，$\mathrm P_1$是生产者，$\mathrm P_2$是消费者；对缓冲区2来说，$\mathrm P_2$是生产者，$\mathrm P_3$是消费者。缓冲区1和缓冲区2都只能存放一个记录，它们都是临界资源，但无须使用信号量来实现互斥。$\mathrm P_2$对于缓冲区1是消费者，对于缓冲区2是生产者，因此要对$\mathrm P_2$设置两个信号量来分别控制其对不同缓冲区的不同操作。该文件打印过程的同步算法可描述为：
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+semaphore empty1=1,full1=0,empty2=1,full2=0;
+\end{tabularx}\end{minipage}}\par
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+P₁() \{&P₂()\{\\
+\hspace*{1.92em}while(1) \{&\hspace*{1.92em}while(1) \{\\
+\hspace*{3.84em}从磁盘读一个记录；&\hspace*{3.84em}P(full1);\\
+\hspace*{3.84em}P(empty1);&\hspace*{3.84em}P(empty2);\\
+\hspace*{3.84em}将记录存放到缓冲区1中；&\hspace*{3.84em}从缓冲区1中取一个记录；\\
+\hspace*{3.84em}V(full1);&\hspace*{3.84em}将记录复制到缓冲区2中；\\
+\hspace*{1.92em}\}&\hspace*{3.84em}V(empty1);\\
+\}&\hspace*{3.84em}V(full2);\\
+&\hspace*{1.92em}\}\\
+&\}\\
+P₃() \{&main() \{\\
+\hspace*{1.92em}while(1)\{&\hspace*{1.92em}cobegin\\
+\hspace*{3.84em}P(full2);&\hspace*{2.88em}P₁();\\
+\hspace*{3.84em}从缓冲区2中取一个记录；&\hspace*{2.88em}P₂();\\
+\hspace*{3.84em}V(empty2);&\hspace*{2.88em}P₃();\\
+\hspace*{3.84em}将取出的记录打印出来；&\hspace*{1.92em}coend\\
+\hspace*{1.92em}\}&\}\\
+\}&
+\end{tabularx}\end{minipage}}\par
+\end{answer}\begin{question}{ose.p1.c04.application.020}{application}\OSEQuestion{20}{桌上有一个能盛得下5个水果的空盘子。爸爸不停地向盘中放苹果或橘子，儿子不停地从盘中取出橘子享用，女儿不停地从盘中取出苹果享用。规定3人不能同时向（从）盘子中放（取）水果。试用信号量来实现爸爸、儿子和女儿这3个“循环进程”之间的同步。}
+\end{question}\begin{answer}{ose.p1.c04.application.020}{application}\OSEAnswer 分析：本题是生产者–消费者问题的变形，相当于一个能生产两种产品的生产者（爸爸）向两个消费者（儿子和女儿）提供产品的同步问题，因此，须设置两个不同的full信号量apple和orange，它们的初值均为0。为了描述上述同步问题，可定义如下信号量：
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+semaphore empty=5, orange=0, apple=0, mutex=1;
+\end{tabularx}\end{minipage}}\par

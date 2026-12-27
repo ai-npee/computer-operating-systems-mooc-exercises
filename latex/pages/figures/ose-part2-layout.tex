@@ -1,0 +1,15 @@
+\providecommand{\OSERQ}[2]{\par\indent#1.\kern.55em #2\par}
+\providecommand{\OSERR}[1]{\par\indent#1\par}
+\providecommand{\OSERFour}[4]{\par\noindent\hspace*{2em}\begin{tabular*}{\dimexpr\linewidth-2em\relax}{@{}l@{\extracolsep{\fill}}lll@{}}A.\ #1 &B.\ #2&C.\ #3&D.\ #4\end{tabular*}\par}
+\providecommand{\OSERTwo}[4]{\par\indent\begin{tabular}{@{}p{.445\linewidth}@{\hspace{1em}}p{.45\linewidth}@{}} A.\ #1 &B.\ #2\\ C.\ #3&D.\ #4\end{tabular}\par}
+\providecommand{\OSERLong}[4]{\OSERR{A.\ #1}\OSERR{B.\ #2}\OSERR{C.\ #3}\OSERR{D.\ #4}}
+\providecommand{\OSEMP}{（名校考研真题，单项选择题，2分）}
+\providecommand{\OSENP}{（全国统考真题，单项选择题，2分）}
+\providecommand{\OSERSub}[2]{\par\addvspace{2.5mm}\OSEBookMark{ose.sub.2.#1}{3}{#1　#2}\noindent{\bfseries\fontsize{13bp}{16bp}\selectfont #1\quad #2}\par\addvspace{1.5mm}}
+\providecommand{\OSERBlank}{（\hspace{1.5em}）}
+\providecommand{\OSERDense}{\fontsize{9.6bp}{13.45bp}\selectfont}
+\providecommand{\OSERA}[2]{\par\indent#1.\ {\bfseries 【参考答案】}#2\par}
+\providecommand{\OSERAnalysis}{{\bfseries 【解析】}}
+\providecommand{\OSEMF}{（名校考研真题，填空题，2分）}
+
+\providecommand{\OSEPairNumber}[4]{\hypertarget{ose.cn1.#1.#2.#3}{}\ifcsname OSEready#4\endcsname\if q#1\hyperlink{ose.cn1.a.#2.#3}{#3}\else\hyperlink{ose.cn1.q.#2.#3}{#3}\fi\else#3\fi}

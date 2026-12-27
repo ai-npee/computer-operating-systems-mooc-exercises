@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=0.3067mm,y=6mm,font=\scriptsize]
+\draw (0,2)--(0,0)--(300,0);
+\draw[densely dotted,gray] (0,0)--(0,2);\node[below] at(0,0){0};
+\draw[densely dotted,gray] (50,0)--(50,2);\node[below] at(50,0){50};
+\draw[densely dotted,gray] (100,0)--(100,2);\node[below] at(100,0){100};
+\draw[densely dotted,gray] (150,0)--(150,2);\node[below] at(150,0){150};
+\draw[densely dotted,gray] (200,0)--(200,2);\node[below] at(200,0){200};
+\draw[densely dotted,gray] (250,0)--(250,2);\node[below] at(250,0){250};
+\draw[densely dotted,gray] (300,0)--(300,2);\node[below] at(300,0){300};
+\node[left] at(0,2){A};
+\node[left] at(0,1){B};
+\node[rotate=90] at(-22.5,1){进程};\node[below] at(150,-.50){时间/ms};
+\draw[solid] (0,2)--(50,2) node[midway,above]{计算};
+\draw[dashed] (50,2)--(150,2) node[midway,above]{打印信息};
+\draw[solid] (150,2)--(200,2) node[midway,above]{计算};
+\draw[dashed] (200,2)--(300,2) node[midway,above]{打印信息};
+\draw[solid] (50,1)--(100,1) node[midway,above]{计算};
+\draw[densely dotted] (100,1)--(180,1) node[midway,above]{输入数据};
+\draw[solid] (200,1)--(300,1) node[midway,above]{计算};
+\end{tikzpicture}

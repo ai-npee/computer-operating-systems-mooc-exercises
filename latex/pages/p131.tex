@@ -1,0 +1,35 @@
+\OSEPage{131}\OSERDense
+\begin{answer}{ose.p2.c04.choice.014}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{14}{125}}{A}\OSERAnalysis 若最多允许2个进程进入互斥段，则初值为2，因为每个进程进入互斥段时都要先执行P操作，然后判断信号量的值是否大于0，若不是，则表示当前互斥段内已有2个进程，当第3个进程再执行P操作时，信号量的值为$-1$，该进程阻塞。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.015}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{15}{125}}{F}\OSERAnalysis 信号量S的初值是3，当前值是1，说明目前还有2个P操作的进程未执行V操作。因为S值大于0，所以系统中没有阻塞的进程，可用资源个数为1。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.016}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{16}{125}}{A}\OSERAnalysis 在记录型信号量机制中，信号量S的初值表示系统中某类资源的数目，进程请求一个该类资源要对S执行P操作，当$S<0$时，表示该类资源已分配完毕，申请资源进程自我阻塞。此时，S的绝对值表示在该信号量链表中已阻塞进程的数目。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.017}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{17}{125}}{D}\OSERAnalysis 在多道程序技术中，信号量机制是一种实现进程同步和互斥的有效工具。进程执行的前趋关系实质上是指进程的同步关系。进程的并发执行顺序是任意的，可以不需要信号量来控制。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.018}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{18}{125}}{D}\OSERAnalysis 在生产者--消费者问题中，要保证多个生产者和多个消费者之间、生产者之间、消费者之间互斥地访问缓冲区，因此互斥信号量初值设置为1。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.019}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{19}{125}}{A}\OSERAnalysis 管程是指由代表共享资源的数据结构，以及对该数据结构实施操作的一组过程所组成的资源管理程序。管程不仅用于实现进程的互斥，还用于实现进程的同步。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.020}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{20}{125}}{D}\OSERAnalysis 管程内的条件变量类似于信号量机制中的信号量，用于实现进程同步。当进程执行x.wait()时，该进程因$x$条件变量而被阻塞，并被插入$x$的阻塞队列中，释放管程，直到$x$条件变量变化。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.021}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{21}{125}}{B}\OSERAnalysis 针对利用信号量和P、V操作实现进程间通信的低效问题，引入了管程的概念。管程就是由共享资源的数据结构及一组针对该资源的操作过程所构成的一个软件模块。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.022}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{22}{125}}{B}\OSERAnalysis 管道的本质是实现读进程和写进程之间通信的一个共享文件。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.023}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{23}{125}}{C}\OSERAnalysis 用于解决两个进程互斥访问管道的共用信号量，初值为1；用于制约PB从管道读的私有信号量，初值为0；用于PA写管道的私有信号量，初值也为0（假定进程PA一开始就可以写管道，但其应申请管道的互斥使用权）。
+\end{answer}%
+\OSERSub{4.3.2}{填空题}
+\begin{answer}{ose.p2.c04.fill.024}{fill}%
+\OSERA{\OSEPairNumber{a}{4}{24}{126}}{$-11\le\mathrm S\le4$}\OSERAnalysis 每次最多允许4个进程进入该程序段，则信号量S的初值应设置为4，每个进程执行P操作后，S的值都会减1；最多15个进程，最多执行15次减1操作，因此S的值最小为$4-15=-11$。
+\end{answer}%

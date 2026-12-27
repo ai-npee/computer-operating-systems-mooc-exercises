@@ -1,0 +1,31 @@
+\OSEPage{113}\OSERDense
+\noindent 资源A、B、C、D，假设出现\OSEToPage{113}{表2-3-9}所示的进程资源分配情况，请回答下列问题。
+\OSETable{2-3-9}{进程资源分配情况}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}进程&已分配到的资源&尚需资源数&当前可用资源数\\\hline
+$\mathrm P_0$&（1，1，1，0）&（0，3，3，1）&（0，3，2，2）\\\hline
+$\mathrm P_1$&（0，2，3，1）&（0，3，4，2）&\\\hline
+$\mathrm P_2$&（0，2，1，2）&（1，0，3，4）&\\\hline
+$\mathrm P_3$&（0，3，1，0）&（0，3，2，0）&\\\hline
+$\mathrm P_4$&（1，0，2，1）&（0，4，2，3）&\\\hline
+\end{tabularx}\par}
+\OSERR{（1）该状态是否安全？为什么？}
+\OSERR{（2）如果进程$\mathrm P_0$提出资源请求（0，0，0，1），则系统能否将资源分配给它？为什么？}
+\end{question}%
+\begin{question}{ose.p2.c03.application.042}{application}%
+\OSERQ{\OSEPairNumber{q}{3}{42}{121}}{（名校考研真题，综合应用题，10分）假设系统有5类独占资源：$\mathrm R_1\text{、}R_2\text{、}R_3\text{、}R_4\text{、}R_5$。各类资源分别有2、2、2、1、1个。系统有5个进程：$\mathrm P_1\text{、}P_2\text{、}P_3\text{、}P_4\text{、}P_5$。其中$\mathrm P_1$已占有2个$\mathrm R_1$，且申请1个$\mathrm R_2$和1个$\mathrm R_4$；$\mathrm P_2$已占有1个$\mathrm R_2$，且申请1个$\mathrm R_1$；$\mathrm P_3$已占有1个$\mathrm R_2$，且申请1个$\mathrm R_2$和1个$\mathrm R_3$；$\mathrm P_4$已占有1个$\mathrm R_4$和1个$\mathrm R_5$，且申请1个$\mathrm R_3$；$\mathrm P_5$已占有1个$\mathrm R_3$，且申请1个$\mathrm R_5$。}
+\OSERR{（1）试画出该时刻的资源分配图。}
+\OSERR{（2）什么是死锁定理？如何判断（1）中给出的资源分配图有无死锁？给出判断过程和结果。}
+\end{question}%
+\OSESection{3.3}{参考答案与解析}
+\OSERSub{3.3.1}{选择题}
+\begin{answer}{ose.p2.c03.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{1}{107}}{C}\OSERAnalysis 选项A、B、D显然属于可以进行处理机调度的情况。对于选项C，当进程处于临界区时，说明进程正在占用处理机，只要不破坏临界资源的使用规则，就不会影响处理机的调度。比如，通常访问的临界资源可能是慢速的外设（如打印机），若进程在访问打印机时不能进行处理机调度，则系统的性能将会变得非常差。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{2}{107}}{B。}\OSERAnalysis 正在执行的进程在时间片用完后进入就绪状态，系统会调入一个新的进程来为其分配处理机并执行；正在执行的进程提出I/O请求后进入等待状态，系统同样会调入一个新的进程来为其分配处理机并执行；有新的用户登录进入系统会创建新的进程，若处理机空闲，则可进行进程调度；等待硬盘读数据的进程获得了所需的数据后，若处理机空闲，则可进行进程调度。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{3}{107}}{D}\OSERAnalysis FCFS调度算法是作业来得越早，优先级越高，因此其会选中$\mathrm J_1$。SJF调度算法是作业运行时间越短，优先级越高，因此其会选中$\mathrm J_3$。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{4}{107}}{A}\OSERAnalysis 时间片轮转的主要目的是，使多个交互的用户能够得到及时响应，因此它不会对特殊进程做特殊服务。时间片轮转增加了系统开销，吞吐量和周转时间均不如批处理。但其比

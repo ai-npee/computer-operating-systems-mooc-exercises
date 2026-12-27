@@ -1,0 +1,17 @@
+\OSEPage{73}\fontsize{9.8bp}{14.25bp}\selectfont
+\noindent 以执行完成的普通指令，变成了复杂且耗时的内存读/写操作。\par
+（2）扫描与修补技术是指扫描虚拟机所须执行的代码，保留普通指令并修补敏感指令。修补是指将指令中的敏感指令替换成一个外跳转，在跳转到VMM空间后，再执行可以模拟敏感指令效果的安全代码块，然后跳回虚拟机继续执行下一条指令。相比解释执行技术，该技术的效率提高了许多，但每次需要执行敏感指令时都需要跳转，这导致代码的局部性较差，限制了运行效率的进一步提高。\par
+（3）二进制翻译技术是指在启动虚拟机时，VMM就会预先将后续可能会用到的代码进行翻译并存储在缓冲区中。翻译时，保留普通指令、替换敏感指令，最后形成一段可直接按顺序执行的代码。该技术的优点是缓冲区中翻译好的代码局部性较高，直接执行速度更快；缺点是占用内存空间较大。
+\end{answer}\begin{question}{ose.p1.c11.short.008}{short}\OSEQuestion{8}{VMM控制虚拟机进行上下文切换的主要实现方式有哪些？}
+\end{question}\begin{answer}{ose.p1.c11.short.008}{short}\OSEAnswer VMM控制虚拟机进行上下文切换的主要实现方式有两种：软件切换和基于硬件支持的切换。\OSEPoint{①}在软件切换中，VMM会维护一块内存，用于保存各虚拟机的上下文。虚拟机进行切换时，先将当前CPU所有寄存器的值存入内存空间，再从内存中读取即将运行的虚拟机在挂起前所保存的CPU寄存器值，并将其装入对应的寄存器中。\par
+\OSEPoint{②}当硬件虚拟化技术出现后，硬件提供了便于虚拟机进行上下文切换的专用数据结构和指令，使得上下文切换的过程更加高效。以Intel-VT为例，其设计了虚拟机控制结构VMCS，用于保存虚拟机中所有vCPU的各种状态参数和操作策略。VMCS其实是物理内存中的一段有特定格式的内存空间，可通过专用指令对其进行控制。
+\end{answer}\begin{question}{ose.p1.c11.short.009}{short}\OSEQuestion{9}{试说明内存虚拟化中两级内存映射的过程。}
+\end{question}\begin{answer}{ose.p1.c11.short.009}{short}\OSEAnswer 虚拟内存的虚拟化包括共享RAM中的物理内存以及为虚拟机动态分配内存。这就需要客户机OS和VMM维护从虚拟内存到物理内存的映射和从物理内存到机器内存的映射。客户机OS仍然负责从虚拟内存到虚拟机的物理内存的映射，但是它不能直接访问机器内存。VMM负责将物理内存映射到机器内存上。图1-11-1给出了两级内存映射的过程。
+\begin{center}\begin{tikzpicture}[x=14mm,y=8mm,>=latex,b/.style={draw,rounded corners=2pt,minimum width=14mm,minimum height=5mm,align=center,font=\footnotesize}]
+\node[b](a)at(0,0){客户机\\虚拟内存};\node[b](b)at(2.4,0){客户机\\物理内存};\node[b](c)at(4.8,0){机器内存};\node[b](os)at(1.2,1.6){客户机OS};\node[b](v)at(3.6,1.6){VMM};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](os)--(1.2,0);\draw[->](v)--(3.6,0);\end{tikzpicture}\end{center}
+\OSEFigure{1-11-1}{两级内存映射过程}
+\end{answer}\begin{question}{ose.p1.c11.short.010}{short}\OSEQuestion{10}{请简述全设备模拟、半虚拟化和直接I/O虚拟化这3种设备虚拟化技术。}
+\end{question}\begin{answer}{ose.p1.c11.short.010}{short}\OSEAnswer 本题分步解答如下。\par
+（1）全设备模拟可以在软件中复制一个设备的所有功能或总线结构。该软件作为虚拟设备处于VMM中，客户机OS的I/O访问请求会陷入VMM中，并与I/O设备进行交互。单一的硬件设备可以由多个同时运行的虚拟机共享。全设备模拟软件的运行速度会显著慢于其所模拟的硬件。\par
+（2）半虚拟化由前端驱动和后端驱动组成。前端驱动负责管理客户机OS的I/O请求，后端驱动负责管理真实的I/O设备并复用不同虚拟机的I/O数据。与全设备模拟相比，半虚拟化的方法可以获得更好的设备性能，但也会产生更高的CPU开销。

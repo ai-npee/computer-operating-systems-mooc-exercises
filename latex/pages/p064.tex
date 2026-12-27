@@ -1,0 +1,13 @@
+\OSEPage{64}\fontsize{9.8bp}{14.25bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c10.short.004}{short}\OSEQuestion{4}{何谓UMA（uniform memory access，内存统一访问）多处理机结构？它又可进一步分为哪几种结构？}
+\end{question}\begin{answer}{ose.p1.c10.short.004}{short}\OSEAnswer 在UMA结构的MPS中，各处理机单元在功能和结构上都是相同的，在处理上没有主从之分，即该MPS属于对称多处理（symmetrical multi-processing，SMP）系统，每个处理机均可访问不同模块中的存储器单元，并且对于每个存储器单元的读/写速度是相同的。根据处理机与存储器模块的连接方式的不同，可将UMA多处理机结构分为3种：\OSEPoint{①}使用单总线的SMP结构；\OSEPoint{②}使用多总线的SMP结构；\OSEPoint{③}使用单级交叉开关的系统结构。
+\end{answer}\begin{question}{ose.p1.c10.short.005}{short}\OSEQuestion{5}{何谓使用单总线的SMP结构和使用多总线的SMP结构？}
+\end{question}\begin{answer}{ose.p1.c10.short.005}{short}\OSEAnswer 本题分步解答如下。\par
+（1）使用单总线的SMP结构如图1-10-1（a）所示。在这种结构的系统中，多个CPU与一个集中的存储器相连，所有CPU都通过公用总线访问同一个系统的物理存储器，每个CPU均可访问不同存储器模块中的单元，以及与其他CPU进行通信。这种结构的缺点在于可伸缩性有限。系统中所有CPU对存储器的访问，都需要通过总线进行。可以通过为每个CPU配置一个高速缓存的方法解决此问题，如图1-10-1（b）所示，这些高速缓存可以很大限度地减少该CPU对总线的访问频率，极大地减少总线上的数据流量，以支持更多的CPU。\par
+（2）使用多总线的SMP结构。在这种结构的系统中，所有的CPU不仅共享一个高速缓存，还有一个本地私有的存储器，如图1-10-1（c）所示。各CPU与本地的私有存储器、I/O设备通过本地总线连接，系统再使用系统总线将不同CPU的本地总线进行连接，并且将系统中的共享存储器连接在系统总线上。
+\begin{center}\input{pages/figures/p064-smp.tex}\end{center}
+\OSEFigure{1-10-1}{基于总线的SMP结构}
+\end{answer}\begin{question}{ose.p1.c10.short.006}{short}\OSEQuestion{6}{何谓使用单级交叉开关的系统结构和使用多级交换网络的系统结构？}
+\end{question}\begin{answer}{ose.p1.c10.short.006}{short}\OSEAnswer 本题分步解答如下。\par
+（1）使用单级交叉开关的系统结构。在这种结构中，利用电话交换系统中使用交叉开关的方法，如图1-10-2所示，将系统中所有的CPU与存储器结点通过交叉开关阵列相互连接。每个交叉开关均为其中两个结点（CPU与存储器模块）之间提供一条专用连接通路，从而避免了在多个CPU之间因为要访问存储器模块而形成对链路的争夺。\par
+（2）使用多级交换网络的系统结构。图1-10-3（a）是一个最简单的$2\times2$交叉开关，它有两个输入和两个输出。送入任一输入的信息可以交换到任一输出线上。可以将这样的$2\times2$交换开关分级连接起来，形成多级交叉开关网络，如图1-10-3（b）所示。

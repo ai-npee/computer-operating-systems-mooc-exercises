@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1.8400mm,y=6mm,font=\scriptsize]
+\draw (0,2)--(0,0)--(50,0);
+\draw[densely dotted,gray] (0,0)--(0,2);\node[below] at(0,0){0};
+\draw[densely dotted,gray] (5,0)--(5,2);\node[below] at(5,0){5};
+\draw[densely dotted,gray] (10,0)--(10,2);\node[below] at(10,0){10};
+\draw[densely dotted,gray] (15,0)--(15,2);\node[below] at(15,0){15};
+\draw[densely dotted,gray] (20,0)--(20,2);\node[below] at(20,0){20};
+\draw[densely dotted,gray] (25,0)--(25,2);\node[below] at(25,0){25};
+\draw[densely dotted,gray] (30,0)--(30,2);\node[below] at(30,0){30};
+\draw[densely dotted,gray] (35,0)--(35,2);\node[below] at(35,0){35};
+\draw[densely dotted,gray] (40,0)--(40,2);\node[below] at(40,0){40};
+\draw[densely dotted,gray] (45,0)--(45,2);\node[below] at(45,0){45};
+\draw[densely dotted,gray] (50,0)--(50,2);\node[below] at(50,0){50};
+\node[left] at(0,2){A};
+\node[left] at(0,1){B};
+\node[rotate=90] at(-3.75,1){程序};\node[below] at(25,-.50){时间/s};
+\draw[dashed] (0,2)--(10,2) node[midway,above]{CPU};
+\draw[solid] (10,2)--(15,2) node[midway,above]{设备甲};
+\draw[dashed] (20,2)--(25,2) node[midway,above]{CPU};
+\draw[solid] (30,2)--(40,2) node[midway,above]{设备乙};
+\draw[dashed] (40,2)--(50,2) node[midway,above]{CPU};
+\draw[solid] (0,1)--(10,1) node[midway,above]{设备甲};
+\draw[dashed] (10,1)--(20,1) node[midway,above]{CPU};
+\draw[solid] (20,1)--(30,1) node[midway,above]{设备乙};
+\draw[dashed] (30,1)--(35,1) node[midway,above]{CPU};
+\draw[solid] (40,1)--(50,1) node[midway,above]{设备乙};
+\end{tikzpicture}

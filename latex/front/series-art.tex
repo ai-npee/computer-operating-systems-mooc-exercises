@@ -1,0 +1,15 @@
+\newCJKfontfamily\MOOCDisplay[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+\definecolor{MBlue}{HTML}{567DA4}\definecolor{MSky}{HTML}{80B9BB}
+\definecolor{MOrange}{HTML}{E29B58}\definecolor{MYellow}{HTML}{ECD68A}
+\definecolor{MViolet}{HTML}{9284A9}\definecolor{MSea}{HTML}{B2D8D2}
+\definecolor{MNavy}{HTML}{4E657A}\definecolor{MSage}{HTML}{A2B7AD}
+\newcommand{\MOOCPaint}{
+\clip(0,0)rectangle(185,260);
+\fill[MSky](0,0)rectangle(185,260);
+\foreach \a/\b/\c in {-3/24/MBlue,19/46/MOrange,40/69/MSage,63/96/MSky,92/122/MViolet,115/157/MNavy,149/192/MSea,185/224/MSage,215/261/MSea}{\fill[\c] (-3,\a) .. controls(34,\a-6) and(78,\a+7)..(99,\a) .. controls(149,\a-12) and(172,\a)..(187,\a-7) -- (187,\b)--(-3,\b)--cycle;}
+\fill[MOrange] (101,68)..controls(117,48)and(161,26)..(185,30)--(185,210)..controls(157,207)and(159,171)..(132,172)..controls(150,129)and(117,93)..(101,68);
+\fill[MYellow] (117,79)..controls(137,67)and(166,44)..(185,42)--(185,133)..controls(172,120)and(159,121)..(137,107)--cycle;
+\input{front/art/pigments.tex}
+\fill[white,opacity=.90](0,205)rectangle(185,260);}
+\newcommand{\MOOCJacketBegin}{\null\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]\MOOCPaint}
+\newcommand{\MOOCJacketEnd}{\end{tikzpicture}}

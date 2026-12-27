@@ -1,0 +1,39 @@
+\OSEPage{129}\OSERDense\par
+\par{\centering\noindent\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}\quad \quad \quad wait(M2);\\
+\rowcolor{black!13}\quad \quad \quad access R1 and R2;\\
+\rowcolor{black!13}\quad \quad \quad signal(M1);\\
+\rowcolor{black!13}\quad \quad \quad signal(M2);\\
+\rowcolor{black!13}\quad \quad end\\
+\rowcolor{black!13}\quad P2\\
+\rowcolor{black!13}\quad \quad begin:\\
+\rowcolor{black!13}\quad \quad \quad wait(M2);\\
+\rowcolor{black!13}\quad \quad \quad access R2;\\
+\rowcolor{black!13}\quad \quad \quad wait(M1);\\
+\rowcolor{black!13}\quad \quad \quad access R1;\\
+\rowcolor{black!13}\quad \quad \quad signal(M1);\\
+\rowcolor{black!13}\quad \quad \quad signal(M2);\\
+\rowcolor{black!13}\quad \quad end\\
+\rowcolor{black!13}parend\\
+\end{tabularx}\par}
+\end{question}%
+\begin{question}{ose.p2.c04.application.040}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{40}{137}}{（全国统考真题，综合应用题，8分）有$n$（$n\le3$）位哲学家围坐在一张圆桌边，每位哲学家交替地就餐和思考。在圆桌中心有$m$（$m\ge1$）个碗，每2位哲学家之间有1根筷子。每位哲学家必须取到1个碗和两侧的筷子之后才能进餐，进餐完毕后将碗和筷子放回原位，继续思考。为使尽可能多的哲学家同时就餐，且防止出现死锁现象，请使用信号量的P、V操作或wait()、signal()操作描述上述过程中的互斥与同步，并说明所用信号量及其初值的含义。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.041}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{41}{137}}{（全国统考真题，综合应用题，8分）现有5个操作A、B、C、D、E，操作C必须在操作A和B完成后执行，操作E必须在操作C和D完成后执行，请使用信号量的P、V操作或wait()、signal()操作描述上述操作之间的同步关系，并说明所用信号量及其初值。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.042}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{42}{137}}{（名校考研真题，综合应用题，12分）某展览馆举行现代画展，展览馆内可以同时接纳2000人参观，参观者的票分为学生票和普通票，要求\OSEPoint{①}$0\le(\text{普通票}-\text{学生票})\le400$；\OSEPoint{②}展览馆出入口每次只能有1人进出。请用P、V操作或wait()、signal()操作描述持普通票和持学生票者进出展览馆的同步互斥过程。}
+\end{question}%
+\OSESection{4.3}{参考答案与解析}
+\OSERSub{4.3.1}{选择题}
+\begin{answer}{ose.p2.c04.choice.001}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{1}{123}}{B}\OSERAnalysis Thread1和Thread2互斥执行对$x$的共享，因此序列个数为2。
+\end{answer}%
+\begin{answer}{ose.p2.c04.choice.002}{choice}%
+\OSERA{\OSEPairNumber{a}{4}{2}{123}}{D}\OSERAnalysis 将程序A的3条语句编号为A1、A2、A3，将程序B的3条语句编号为B1、B2、B3。则可以获得以下不同的执行顺序：
+\OSERR{（1）A1、A2、A3、B1、B2、B3，执行结果counter=1；}
+\OSERR{（2）A1、A2、B1、B2、A3、B3，执行结果counter=0；}
+\OSERR{（3）B1、B2、A1、A2、A3、B3，执行结果counter=2。}
+\end{answer}%

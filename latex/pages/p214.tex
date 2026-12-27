@@ -1,0 +1,32 @@
+\OSEPage{214}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\par（2）假设磁头在85号柱面上，此时有4个磁盘访问请求，簇号分别为：$100\,260$、$60\,005$、$101\,660$、$110\,560$。若采用SSTF调度算法，则系统访问簇的先后次序是什么？
+\par（3）第$100\,530$号簇在磁盘上的物理地址是什么？将簇号转换成磁盘物理地址的过程是由I/O系统的什么程序完成的？
+\end{question}%
+\osexam{a1}{考研真题卷（一）参考答案与解析}
+\begin{center}\bfseries\fontsize{13.5bp}{16.5bp}\selectfont 2020年全国硕士研究生入学统一考试\\计算机科学与技术学科联考\\计算机学科专业基础综合试题（操作系统部分参考答案）\end{center}
+\oslevel{1}{一、单项选择题：每小题2分。下列每题给出的四个选项中，只有一个选项符合题目要求。}
+\par
+\begin{answerkey}{ose.p3.e1.choice}%
+{\centering\begin{tabularx}{\linewidth}{>{\columncolor{black!15}\centering\arraybackslash}X|*{9}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline 题号&1&2&3&4&5&6&7&8&9&10\\\hline 答案&\OSEAnswerCell{ose.p3.e1.choice.001}{B}&\OSEAnswerCell{ose.p3.e1.choice.002}{A}&\OSEAnswerCell{ose.p3.e1.choice.003}{D}&\OSEAnswerCell{ose.p3.e1.choice.004}{D}&\OSEAnswerCell{ose.p3.e1.choice.005}{B}&\OSEAnswerCell{ose.p3.e1.choice.006}{D}&\OSEAnswerCell{ose.p3.e1.choice.007}{B}&\OSEAnswerCell{ose.p3.e1.choice.008}{D}&\OSEAnswerCell{ose.p3.e1.choice.009}{B}&\OSEAnswerCell{ose.p3.e1.choice.010}{C}\\\hline\end{tabularx}\par}
+\end{answerkey}%
+\oslevel{2}{二、综合应用题}
+\begin{answer}{ose.p3.e1.application.011}{application}%
+\osq{11}（8分）\textbf{【答案解析】}
+\par 本题要求给出操作的先后顺序，属于同步问题。
+\par 分别设置A、B、C、D、E这5个操作对应的同步信号量为a、b、c、d，它们的初值均为0。
+\par\noindent\colorbox{black!11}{\begin{minipage}{.97\linewidth}\small\ttfamily
+semaphore a=0, b=0, c=0, d=0;\par
+\begin{tabular}{@{}p{.20\linewidth}p{.23\linewidth}p{.48\linewidth}@{}}
+A()\{ & B()\{ & C()\{ \quad //C必须在A、B完成后执行\\
+\quad 完成操作A; & \quad 完成操作B; & \quad P(a);\\
+\quad V(a); & \quad V(b); & \quad P(b);\\
+\} & \} & \quad 完成操作C;\\
+&& \quad V(c);\\&&\}\\
+D()\{ & \multicolumn{2}{l}{E()\{ \quad //E必须在C、D完成后执行}\\
+\quad 完成操作D; & \quad P(c); &\\
+\quad V(d); & \quad P(d); &\\
+\} & \quad 完成操作E; &\\
+ & \} &\end{tabular}\par
+void main()\{\par\quad cobegin\par\quad A(); B(); C(); D(); E()\par\quad coend\par\}\end{minipage}}
+\end{answer}%

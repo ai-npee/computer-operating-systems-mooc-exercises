@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=6.6mm,y=4.1mm,>=Latex,font=\scriptsize,line width=.35pt]
+\draw(0,4)rectangle(6,5);\draw(3.25,4)--(3.25,5);\node at(1.62,4.5){页表起始地址};\node at(4.62,4.5){页表长度4};\node[above]at(3,5){页表寄存器};
+\node[circle,draw,inner sep=1.5pt] (cmp)at(7.85,4.5){$>$};\node[circle,draw,inner sep=1.5pt](add)at(2.27,2.6){$+$};
+\draw[->](6,4.5)--(cmp);\draw[->](cmp)--++(0,.92)node[above]{越界};\draw[->](2.27,4)--(add);
+\draw(10,3.95)rectangle(14,5);\draw(12,3.95)--(12,5);\node at(11,4.48){0};\node at(13,4.48){1\,023};
+\node[above]at(11,5){逻辑地址};\node[above]at(13,5){1\,023};
+\draw[->](11,3.95)--(11,2.6)--(add);\fill(7.85,2.6)circle(1pt);\draw[->](7.85,2.6)--(cmp);
+\foreach \j/\blk in {0/2,1/4,2/6,3/7}{\draw(5.75,.28-\j*.71)rectangle(8.55,.99-\j*.71);\node at(7.15,.635-\j*.71){\blk};\node at(5.0,.635-\j*.71){\j};}
+\node[above]at(5.0,.99){页号};\node[above]at(7.15,.99){内存块号};
+\draw[->](add)--(2.27,.88)--(5.75,.88);
+\draw(10,.2)rectangle(14,1.25);\draw(12,.2)--(12,1.25);\node at(11,.72){2};\node at(13,.72){1\,023};
+\draw[->](8.55,.64)--(10,.64);\draw[->](13,3.95)--(13,1.25);
+\node[below]at(11,.2){物理地址};\node[below]at(13,.2){3\,071};
+\end{tikzpicture}

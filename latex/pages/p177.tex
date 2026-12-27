@@ -1,0 +1,51 @@
+\OSEPage{177}\input{pages/cn6-layout}\osesixstart
+\osAB{C.\ 用户优先级和文件属性}{D.\ 文件属性和口令}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.023}{choice}%
+\osq{23}（全国统考真题，单项选择题，2分）在某文件系统中，针对每个文件，用户可分为4类：安全管理员、文件主、文件主的伙伴、其他用户。访问权限分为5种：完全控制、执行、修改、读取、写入。若FCB中用二进制位串来表示文件权限，则为表示不同类别用户对一个文件的访问权限，描述文件权限的位数至少应为\osb。
+\osfour{5}{9}{12}{20}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.024}{choice}%
+\osq{24}（名校考研真题，多项选择题，3分）下列选项中，用于描述文件逻辑结构类型的是\osb。
+\osfour{记录文件}{流式文件}{库文件}{系统文件}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.025}{choice}%
+\osq{25}（名校考研真题，多项选择题，3分）目录文件由一系列目录项组成，其中可能包含的内容有\osb。
+\osfour{文件名}{文件的所有者}{文件大小}{文件修改时间}
+\end{question}%
+\OSESection{8.2.2}{填空题}
+\begin{question}{ose.p2.c08.fill.026}{fill}%
+\osq{26}在文件系统中可命名的最小数据单位是\osb，用户以\osb 为单位对文件进行存取、检索等，而对文件存储空间的分配则以\osb 为单位。
+\end{question}%
+\begin{question}{ose.p2.c08.fill.027}{fill}%
+\osq{27}（名校考研真题，填空题，1分）在OS中，FCB是指\osb。
+\end{question}%
+\begin{question}{ose.p2.c08.fill.028}{fill}%
+\osq{28}（名校考研真题，填空题，1分）由字符序列组成，文件内的信息不再划分结构，这是指\osb。
+\end{question}%
+\begin{question}{ose.p2.c08.fill.029}{fill}%
+\osq{29}文件目录是\osb 的有序集合。
+\end{question}%
+\begin{question}{ose.p2.c08.fill.030}{fill}%
+\osq{30}（名校考研真题，填空题，1分）如果文件系统中有多个重名文件，则不应采用\osb 目录结构。
+\end{question}%
+\OSESection{8.2.3}{简答题}
+\begin{question}{ose.p2.c08.short.031}{short}%
+\osq{31}假设在一个文件系统中，物理块的大小为512B，FCB占48B。把FCB分成两个部分：符号目录项占8B（其中文件名占6B，索引节点编号占2B）；基本目录项占40B。现有一个目录文件包含256个目录项，请问：
+\par（1）在进行目录项分解后，需要多少个物理块来存放目录文件？
+\par（2）在进行目录项分解后，查找一个文件的平均访盘次数为多少？
+\end{question}%
+\begin{question}{ose.p2.c08.short.032}{short}%
+\osq{32}（名校考研真题，简答题，10分）已知yourfile文件的逻辑结构是由定长记录组成、按记录号排序的顺序文件，记录长度为128B。其中物理结构采用了顺序文件结构（即逻辑上连续的记录存放在连续的物理块中），文件的起始地址为200号物理块，物理块长512B。假设yourfile文件已经打开，且从打开的yourfile文件中读出18号记录（从0开始编号），请问：
+\par（1）启动磁盘的次数是多少？
+\par（2）每次读的物理块号是多少？
+\par（3）块内位移量是多少？
+\end{question}%
+\begin{question}{ose.p2.c08.short.033}{short}%
+\osq{33}文件顺序存取与随机存取的主要区别是什么？
+\end{question}%
+\begin{question}{ose.p2.c08.short.034}{short}%
+\osq{34}（名校考研真题，简答题，5分）举例说明线性检索法的检索过程（例如查找/usr/ast/mbox）。
+\end{question}%
+\begin{question}{ose.p2.c08.short.035}{short}%
+\osq{35}（名校考研真题，简答题，5分）一张普通光盘的容量一般不超过700MB，可对于某些

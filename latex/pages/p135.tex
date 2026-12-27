@@ -1,0 +1,50 @@
+\OSEPage{135}\OSERDense\par
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}A\{&B\{\\
+\rowcolor{black!13}\quad while(TRUE)\{&\quad while(TRUE)\{\\
+\rowcolor{black!13}\quad \quad P(Now\_A);&\quad \quad P(Now\_B);\\
+\rowcolor{black!13}\quad \quad P(mutex\_A);&\quad \quad P(mutex\_B);\\
+\rowcolor{black!13}\quad \quad 从A的信箱中取出一个邮件；&\quad \quad 从B的信箱中取出一个邮件；\\
+\rowcolor{black!13}\quad \quad V(mutex\_A);&\quad \quad V(mutex\_B);\\
+\rowcolor{black!13}\quad \quad V(Else\_A);&\quad \quad V(Else\_B);\\
+\rowcolor{black!13}\quad \quad 回答问题并提出一个新问题；&\quad \quad 回答问题并提出一个新问题；\\
+\rowcolor{black!13}\quad \quad P(Else\_B);&\quad \quad P(Else\_A);\\
+\rowcolor{black!13}\quad \quad P(mutex\_B);&\quad \quad P(mutex\_A);\\
+\rowcolor{black!13}\quad \quad 将新邮件放入B的信箱；&\quad \quad 将新邮件放入A的信箱；\\
+\rowcolor{black!13}\quad \quad V(mutex\_B);&\quad \quad V(mutex\_A);\\
+\rowcolor{black!13}\quad \quad V(Now\_B);&\quad \quad V(Now\_A);\\
+\rowcolor{black!13}\quad \}&\quad \}\\
+\rowcolor{black!13}\}\tikz[baseline,overlay,>=stealth]{\draw[->,line width=.35pt](1mm,0) .. controls (15mm,-.5mm) and (34mm,1.5mm) .. (39mm,13mm);}&\}\\
+\rowcolor{black!13}&coend\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.036}{application}%
+\OSERA{\OSEPairNumber{a}{4}{36}{128}}{用3个信号量进行实现，可实现3个线程最大程度地并发执行。}
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XXX}
+\rowcolor{black!13}semaphore mutex\_y1=1;&Thread2\{&Thread3\{\\
+\rowcolor{black!13}semaphore mutex\_y2=1;&\quad cnum w;&\quad cnum w;\\
+\rowcolor{black!13}semaphore mutex\_z=1;&\quad P(mutex\_y2);&\quad w.a=1;\\
+\rowcolor{black!13}Thread1\{&\quad P(mutex\_z);&\quad w.b=1;\\
+\rowcolor{black!13}\quad cnum w;&\quad w=add(y, z);&\quad P(mutex\_z);\\
+\rowcolor{black!13}\quad P(mutex\_y1);&\quad V(mutex\_y2);&\quad z=add(z, w);\\
+\rowcolor{black!13}\quad w=add(x, y);&\quad V(mutex\_z);&\quad V(mutex\_z);\\
+\rowcolor{black!13}\quad V(mutex\_y1);&\quad …&\quad P(mutex\_y1);\\
+\rowcolor{black!13}\quad …&\}&\quad P(mutex\_y2);\\
+\rowcolor{black!13}\}&&\quad y=add(y,w);\\
+\rowcolor{black!13}&&\quad V(mutex\_y1);\\
+\rowcolor{black!13}&&\quad V(mutex\_y2);\\
+\rowcolor{black!13}&&\quad …\\
+\rowcolor{black!13}&&\}\\
+\end{tabularx}\par}
+\end{answer}%
+\begin{answer}{ose.p2.c04.application.037}{application}%
+\OSERA{\OSEPairNumber{a}{4}{37}{128}}{首先，为了保证$\mathrm{P1}\to\mathrm{P2}$、$\mathrm{P1}\to\mathrm{P3}$的前趋关系，要引入2个信号量a、b。同样，为了保证$\mathrm{P2}\to\mathrm{P4}$、$\mathrm{P4}\to\mathrm{P5}$、$\mathrm{P3}\to\mathrm{P5}$、$\mathrm{P5}\to\mathrm{P6}$的前趋关系，要引入c、d、e、f这4个信号量。}
+\par{\centering\noindent\fontsize{9bp}{11bp}\selectfont\renewcommand{\arraystretch}{.91}\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}semaphore a=0,b=0,c=0,d=0,e=0,f=0;\\
+\rowcolor{black!13}cobegin\{\\
+\rowcolor{black!13}\quad \{P1;signal(a);signal(b);\}\\
+\rowcolor{black!13}\quad \{wait(a);P2;signal(c);\}\\
+\rowcolor{black!13}\quad \{wait(b);P3;signal(e);\}\\
+\rowcolor{black!13}\quad \{wait(c);P4;signal(d);\}\\
+\end{tabularx}\par}

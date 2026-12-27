@@ -1,0 +1,7 @@
+\providecommand{\OSETimeline}[4]{\par{\centering\begin{tikzpicture}[x={105mm/#1},y=4mm,line width=.34pt,font=\scriptsize]
+\draw(0,3.1)--(0,0)--(#1,0);\node[rotate=90] at(-.145*#1,1.7){工作项目};\node[anchor=east]at(0,1){计算};\node[anchor=east]at(0,2){I/O操作};\node[below]at(0,0){0};
+\foreach \a/\b/\n in {#3}{\draw[semithick](\a,1)--(\b,1);\node[above,inner sep=.5pt]at({(\a+\b)/2},1){\n};}
+\foreach \a/\b/\n in {#4}{\draw[semithick](\a,2)--(\b,2);\node[above,inner sep=.5pt]at({(\a+\b)/2},2){\n};\draw[dashed,very thin](\a,2)--(\a,0)(\b,2)--(\b,0);}
+\foreach \v in {#2}{\draw[dashed,very thin](\v,1)--(\v,0);\ifnum\v=170 \node[below,xshift=-.9mm,inner sep=1pt]at(\v,0){\v};\else\ifnum\v=180 \node[below,xshift=.9mm,inner sep=1pt]at(\v,0){\v};\else\node[below,inner sep=1pt]at(\v,0){\v};\fi\fi}
+\node[below]at(.52*#1,-.72){时间/ms};
+\end{tikzpicture}\par}}

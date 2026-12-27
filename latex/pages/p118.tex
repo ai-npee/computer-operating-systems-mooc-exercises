@@ -1,0 +1,27 @@
+\OSEPage{118}\OSERDense
+\begin{answer}{ose.p2.c03.short.036}{short}%
+\OSERA{\OSEPairNumber{a}{3}{36}{111}}{对\OSEToPage{111}{表2-3-6}中所列的4种情况依次进行分析。}
+\OSERR{（1）情况A：系统中仅有1个进程，资源总数为2，根据题目条件可知，该进程的最大资源需求不超过2，故不会出现死锁情况。}
+\OSERR{（2）情况B：系统中有2个进程，资源总数为1，根据题目条件可知，每个进程的最大资源需求不超过1；假定每个进程的最大资源需求为1，若系统将其资源分配给其中一个进程，则该进程的资源需求能够被满足并可在运行完毕后将资源归还系统，从而使另一个进程也可运行完毕，故不会出现死锁情况。}
+\OSERR{（3）情况C：系统中仅有2个进程，资源总数为2，根据题目条件可知，进程的最大资源需求不超过2，假定每个进程的最大资源需求为2，若系统将2个资源分配给同一个进程，则该进程可以运行完毕并释放资源，从而使另一个进程也可运行完毕。但若系统为每个进程分配一个资源，则没有进程的资源需求能够被满足，从而都会陷入等待状态，导致死锁发生，故在此种情况下可能发生死锁。}
+\OSERR{（4）情况D：系统中仅有2个进程，资源总数为3，根据题目条件可知，进程的最大资源需求不超过3，假定每个进程的最大资源需求为3，若系统将3个资源分配给同一个进程，则该进程可运行完毕并释放资源，另一个进程也可以同样的方式运行完毕。但若系统将3个资源分配给2个进程，一个进程1个资源，另一个进程2个资源，则没有进程的资源需求能够被满足，因此就会导致死锁发生。}
+\end{answer}%
+\OSERSub{3.3.4}{综合应用题}
+\begin{answer}{ose.p2.c03.application.037}{application}%
+\OSERA{\OSEPairNumber{a}{3}{37}{111}}{}
+\OSERR{（1）采用抢占式SJF调度算法时：}
+\OSERR{\OSEPoint{①}在0:00只有进程$\mathrm P_1$到达，故进程$\mathrm P_1$运行；}
+\OSERR{\OSEPoint{②}进程$\mathrm P_2$于1:00到达，由于进程$\mathrm P_2$的运行时间比进程$\mathrm P_1$的运行时间短，故进程$\mathrm P_2$抢占处理机运行，并在2:00运行完毕，此时系统只有进程$\mathrm P_1$，故$\mathrm P_1$运行；}
+\OSERR{\OSEPoint{③}进程$\mathrm P_3$于3:00到达，由于进程$\mathrm P_3$的运行时间比进程$\mathrm P_1$的运行时间短，故进程$\mathrm P_3$抢占处理机运行，并在5:00运行完毕，此时系统中只有进程$\mathrm P_1$，故进程$\mathrm P_1$继续运行；}
+\OSERR{\OSEPoint{④}进程$\mathrm P_4$于6:00到达，由于进程$\mathrm P_4$的运行时间比进程$\mathrm P_1$的运行时间长，故$\mathrm P_4$不抢占处理机，进程$\mathrm P_1$继续运行到7:00结束并让出处理机，此时系统中只有进程$\mathrm P_4$，故进程$\mathrm P_4$开始运行；}
+\OSERR{\OSEPoint{⑤}进程$\mathrm P_5$于8:00到达，由于进程$\mathrm P_5$的运行时间比进程$\mathrm P_4$的运行时间短，故进程$\mathrm P_5$抢占处理机运行，并在10:00运行完毕，此时系统中只有进程$\mathrm P_4$，故进程$\mathrm P_4$继续运行，14:00所有进程运行完毕。系统进程的抢占式作业调度表如\OSEToPage{118}{表2-3-11}所示。}
+\OSETable{2-3-11}{抢占式作业调度表}
+\par{\centering\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline\rowcolor{black!13}进程&到达时间&要求运行时间&开始运行时间&完成时间\\\hline
+$\mathrm P_1$&0:00&4小时&0:00&7:00\\\hline
+$\mathrm P_2$&1:00&1小时&1:00&2:00\\\hline
+$\mathrm P_3$&3:00&2小时&3:00&5:00\\\hline
+$\mathrm P_4$&6:00&5小时&7:00&14:00\\\hline
+$\mathrm P_5$&8:00&2小时&8:00&10:00\\\hline
+\end{tabularx}\par}
+\OSERR{（2）进程$\mathrm P_1$的带权周转时间$=\dfrac{7-0}{4}=1.75$。}
+\OSERR{进程$\mathrm P_2$的带权周转时间$=\dfrac{2-1}{1}=1$。}

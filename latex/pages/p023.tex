@@ -1,0 +1,16 @@
+\OSEPage{23}
+\fontsize{9.75bp}{14.4bp}\selectfont
+\noindent 号量机制等。
+\end{answer}\begin{question}{ose.p1.c04.short.005}{short}\OSEQuestion{5}{何谓“忙等”？它有什么缺点？}
+\end{question}\begin{answer}{ose.p1.c04.short.005}{short}\OSEAnswer \OSEPoint{①}“忙等”是指“不让权”的等待，即进程因某事件的发生而无法继续执行时，它仍占用CPU，并通过不断地执行循环测试指令来等待该事件的完成。\OSEPoint{②}“忙等”的主要缺点是浪费CPU时间，另外，它还可能会引起预料不到的后果。例如，考虑某个采取高优先级优先调度原则的系统，目前有两个进程A和B共享某个临界资源，A的优先级较高，B的优先级较低，且B已处于临界区内，而A欲进入自己的临界区，则A、B都不可能继续向前推进，进而即会陷入“死等”状态。
+\end{answer}\begin{question}{ose.p1.c04.short.006}{short}\OSEQuestion{6}{试述采用 Peterson 算法实现临界区互斥的原理。}
+\end{question}\begin{answer}{ose.p1.c04.short.006}{short}\OSEAnswer Peterson算法中Pi和Pj两个进程共享turn和flag两个变量。turn=i表示Pi进程可以进入临界区，flag[i]=TRUE表示Pi进程准备进入临界区。因此，可能会存在以下几种请求情况。\par
+（1）当Pi在临界区中时，若Pj请求进入临界区，则flag[i]=TRUE，turn=i，flag[j]=TRUE，即Pj中flag[i]\&\&turn=i为TRUE，此时Pj会循环执行while语句——“忙等”而无法进入临界区，满足“忙则等待”。\par
+（2）如果临界区目前空闲，但Pi请求进入，而Pj未请求，此时flag[i]=TRUE，turn=j，flag[j]=FALSE，因此Pi的while条件为FALSE，Pi可进入临界区执行。如果两个进程都要进入临界区，即flag[i]=flag[j]=TRUE，则turn只能取0或1，只能有一个进程进入临界区。当一个进程退出临界区后，另一个进程即可进入临界区，满足“有限等待”。
+\end{answer}\begin{question}{ose.p1.c04.short.007}{short}\OSEQuestion{7}{哪些硬件方法可以解决进程互斥问题？简述它们的用法。}
+\end{question}\begin{answer}{ose.p1.c04.short.007}{short}\OSEAnswer 解决进程互斥问题可采用的硬件方法主要有下列3种。\par
+（1）利用“关中断”实现，将临界区放在关中断与开中断之间，关中断后不允许当前进程被中断，因此进程在临界区执行期间都不允许被中断，不能发生进程切换；进程访问完临界区后，再执行开中断指令，此时其他进程才能获得处理机并访问临界区，进而有效保证进程互斥。\par
+（2）Test-and-Set指令，简称TS指令或TSL指令。该指令是一条硬件指令，指令执行过程中不允许被中断，即TS指令把“上锁”和“检查”操作用硬件的方式变成了一气呵成的原子操作。指令执行过程为：\OSEPoint{①}为每个临界资源设置一个布尔变量lock，表示当前临界区是否加锁；\OSEPoint{②}进程进入临界区前，首先用TS指令测试lock，若其值为FALSE，则表示没有进程在临界区内，while循环条件不满足，进入临界区，并将TRUE值赋给lock，即关闭临界区；\OSEPoint{③}任何其他进程再利用TS指令测试lock，while都会一直循环，直到当前访问临界区的进程在退出区进行“解锁”，从而实现了进程互斥。\par
+（3）Swap指令，该指令是用硬件实现的，执行过程不允许中断。其用法是为每个临界资源设置一个全局布尔变量lock，初值为FALSE，在每个进程中再利用一个局部布尔变量key，使用Swap指令与lock进行数值交换，循环判断lock的取值。只有当key为FALSE时，进程才可进入临界区进行操作。从逻辑上看，Swap指令和TS指令并无太大区别，都是先记录下此时临界区是否已经被上锁，再将上锁标记lock设置为TRUE，最后检查局部布尔变量key，如果key为FALSE，则说明之前没有别的进程对临界区上锁，此时可跳出循环，进入临界区。
+\end{answer}\begin{question}{ose.p1.c04.short.008}{short}\OSEQuestion{8}{（考研真题）如果用于进程同步的信号量的 P、V 操作不用原语实现，则会产生什么后果？举例说明。}
+\end{question}\begin{answer}{ose.p1.c04.short.008}{short}\OSEAnswer 例如：利用P、V操作实现A、B进程对临界资源的互斥使用，代码如下。

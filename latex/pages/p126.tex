@@ -1,0 +1,49 @@
+\OSEPage{126}\OSERDense
+\noindent 操作来实现这两个进程之间的通信，则至少需要满足的条件为\OSERBlank 。
+\OSERTwo{1个信号量，信号量的初值为0}{2个信号量，信号量的初值为0、1}{3个信号量，信号量的初值为0、0、1}{4个信号量，信号量的初值为0、0、1、1}
+\end{question}%
+\OSERSub{4.2.2}{填空题}
+\begin{question}{ose.p2.c04.fill.024}{fill}%
+\OSERQ{\OSEPairNumber{q}{4}{24}{131}}{（名校考研真题，填空题，1分）15个进程共享同一个程序段，而每次最多允许4个进程进入该程序段，若用P、V操作同步机制，则记录型信号量S的取值范围为\OSERBlank 。}
+\end{question}%
+\begin{question}{ose.p2.c04.fill.025}{fill}%
+\OSERQ{\OSEPairNumber{q}{4}{25}{132}}{（名校考研真题，填空题，1分）进程同步机制遵循的准则有：空闲让进、\OSERBlank 、有限等待、让权等待。}
+\end{question}%
+\begin{question}{ose.p2.c04.fill.026}{fill}%
+\OSERQ{\OSEPairNumber{q}{4}{26}{132}}{（名校考研真题，填空题，1分）旅客乘坐高铁，须顺序经过身份证件查验、安全检查、检票这3个环节后才能乘车。如果用进程来控制这3个环节，则要设置\OSERBlank 个进程来实现这3个环节之间的同步。}
+\end{question}%
+\begin{question}{ose.p2.c04.fill.027}{fill}%
+\OSERQ{\OSEPairNumber{q}{4}{27}{132}}{多道程序环境下，进程之间的制约主要有\OSERBlank 和\OSERBlank 两种。}
+\end{question}%
+\begin{question}{ose.p2.c04.fill.028}{fill}%
+\OSERQ{\OSEPairNumber{q}{4}{28}{132}}{在记录型信号量机制中，$\mathrm{S.value}>0$时的值表示\OSERBlank ；每次P操作意味着\OSERBlank ，因此应将S.value\OSERBlank ；当S.value\OSERBlank 时，进程应阻塞。}
+\end{question}%
+\OSERSub{4.2.3}{简答题}
+\begin{question}{ose.p2.c04.short.029}{short}%
+\OSERQ{\OSEPairNumber{q}{4}{29}{132}}{进程之间存在着哪几种制约关系？它们各由什么原因引起？下列活动分别属于哪种制约关系？}
+\OSERR{（1）若干位同学去图书馆借书；}
+\OSERR{（2）两队举行篮球比赛；}
+\OSERR{（3）流水线生产的各道工序；}
+\OSERR{（4）商品生产和社会消费。}
+\end{question}%
+\begin{question}{ose.p2.c04.short.030}{short}%
+\OSERQ{\OSEPairNumber{q}{4}{30}{132}}{我们为某临界区设置一把锁W，当W=1时，表示锁已关；W=0时表示锁已开。试写出开锁和关锁原语，并利用它们实现互斥。}
+\end{question}%
+\begin{question}{ose.p2.c04.short.031}{short}%
+\OSERQ{\OSEPairNumber{q}{4}{31}{132}}{下述算法是解决2个进程互斥访问临界区的一种方法。试从“互斥”“空闲让进”“有限等待”这3个方面讨论它的正确性。如果它是正确的，则证明之；反之，请说明理由。}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XXX}
+\rowcolor{black!13}int c1=c2=1;&&\\
+\rowcolor{black!13}P1()\{&P2()\{&main()\{\\
+\rowcolor{black!13}\quad while(1)\{&\quad while(1)\{&\quad cobegin\\
+\rowcolor{black!13}\quad \quad remain section1;&\quad \quad remain section2;&\quad P1( );\\
+\rowcolor{black!13}\quad \quad do\{&\quad \quad do\{&\quad P2( );\\
+\rowcolor{black!13}\quad \quad \quad c1=1$-$c2;&\quad \quad \quad c2=1$-$c1;&\quad coend\\
+\rowcolor{black!13}\quad \quad \}while(c2==0);&\quad \quad \}while(c1==0);&\}\\
+\rowcolor{black!13}\quad \quad critical section;&\quad \quad critical section;&\\
+\rowcolor{black!13}\quad \quad c1=1;&\quad \quad c2=1;&\\
+\rowcolor{black!13}\quad \}&\quad \}&\\
+\rowcolor{black!13}\}&\}&\\
+\end{tabularx}\par}
+\end{question}%
+\begin{question}{ose.p2.c04.short.032}{short}%
+\OSERQ{\OSEPairNumber{q}{4}{32}{133}}{在生产者--消费者问题中，如果将两个P操作互换位置，即将P(full)和P(mutex)互换位置，或者将P(empty)和P(mutex)互换位置，后果会如何？如果将两个V操作互换位置，即将}

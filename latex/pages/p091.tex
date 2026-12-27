@@ -1,0 +1,34 @@
+\OSEPage{91}\OSERDense
+\begin{answer}{ose.p2.c01.choice.003}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{3}{87}}{D}\OSERAnalysis 计算机开机后，OS程序就会被自动加载到内存中的系统程序区，即RAM。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{4}{87}}{A}\OSERAnalysis OS实现了对计算机资源的抽象，用户不必关心物理接口的实现细节。计算机配置了OS之后，用户所看到的计算机就是一台比原来的物理计算机（裸机）功能更强大、使用更方便的虚拟计算机。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{5}{87}}{D}\OSERAnalysis 多道程序系统通过组织作业（编码或数据）使CPU总有一个作业可执行，从而提高了CPU利用率、系统吞吐量和I/O设备利用率，Ⅰ、Ⅲ、Ⅳ是优点。但系统要付出额外的开销来组织作业和切换作业，故Ⅱ错误。因此选D。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{6}{87}}{B}\OSERAnalysis 中断是多道程序技术得以实现的基础，因为多个进程之间的切换是通过中断来完成的。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{7}{87}}{C}\OSERAnalysis OS的内核运行在内核态，应用程序运行在用户态；分时系统中并不是时间片越小越好。系统进程较多时，若时间片较小，则CPU会频繁切换进程，进而会导致系统性能下降；在批处理系统中，用户将作业提交直至作业完成，都不能与自己的作业交互；DOS是一个单用户单任务的OS。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{8}{87}}{B}\OSERAnalysis OS的基本类型主要有批处理系统、分时系统和实时系统。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{9}{87}}{D}\OSERAnalysis 在批处理系统中，作业执行时用户无法干预其运行，只能通过事先编制作业控制说明书来间接干预其运行，缺少交互能力。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{10}{87}}{C}\OSERAnalysis 分时系统能很好地将一台主机提供给多个用户使用，以提高计算机的利用率，实现人机交互和主机共享。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{11}{87}}{B}\OSERAnalysis 分时系统能很好地将一台主机提供给多个用户同时使用，实现人机交互和主机共享。对每个用户而言，他们都希望得到CPU的快速响应，因此快速响应用户是分时系统追求的主要目标。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{12}{87}}{D}\OSERAnalysis 实时系统主要应用在需要对外界输入立即做出反应的场合，不能有拖延，否则会产生严重后果。航空订票系统需要实时处理票务，因为票额数据库的数量直接反映了航班的可订机位。机床控制系统也要实时，不然会出差错。股票交易行情随时在变，若不能实现实时交易，则会出现时间差，进而导致交易出现偏差。
+\end{answer}%
+\begin{answer}{ose.p2.c01.choice.013}{choice}%
+\OSERA{\OSEPairNumber{a}{1}{13}{88}}{C}\OSERAnalysis 多任务OS可在同一时间内运行多个应用程序，因此Ⅰ正确。多个任务必须互斥地访问共享资源，为了达到这一目标，必须对共享资源进行必要的保护，因此Ⅱ正确。现代OS都是多任务的（主要特点是并发和并行），但并不一定要运行在多CPU上，单CPU也可满足要求，因此Ⅲ错误。综上所述，Ⅰ、Ⅱ正确，Ⅲ错误，因此选C。
+\end{answer}%

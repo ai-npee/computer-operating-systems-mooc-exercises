@@ -1,0 +1,28 @@
+\OSEPage{157}\OSERDense
+\begin{answer}{ose.p2.c06.choice.015}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{15}{152}}{D}\OSERAnalysis 在请求分页存储管理系统中，每当所要访问的页面不在内存中时，便会产生一个缺页中断，请求OS将所缺页面调入内存。缺页处理完成后系统会回到发生缺页的指令处继续执行。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.016}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{16}{152}}{C}\OSERAnalysis 分配和置换策略有3个组合：\OSEPoint{①}固定分配，局部置换；\OSEPoint{②}可变分配，全局置换；\OSEPoint{③}可变分配，局部置换。固定分配是指根据进程的类型（如交互型或批处理型等），或根据程序员、程序管理员的建议，为每个进程分配一定数目的物理块，其在进程的整个运行期间不再改变。采用该策略时，如果进程在运行过程中发现缺页，则只能从该进程在内存的$n$个页面中选出一页换出，然后再调入一页，这样才能保证分配给该进程的内存空间不变，因此不能有“固定分配，全局置换”组合。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.017}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{17}{152}}{C}\OSERAnalysis OPT页面置换算法的思想是选择的被淘汰页面应是以后永不使用的或在（未来）最长时间内不会再被访问的页面。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.018}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{18}{152}}{A}\OSERAnalysis Belady现象是系统为进程分配的页数增多（未分配进程所需的全部页）而缺页率反而提高的一种异常现象。只有FIFO页面置换算法才会出现Belady现象。FIFO页面置换算法将最早调入的页面调出，而调出的页面在不久后可能会被重新使用而出现反复调入/调出现象，进而导致缺页率不降反升。
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.019}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{19}{152}}{A}\OSERAnalysis 进程分配到了4个页框，只能容纳4个页面，页面超过4个时，就要从当前页面中选择一个进行淘汰。LRU页面置换算法赋予每个页面一个访问字段，用于记录一个页面自上次被访问以来所经历的时间。当须淘汰一个页面时，选择现有页面中$t$值最大的（即最近最久未使用的）页面进行淘汰。根据该页面置换算法的思想，在访问页面时应淘汰的页面分别是0、9、3、2。页面置换过程如\OSEToPage{157}{图2-6-4}所示。
+\par{\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{.98}\begin{tabular}{|c|*{14}{c|}}\hline 访问串&2&0&2&9&3&4&2&8&2&4&8&4&5&7\\\hline &2&2&2&2&2&2&2&2&2&2&2&2&2&7\\\cline{2-15}
+内存&&0&0&0&0&4&4&4&4&4&4&4&4&4\\\cline{2-15}
+&&&&9&9&9&9&8&8&8&8&8&8&8\\\cline{2-15}
+&&&&&3&3&3&3&3&3&3&3&5&5\\\hline\end{tabular}\par}
+\OSEFigure{2-6-4}{页面置换过程}
+\end{answer}%
+\begin{answer}{ose.p2.c06.choice.020}{choice}%
+\OSERA{\OSEPairNumber{a}{6}{20}{152}}{C}\OSERAnalysis 通过LRU页面置换算法和局部置换策略，也就是在进行页面置换时采用淘汰最近最久未使用页面的机制，如\OSEToPage{157}{图2-6-5}所示。
+\par{\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{.98}\begin{tabular}{|c|*{12}{c|}}\hline 访问串&0&1&2&7&0&5&3&5&0&2&7&6\\\hline &0&0&0&0&&0&0&&&0&0&0\\\cline{2-13}
+内存&&1&1&1&&5&5&&&5&5&6\\\cline{2-13}
+&&&2&2&&2&3&&&3&7&7\\\cline{2-13}
+&&&&7&&7&7&&&2&2&2\\\hline 是否置换页&&&&&&$\surd$&$\surd$&&&$\surd$&$\surd$&$\surd$\\\hline \end{tabular}\par}
+\OSEFigure{2-6-5}{页面置换走向}

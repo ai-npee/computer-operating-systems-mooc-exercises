@@ -1,0 +1,34 @@
+\OSEPage{29}
+\fontsize{9.85bp}{14.65bp}\selectfont
+爸爸、儿子、女儿的算法可描述为：
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+Dad() \{&Son() \{&Daughter() \{\\
+\hspace*{1.44em}while(1) \{&\hspace*{1.44em}while(1) \{&\hspace*{1.44em}while(1) \{\\
+\hspace*{2.88em}P(empty);&\hspace*{2.88em}P(orange);&\hspace*{2.88em}P(apple);\\
+\hspace*{2.88em}P(mutex);&\hspace*{2.88em}P(mutex);&\hspace*{2.88em}P(mutex);\\
+\hspace*{2.88em}将水果放入盘中；&\hspace*{2.88em}从盘中取一个橘子；&\hspace*{2.88em}从盘中取一个苹果；\\
+\hspace*{2.88em}V(mutex);&\hspace*{2.88em}V(mutex);&\hspace*{2.88em}V(mutex);\\
+\hspace*{2.88em}if(放入的是橘子)&\hspace*{2.88em}V(empty);&\hspace*{2.88em}V(empty);\\
+\hspace*{3.84em}V(orange);&\hspace*{2.88em}享用橘子；&\hspace*{2.88em}享用苹果；\\
+\hspace*{1.92em}else&\hspace*{1.44em}\}&\hspace*{1.44em}\}\\
+\hspace*{3.84em}V(apple);&\}&\}\\
+\hspace*{1.44em}\}&&\\
+\}&&
+\end{tabularx}\end{minipage}}\par
+\end{answer}\begin{question}{ose.p1.c04.application.021}{application}\OSEQuestion{21}{试用记录型信号量写出一个不会死锁的哲学家进餐问题的算法。}
+\end{question}\begin{answer}{ose.p1.c04.application.021}{application}\OSEAnswer 此题有多种解法。其中之一是只允许4个哲学家同时进餐，以保证至少有1个哲学家可以进餐，最终才可能由他释放出其所用过的两根筷子，从而使更多的哲学家可以进餐。为此，须设置一个信号量Sm来限制同时进餐的哲学家数目，使它不超过4，因此可将Sm的初值设置为4。\par
+除了为每根筷子设置一个初值为1的信号量chopstick[i]（$\mathrm i=0,\cdots,4$）外，还须再设置一个初值为4的信号量Sm。第i个哲学家的活动可描述为：
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{1}{>{\raggedright\arraybackslash}X}@{}}
+Pi() \{\\
+\hspace*{1.92em}while(1) \{\\
+\hspace*{3.84em}P(Sm);\\
+\hspace*{3.84em}P(chopstick[ i ]);\\
+\hspace*{3.84em}P(chopstick[ (i+1)\% 5 ]);\\
+\hspace*{3.84em}eat;\\
+\hspace*{3.84em}V(chopstick[ i ]);\\
+\hspace*{3.84em}V(chopstick[ (i+1)\% 5 ]);\\
+\hspace*{3.84em}V(Sm);\\
+\hspace*{3.84em}think;\\
+\hspace*{1.92em}\}\\
+\}
+\end{tabularx}\end{minipage}}\par

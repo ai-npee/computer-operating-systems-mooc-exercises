@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=7mm,y=4.3mm,font=\fontsize{6.9bp}{8bp}\selectfont,> = latex]
+\node at (2.8,.45){FAT};\draw(2,0)rectangle(3.7,-12);
+\foreach \k in {0,...,11}{\draw(2,-\k)--(3.7,-\k);\node[right]at(3.7,-\k-.5){\the\numexpr9+\k\relax};}
+\foreach \k/\v in {2/12,3/16,4/18,5/EOF,7/14,9/20,11/EOF}{\node at (2.76,-\k-.5){\v};}
+\foreach \off/\f/\val in {0/A/11,4.65/B/13}{\draw(-.55,.5-\off)rectangle(.85,-3.5-\off);\foreach \k in {1,2,3}{\draw(-.55,.5-\off-\k)--(.85,.5-\off-\k);}\node at (.15,-\off){FCB \f};\node at (.15,-\off-2){\val};}
+\draw[->](.85,-2)--(1.45,-2)|-(2,-2.5);\draw[->](.85,-6.65)--(1.4,-6.65)|-(2,-4.5);
+\foreach \a/\b/\x in {2/3/3.48,3/7/3.61,4/9/3.54,9/11/3.61}{\draw[->](3.02,-\a-.5)--(\x,-\a-.5)|-(3.06,-\b-.5);}
+\draw[->](2.47,-7.5)--(2.15,-7.5)|-(2.42,-5.5);\end{tikzpicture}

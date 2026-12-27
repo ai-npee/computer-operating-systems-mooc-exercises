@@ -1,0 +1,19 @@
+\OSEPage{6}
+\fontsize{9.65bp}{13.85bp}\selectfont
+\end{answer}\OSESection{1.2}{计算题参考答案}
+\begin{question}{ose.p1.c01.calculation.025}{calculation}\OSEQuestion{25}{设有3道程序 A、B、C，它们按照优先次序（$\mathrm{A}\to\mathrm{B}\to\mathrm{C}$）顺序执行，它们的计算时间和 I/O 操作时间如表1-1-1所示，假设3道程序以串行方式使用相同的设备进行 I/O 操作，试画出单道程序运行和多道程序运行的时间关系图，并计算完成这3道程序所须花费的时间。}
+\OSETable{1-1-1}{时间表}
+{\centering\renewcommand{\arraystretch}{1.48}\begin{tabularx}{\linewidth}{*{3}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+\rowcolor{black!14}&\multicolumn{3}{c}{时间（ms）}\\\cline{2-4}\rowcolor{black!14}\multirow{-2}{*}{程序}&计算&I/O操作&计算\\\hline
+A&30&40&10\\\hline B&60&30&10\\\hline C&20&40&20\\\hline
+\end{tabularx}\par}\smallskip
+\end{question}\begin{answer}{ose.p1.c01.calculation.025}{calculation}\OSEAnswer 计算时间时，CPU处理时间，I/O操作时间是输入与输出时间。3个程序共享I/O设备，即串行使用I/O设备。\par
+（1）单道程序运行时，3道程序串行执行，即先执行A、再执行B、最后执行C，时间关系图如图1-1-2所示。
+\input{pages/figures/p006-timing}
+\OSETimeline{260}{30,70,80,140,170,180,200,240,260}{0/30/A,70/80/A,80/140/B,170/180/B,180/200/C,240/260/C}{30/70/A,140/170/B,200/240/C}
+\OSEFigure{1-1-2}{单道程序运行时间关系图}
+单道程序运行时，3道程序使用的时间为：$(30+40+10)+(60+30+10)+(20+40+20)=260\mathrm{ms}$。\par
+（2）多道程序运行时，3道程序的计算与I/O操作可部分并行，分为非立即抢占式和立即抢占式两种，时间关系图如图1-1-3和\OSEToPage{7}{图1-1-4}所示。\par
+多道程序运行时，3道程序非立即抢占式的总时间为180ms，立即抢占式的总时间为190ms。
+\OSETimeline{180}{30,70,90,100,120,130,160,180}{0/30/A,30/90/B,90/100/A,100/120/C,120/130/B,160/180/C}{30/70/A,90/120/B,120/160/C}
+\OSEFigure{1-1-3}{多道程序非立即抢占式运行时间关系图}

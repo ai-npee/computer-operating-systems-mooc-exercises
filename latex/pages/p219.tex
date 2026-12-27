@@ -1,0 +1,51 @@
+\OSEPage{219}\input{pages/cn6-layout}\osesixstart
+\input{pages/cn6-exam}%
+\begin{question}{ose.p4.m1.choice.015}{choice}%
+\osq{15}OS中引入缓冲技术的目的是增强系统的\osb 能力。
+\osfour{串行操作}{并行操作}{控制操作}{中断操作}
+\end{question}%
+\oslevel{3}{三、简答题（共5题，每题4分，共20分）}
+\begin{question}{ose.p4.m1.short.001}{short}%
+\osq{1}作业和进程有什么区别和联系？
+\end{question}%
+\begin{question}{ose.p4.m1.short.002}{short}%
+\osq{2}某系统采用分页存储管理方式，逻辑空间为32页，每页2KB，物理空间为1MB。请写出逻辑地址的格式；若不考虑访问权限等，则进程的页表项有多少？每项至少含多少位？
+\end{question}%
+\begin{question}{ose.p4.m1.short.003}{short}%
+\osq{3}某分页虚拟存储管理系统，其页表保存在寄存器中，如果有一个可用的空页或被替换的页未被修改，则处理一个缺页中断需要8ms；如果被替换的页已被修改，则处理一个缺页中断需要20ms，内存存取时间为1\osus。假定70\%的替换页被修改过，为保证有效存取时间不超过2\osus，可接受的最大缺页率是多少？
+\end{question}%
+\begin{question}{ose.p4.m1.short.004}{short}%
+\osq{4}设某系统磁盘共有$1\,600$块，块号为0～$1\,599$，若用位示图来管理这个含$1\,600$块的磁盘空间，则位示图需要多少个字节？
+\end{question}%
+\begin{question}{ose.p4.m1.short.005}{short}%
+\osq{5}什么是SPOOLing技术？SPOOLing系统由哪几部分组成？
+\end{question}%
+\oslevel{4}{四、综合应用题（共5题，每题6分，共30分）}
+\begin{question}{ose.p4.m1.application.001}{application}%
+\osq{1}有5个批处理作业A、B、C、D、E几乎同时到达，它们的估计运行时间分别为2min、4min、6min、8min、10min，优先级分别为1、2、3、4、5，其中1为最低优先级。分别采用下面的调度算法来计算上述作业的平均周转时间。
+\par（1）优先级调度算法；
+\par（2）FCFS调度算法，作业的到达顺序为C、D、B、E、A；
+\par（3）SJF调度算法。
+\end{question}%
+\begin{question}{ose.p4.m1.application.002}{application}%
+\osq{2}设系统中有3类资源A、B、C和5个进程$\mathrm P_0$、$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$、$\mathrm P_4$，A类资源的数量为10，B类资源的数量为5，C类资源的数量为7，在T0时刻系统的状态如下表所示：
+\par
+{\centering\small\setlength{\tabcolsep}{4pt}\begin{tabular}{c|ccc|ccc|ccc|ccc}\hline\rowcolor{black!15} 进程&\multicolumn{3}{c|}{Max}&\multicolumn{3}{c|}{Allocation}&\multicolumn{3}{c|}{Need}&\multicolumn{3}{c}{Available}\\&A&B&C&A&B&C&A&B&C&A&B&C\\\hline
+$\mathrm P_0$&7&5&3&0&1&0&7&4&3&3&3&2\\
+$\mathrm P_1$&3&2&2&2&0&0&1&2&2&—&—&—\\
+$\mathrm P_2$&9&0&2&3&0&2&6&0&0&—&—&—\\
+$\mathrm P_3$&2&2&2&2&1&1&0&1&1&—&—&—\\
+$\mathrm P_4$&4&3&3&0&0&2&4&3&1&—&—&—\\\hline\end{tabular}\par}
+系统采用银行家算法实施死锁避免策略，请回答：
+\par（1）在T0时刻系统是否处于安全状态，若是，请给出安全序列；
+\par（2）在T0时刻，若进程$\mathrm P_1$发出资源请求Request（1，0，2），则是否能够实施资源分配？
+\par（3）在（2）的基础上，进程$\mathrm P_4$发出资源请求Request（3，3，0），此时是否能够实施资源分配？
+\end{question}%
+\begin{question}{ose.p4.m1.application.003}{application}%
+\osq{3}在分页存储管理系统中，逻辑地址的长度为16位，页面大小为$4\,096$B。现有一逻辑地址为2F6AH，且其第0、1、2页依次存放在物理块5、10、11中，请问其对应的物理地址是多少？
+\end{question}%
+\begin{question}{ose.p4.m1.application.004}{application}%
+\osq{4}在分页虚拟存储管理系统中，假定系统给某进程分配了4个内存块，将最开始的4页先装入内存，页的引用顺序为7，1，2，0，3，0，4，2，3，0，3，2，7，0，1，请问在分别采用FCFS调度算法和LRU调度算法时会产生多少次缺页中断？依次淘汰的页是什么？
+\end{question}%
+\begin{question}{ose.p4.m1.application.005}{application}%
+\osq{5}系统中的磁头停留在磁道号为70的磁道上，这时先后有4个进程提出了磁盘访问请求，

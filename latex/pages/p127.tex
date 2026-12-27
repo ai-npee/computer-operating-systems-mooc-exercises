@@ -1,0 +1,38 @@
+\OSEPage{127}\OSERDense
+\noindent V(full)和V(mutex)互换位置，或者将V(empty)和V(mutex)互换位置，则后果又会如何？
+\end{question}%
+\OSERSub{4.2.4}{综合应用题}
+\begin{question}{ose.p2.c04.application.033}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{33}{133}}{（全国统考真题，综合应用题，7分）某博物馆最多可容纳500人同时参观，有一个出入口，该出入口一次仅允许1个人通过。参观者的活动描述如下：}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{X}
+\rowcolor{black!13}cobegin\\
+\rowcolor{black!13}\quad 参观者进程 i:\\
+\rowcolor{black!13}\quad \{\\
+\rowcolor{black!13}\quad …\\
+\rowcolor{black!13}\quad 进门；\\
+\rowcolor{black!13}\quad …\\
+\rowcolor{black!13}\quad 参观；\\
+\rowcolor{black!13}\quad …\\
+\rowcolor{black!13}\quad 出门；\\
+\rowcolor{black!13}\quad …\\
+\rowcolor{black!13}\quad \}\\
+\rowcolor{black!13}coend\\
+\end{tabularx}\par}
+\OSERR{请添加必要的信号量和P、V操作或wait()、signal()操作，以实现上述操作过程中的互斥与同步。要求写出完整的过程，说明信号量的含义并赋初值。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.034}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{34}{133}}{（全国统考真题，综合应用题，8分）系统中有多个生产者进程和消费者进程，共享一个可以存放1000个产品信息的缓冲区（初始为空），当缓冲区未满时，生产者进程可以在其中放入1个其生产的产品的信息，否则等待；当缓冲区不空时，消费者进程可以在其中取走1个产品信息，否则等待。要求1个消费者进程从缓冲区连续取走10个产品信息后，其他消费者进程才可以取产品信息，请用信号量P、V操作或wait()、signal()操作实现进程间的互斥与同步，要求写出完整的过程，并指出所用信号量的含义和初值。}
+\end{question}%
+\begin{question}{ose.p2.c04.application.035}{application}%
+\OSERQ{\OSEPairNumber{q}{4}{35}{134}}{（全国统考真题，综合应用题，9分）有A、B两人通过信箱进行辩论，每个人都从自己的信箱中取得对方的问题，然后将答案和向对方提出的新问题组成1封邮件放入对方的信箱中。假设A的信箱最多可放$M$封邮件，B的信箱最多可放$N$封邮件，初始时A的信箱中有$x$封邮件（$0<x<M$），B的信箱有$y$封邮件（$0<y<N$），辩论者每取出1封邮件，邮件数减1。A和B两人的操作过程描述如下：}
+\par{\centering\setlength{\tabcolsep}{3pt}\begin{tabularx}{.98\linewidth}{XX}
+\rowcolor{black!13}cobegin&\\
+\rowcolor{black!13}A\{&B\{\\
+\rowcolor{black!13}\quad While(TRUE)\{&\quad While(TRUE)\{\\
+\rowcolor{black!13}\quad 从A的信箱中取出一个邮件；&\quad 从B的信箱中取出一个邮件；\\
+\rowcolor{black!13}\quad 回答问题并提出一个新问题；&\quad 回答问题并提出一个新问题；\\
+\rowcolor{black!13}\quad 将新邮件放入B的信箱；&\quad 将新邮件放入A的信箱；\\
+\rowcolor{black!13}\quad \}&\quad \}\\
+\rowcolor{black!13}\}&\}\\
+\rowcolor{black!13}coend&\\
+\end{tabularx}\par}

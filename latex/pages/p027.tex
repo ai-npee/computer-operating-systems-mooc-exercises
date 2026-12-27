@@ -1,0 +1,39 @@
+\OSEPage{27}
+\fontsize{9.8bp}{14.4bp}\selectfont
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+process 顾客 \{&process 营业员 \{\\
+\hspace*{1.92em}P(seats);      // 看有没有空座位&\hspace*{1.92em}P(custom);\\
+\hspace*{1.92em}P(numget);   // 取号&\hspace*{1.92em}叫号；\\
+\hspace*{1.92em}取号；&\hspace*{1.92em}为顾客服务；\\
+\hspace*{1.92em}V(numget);  // 取完号后释放取号机&\}\\
+\hspace*{1.92em}V(custom);&\\
+\hspace*{1.92em}等待叫号；&\\
+\hspace*{1.92em}V(seats);&\\
+\hspace*{1.92em}接受服务；&\\
+\}&
+\end{tabularx}\end{minipage}}\par
+\end{answer}\begin{question}{ose.p1.c04.application.018}{application}\OSEQuestion{18}{如图1-4-1所示，有1个计算进程和1个打印进程，它们共享一个单缓冲区，计算进程不断计算出一个整型结果，并将它放入单缓冲区中；打印进程则负责从单缓冲区中取出每个结果并进行打印。请用信号量机制来实现它们的同步关系。}
+{\centering\begin{tikzpicture}[x=12mm,y=4mm,>=Latex,font=\small]
+\node (a) at (0,0){计算进程};\node[draw,minimum width=23mm,minimum height=5.5mm] (b) at(2.4,0){单缓冲区};\node(c) at(4.8,0){打印进程};
+\draw[->](a)--(b);\draw[->](b)--(c);\end{tikzpicture}\par}
+\OSEFigure{1-4-1}{共享单缓冲区的计算进程和打印进程}
+\end{question}\begin{answer}{ose.p1.c04.application.018}{application}\OSEAnswer 由题意可知，本题中计算进程和打印进程为合作的同步关系。计算进程需要向空闲缓冲区中放入计算好的数据，因此要设置它所需要的empty信号量，由于开始时缓冲区为空，因此empty初值为1；打印进程需要输出已放入缓冲区中的打印结果，因此需要设置它所需要的信号量full，初始状态下缓冲区中无结果可供打印，故full的初值为0。
+\par\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\fontsize{8.5bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+semaphore full=0, empty=1;&\\
+int buffer;&\\
+cp() \{ &pp()\{\\
+\hspace*{1.92em}int nextc;&\hspace*{1.92em}int nextp;\\
+\hspace*{1.92em}while(1) \{&\hspace*{1.92em}while(1) \{\\
+\hspace*{2.88em}compute the next number nextc;&\hspace*{2.88em}P(full);\\
+\hspace*{2.88em}P(empty);&\hspace*{2.88em}nextp=buffer;\\
+\hspace*{2.88em}buffer=nextc;&\hspace*{2.88em}V(empty);\\
+\hspace*{2.88em}V(full);&\hspace*{2.88em}print the number in nextp;\\
+\hspace*{1.92em}\}&\hspace*{1.92em}\}\\
+\}&\}\\
+main() \{&\\
+\hspace*{1.92em}cobegin&\\
+\hspace*{1.92em}cp();&\\
+\hspace*{1.92em}pp();&\\
+\hspace*{1.92em}coend&\\
+\}&
+\end{tabularx}\end{minipage}}\par

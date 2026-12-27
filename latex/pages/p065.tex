@@ -1,0 +1,11 @@
+\OSEPage{65}\fontsize{9.85bp}{14.5bp}\selectfont
+\par\noindent\begin{center}\input{pages/figures/p065-crosspoints.tex}\end{center}
+\OSEFigure{1-10-2}{使用交叉开关的UMAMPS}
+\begin{center}\input{pages/figures/p065-multistage.tex}\end{center}
+\OSEFigure{1-10-3}{使用多级交换网络的SMP结构示意}
+\end{answer}\begin{question}{ose.p1.c10.short.007}{short}\OSEQuestion{7}{何谓NUMA（nonuniform memory access，非统一内存访问）结构？它有何特点？}
+\end{question}\begin{answer}{ose.p1.c10.short.007}{short}\OSEAnswer \OSEPoint{①}NUMA也称为非一致存储访问。在NUMA结构的MPS中，系统访问时间会随存储字位置的不同而变化，系统中的公共存储器和分布在所有处理机上的本地存储器共同构成了系统的全局地址空间，其可被所有的处理机访问。\OSEPoint{②}NUMA结构的特点是：所有共享存储器在物理上是分布式的，在逻辑上是连续的，所有这些存储器的集合就是全局地址空间；系统中的每个CPU都可以访问整个系统的内存，但访问时所使用的指令有所不同。
+\end{answer}\begin{question}{ose.p1.c10.short.008}{short}\OSEQuestion{8}{在NUMA结构中，为什么要为每个CPU配置高速缓冲？CC-NUMA和NC-NUMA分别代表什么？}
+\end{question}\begin{answer}{ose.p1.c10.short.008}{short}\OSEAnswer \OSEPoint{①}对于NUMA多处理机结构，其为每个CPU配备各自的高速缓存的目的是减少CPU对远程内存的访问次数。\OSEPoint{②}将每个CPU配备有各自的高速缓存的结构称为CC-NUMA。将每个CPU没有配备各自的高速缓存的结构称为NC-NUMA。
+\end{answer}\begin{question}{ose.p1.c10.short.009}{short}\OSEQuestion{9}{试说明多处理机OS的特征。}
+\end{question}\begin{answer}{ose.p1.c10.short.009}{short}\OSEAnswer 多处理机OS是在单机多道程序系统的基础上发展起来的，它们之间有许多相似之处，但也存在着较大的差异。归纳来说，多处理机OS具有以下几方面的新特征。

@@ -1,0 +1,24 @@
+\OSEPage{167}\input{pages/cn6-layout}\osesixstart
+\begin{question}{ose.p2.c07.short.038}{short}%
+\osq{38}一个磁盘有$19\,456$个柱面，16个读/写头，每个磁道有63个扇区。磁盘以$5\,400\,\mathrm{r/min}$的速度旋转，相邻两个磁道之间的寻道时间为2ms。假定读/写头在0号磁道上，那么完成整个磁盘的读/写需要花费多长时间？
+\end{question}%
+\OSESection{7.2.4}{综合应用题}
+\begin{question}{ose.p2.c07.application.039}{application}%
+\osq{39}假设一个单机系统以单道批处理方式处理一个作业流，作业流中有两个作业，每个作业均要完成通过卡片机输入数据、利用CPU进行计算、通过打印机输出数据等操作。该单机系统占用CPU计算时间、输入卡片数、打印输出行数如表2-7-1所示。
+\OSETable{2-7-1}{单机系统数据}
+{\centering\begin{tabularx}{.99\linewidth}{c|*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline\rowcolor{black!14} 作业号&占用CPU计算时间（min）&输入卡片数（张）&打印输出行数（行）\\\hline A&3&100&$2\,000$\\\hline B&2&200&600\\\hline\end{tabularx}\par}
+\par 卡片机的速度为$1\,000$张/min，打印机的速度为$1\,000$行/min。
+\par（1）不采用SPOOLing技术，计算这两个作业的总运行时间（从第1个作业输入开始，到第2个作业输出完成为止）；
+\par（2）采用SPOOLing技术，计算这两个作业的总运行时间。
+\end{question}%
+\begin{question}{ose.p2.c07.application.040}{application}%
+\osq{40}（全国统考真题，综合应用题，7分）假设计算机系统采用CSCAN磁盘调度策略，使用2KB的内存空间记录$16\,384$个磁盘块的空间状态。
+\par（1）请说明在上述条件下如何进行磁盘块空闲状态的管理。
+\par（2）设某单面磁盘的旋转速度为$6\,000\,\mathrm{r/min}$。每个磁道有100个扇区，相邻磁道间的平均移动时间为1ms。若在某时刻，磁头位于100号磁道处，并沿着磁道号增大的方向移动（如图2-7-3所示），磁道号请求队列为50、90、30、120。对请求队列中的每个磁道均须读取1个随机分布的扇区，则读完这些扇区共需要多少时间？要求给出计算过程。
+\input{pages/figures/p167-disk}
+\OSEFigure{2-7-3}{某时刻磁头位置及移动方向示意}
+\end{question}%
+\begin{question}{ose.p2.c07.application.041}{application}%
+\osq{41}（全国统考真题，综合应用题，7分）某计算机系统中的磁盘有300个柱面，每个柱面有10个磁道，每个磁道有200个扇区，扇区大小为512B。文件系统的每个簇包含2个扇区。请回答下列问题。
+\par（1）磁盘的容量是多少？
+\par（2）假设磁头在85号柱面上，此时有4个磁盘访问请求，簇号分别为：$100\,260$、$60\,005$、$101\,660$、$110\,560$。若采用SSTF调度算法，则系统访问簇的先后次序是怎样的？

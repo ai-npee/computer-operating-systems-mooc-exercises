@@ -1,0 +1,16 @@
+\OSEPage{71}\fontsize{9.85bp}{14.4bp}\selectfont
+\noindent 专用一个处理机，因此可以完全避免进程或线程频繁切换，这加速了程序的运行。
+\end{answer}\begin{question}{ose.p1.c10.short.024}{short}\OSEQuestion{24}{在动态调度方式中，调度的主要责任是什么？在调度时应遵循哪些原则？}
+\end{question}\begin{answer}{ose.p1.c10.short.024}{short}\OSEAnswer 动态调度方式允许进程在执行期间动态地改变其线程的数目。这样，OS和应用程序能够共同地进行调度决策。OS负责把处理机分配给作业，而每个作业负责将分配到的处理机再分配给自己的某一部分可运行任务。在该方式中，OS的调度责任主要限于处理机的分配，并遵循空闲则分配、新作业绝对优先、保持等待、释放即分配等原则。
+\end{answer}\OSEChapter{11}{虚拟化和云计算}
+\begin{question}{ose.p1.c11.short.001}{short}\OSEQuestion{1}{何谓虚拟化？为什么要引入虚拟化？}
+\end{question}\begin{answer}{ose.p1.c11.short.001}{short}\OSEAnswer \OSEPoint{①}虚拟化是指把实体计算机的物理资源抽象成逻辑资源，基于这些逻辑资源构建与实体计算机架构类似、功能等价的逻辑计算机，这些逻辑计算机称为虚拟机（virtual machine，VM）。\OSEPoint{②}虚拟化的基本思想是分离软硬件以产生更好的系统性能。引入虚拟化的目的是在多用户之间共享资源并提高资源利用率和应用程序灵活度。
+\end{answer}\begin{question}{ose.p1.c11.short.002}{short}\OSEQuestion{2}{请简述虚拟化的发展过程。}
+\end{question}\begin{answer}{ose.p1.c11.short.002}{short}\OSEAnswer 该问题分步解答如下。\par
+（1）早期的VM/370。IBM公司开发的一个分时系统VM/370，其核心为虚拟机管理程序，又称为VMM（virtual machine monitor，虚拟机监视器），它在裸机上运行并且具备多道程序功能。该系统向上层提供若干个虚拟机，它们仅仅是裸机硬件的精确复制品。这个复制品包含内核态/用户态、I/O功能、中断及其他真实硬件所应具备的全部功能。\par
+（2）新时代虚拟机。20世纪90年代，为了解决在Intel 80x86 CPU上运行多个Windows XP的需求，VMware公司采用了一种新的虚拟化技术，并开发了可运行Windows XP的应用程序。该应用程序可以运行一个或多个Windows XP或其他用于Intel 80x86的客户机OS，而每个客户机OS都可运行自己的应用程序。原物理机上的Windows XP为主机OS，而VMware应用程序则为VMM。客户机OS安装在一个虚拟盘上，该盘实际只是主机OS文件系统中的一个大文件。\par
+（3）Java虚拟机。在SUN公司发明Java程序设计语言时，也同时发明了称为JVM（Java virtual machine）的虚拟机。引入JVM后，Java语言在不同平台上运行时不再需要重新编译。\par
+（4）虚拟化发展。在笔记本和台式计算机上，VMM允许用户安装多个OS来用于研究工作，或运行为客户机OS而编写的应用程序。为多个客户机OS编写应用程序的公司可以采用虚拟化技术，在单个物理服务器上运行多个OS，以便开发、测试和调试应用程序。在数据中心，虚拟化技术常常用于运行和管理计算环境。
+\end{answer}\begin{question}{ose.p1.c11.short.003}{short}\OSEQuestion{3}{实现虚拟化的主要技术有哪些？请简要说明。}
+\end{question}\begin{answer}{ose.p1.c11.short.003}{short}\OSEAnswer 根据实现原理的不同，虚拟化技术可分为全虚拟化和半虚拟化这两大类。此外，利用对虚拟化提供支持的硬件特性实现虚拟化的技术被统称为硬件辅助虚拟化，其在全虚拟化和半虚拟化方案中都有体现。下面分别介绍这3种技术。\par
+（1）全虚拟化，是一种利用纯软件实现的方法。VMM为虚拟机模拟出硬件环境，接收虚拟机的硬件请求，并将其转发到真正的硬件上。

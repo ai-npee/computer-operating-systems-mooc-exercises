@@ -1,0 +1,36 @@
+\OSEPage{168}\input{pages/cn6-layout}\osesixstart
+\par（3）第$100\,530$个簇在磁盘上的物理地址是多少？将簇号转换成磁盘物理地址的过程是由I/O系统的什么程序完成的？
+\end{question}%
+\begin{question}{ose.p2.c07.application.042}{application}%
+\osq{42}（名校考研真题，综合应用题，10分）针对某移动磁头磁盘系统，假定某时刻磁头正处于92号磁道上并朝磁道号减小的方向移动，请分别采用SSTF调度算法和电梯调度算法，给出满足有关请求服务的先后次序，并计算对应的平均寻道长度。磁盘请求次序如表2-7-2所示。
+\OSETable{2-7-2}{磁盘请求次序表}
+{\centering\begin{tabularx}{\linewidth}{*{5}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline\rowcolor{black!15}请求次序&进程号&访问磁道号&请求次序&进程号&访问磁道号\\\hline
+\osc{①}&202&88&\osc{⑥}&433&76\\\hline \osc{②}&101&97&\osc{⑦}&216&65\\\hline \osc{③}&500&102&\osc{⑧}&238&20\\\hline \osc{④}&311&150&\osc{⑨}&265&13\\\hline \osc{⑤}&526&93&\osc{⑩}&610&4\\\hline\end{tabularx}\par}
+\end{question}%
+\OSESection{7.3}{参考答案与解析}
+\OSESection{7.3.1}{选择题}
+\begin{answer}{ose.p2.c07.choice.001}{choice}%
+\osans{1}{B}
+\osexpl I/O软件从上到下可分为4个层次：用户层I/O软件、设备独立性软件、设备驱动程序以及中断处理程序。其中，设备独立性软件也就是系统调用的处理程序。因此正确处理流程为B选项。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.002}{choice}%
+\osans{2}{D}
+\osexpl 解决因通道不足而产生的瓶颈问题的最有效的方法是，增加设备到主机的通路，而不是增加通道。字节多路通道、数组多路通道和数组选择通道是根据信息交换方式的不同进行划分的通道类型。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.003}{choice}%
+\osans{3}{B}
+\osexpl 键盘是典型的通过中断I/O控制方式工作的外设，当用户输入信息时，计算机会响应中断并通过中断处理程序获得输入信息。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.004}{choice}%
+\osans{4}{C}
+\osexpl 设备驱动程序具有接收由I/O进程发来的I/O命令和参数，并将命令中的抽象要求转换为具体要求的功能。因此，将磁盘盘块号转换为磁盘的盘面、磁道和扇区号是设备驱动程序的工作之一。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.005}{choice}%
+\osans{5}{B}
+\osexpl 计算机执行程序的主要过程是：\osc{①}内存向CPU发出读取外设指令，CPU将系统总线控制权交给DMA控制器；\osc{②}初始化DMA控制器并启动磁盘，将数据从硬盘读入内存缓冲区；
+\par\osc{③}DMA给CPU发送中断请求，CPU从DMA控制器接管总线，执行“DMA结束”中断处理程序；\osc{④}CPU向内存发出读取数据命令，并对数据进行运算处理，同时和内存进行必要的数据交换；
+\par\osc{⑤}运行结束后，如果有外设存取操作，则CPU会将运算结果（数据）发送到硬盘。
+\end{answer}%
+\begin{answer}{ose.p2.c07.choice.006}{choice}%
+\osans{6}{A}
+\osexpl 在程序I/O方式（轮询可编程I/O方式）下，CPU要不断地测试I/O设备的状态。中

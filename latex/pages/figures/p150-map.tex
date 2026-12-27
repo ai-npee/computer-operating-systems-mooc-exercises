@@ -1,0 +1,31 @@
+\resizebox{.95\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,node distance=0pt,every node/.style={draw,rounded corners=1.2pt,align=left,inner sep=1.2mm,anchor=west,font=\small},line width=.35pt]
+\node (n0) at(0,27){虚拟存储器};
+\node (n1) at(29,4.5){概述};
+\node (n2) at(56,0){局部性原理：时间局部性、空间局部性};
+\node (n3) at(56,9){特征：多次性、对换性、虚拟性};
+\node (n4) at(29,49.5){请求分页};
+\node (n5) at(56,18){组成：页表机制、缺页中断机构、地址变换机构};
+\node (n6) at(56,45){页面置换算法};
+\node (n7) at(101,27){最佳页面置换算法};
+\node (n8) at(101,36){先进先出页面置换算法};
+\node (n9) at(101,45){最近最久未使用页面置换算法};
+\node (n10) at(101,54){最少使用页面置换算法};
+\node (n11) at(101,63){Clock页面置换算法};
+\node (n12) at(56,72){页面分配策略};
+\node (n13) at(101,72){预调页策略、请求调页策略};
+\node (n14) at(56,81){“抖动”与工作集};
+\draw[rounded corners=1mm](n1.east)--++(2.5mm,0) |- (n2.west);
+\draw[rounded corners=1mm](n1.east)--++(2.5mm,0) |- (n3.west);
+\draw[rounded corners=1mm](n6.east)--++(2.5mm,0) |- (n7.west);
+\draw[rounded corners=1mm](n6.east)--++(2.5mm,0) |- (n8.west);
+\draw[rounded corners=1mm](n6.east)--++(2.5mm,0) |- (n9.west);
+\draw[rounded corners=1mm](n6.east)--++(2.5mm,0) |- (n10.west);
+\draw[rounded corners=1mm](n6.east)--++(2.5mm,0) |- (n11.west);
+\draw[rounded corners=1mm](n12.east)--++(2.5mm,0) |- (n13.west);
+\draw[rounded corners=1mm](n4.east)--++(2.5mm,0) |- (n5.west);
+\draw[rounded corners=1mm](n4.east)--++(2.5mm,0) |- (n6.west);
+\draw[rounded corners=1mm](n4.east)--++(2.5mm,0) |- (n12.west);
+\draw[rounded corners=1mm](n4.east)--++(2.5mm,0) |- (n14.west);
+\draw[rounded corners=1mm](n0.east)--++(2.5mm,0) |- (n1.west);
+\draw[rounded corners=1mm](n0.east)--++(2.5mm,0) |- (n4.west);
+\end{tikzpicture}}

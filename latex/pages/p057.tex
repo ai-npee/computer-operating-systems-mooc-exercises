@@ -1,0 +1,11 @@
+\OSEPage{57}\fontsize{9.85bp}{14.2bp}\selectfont
+\input{pages/figures/p057-free-chain.tex}
+\par\noindent\begin{center}\OSEFreeChain{initial}\end{center}
+\OSEFigure{1-9-3}{盘块链接情况}
+\end{question}\begin{answer}{ose.p1.c09.short.007}{short}\OSEAnswer 本题分步解答如下。\par
+（1）进程A释放物理块181、135、192的过程为：\OSEPoint{①}目前栈中有99个物理块，当进程A释放181\#物理块时，栈中的块数为100；\OSEPoint{②}进程A继续释放135\#物理块，并将栈中的100个盘块号记录在135\#物理块中，然后将135\#记录在栈中；\OSEPoint{③}继续释放192\#物理块并将其放入栈中，此时S.free的值为2，即栈中的空闲块数为2。进程A释放3个物理块后盘块的链接情况如图1-9-4所示。
+\begin{center}\OSEFreeChain{release}\end{center}
+\OSEFigure{1-9-4}{进程A释放3个物理块后盘块的链接情况}
+（2）进程B申请4个物理块的过程为：\OSEPoint{①}首先申请栈中的192\#物理块；\OSEPoint{②}然后将135\#物理块中的内容（100个盘块号）复制到栈中，再将135\#物理块分配出去，此时S.free的值为100；\OSEPoint{③}依次分配栈中的181\#物理块和98\#物理块，此时S.free的值为98。进程B申请4个物理块后盘块的链接情况如图1-9-5所示。
+\begin{center}\OSEFreeChain{request}\end{center}
+\OSEFigure{1-9-5}{进程B申请4个物理块后盘块的链接情况}

@@ -1,0 +1,41 @@
+\OSEPage{208}\input{pages/cn6-layout}\osesixstart
+\noindent 性，修改和假冒会威胁到数据完整性，通过病毒耗尽计算机的资源则会威胁到系统可用性。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.006}{choice}%
+\osans{6}{A；D}\osexpl 最基本的加密算法有两种，分别是置换法和易位法，其他算法大多是基于这两种算法而形成的。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.007}{choice}%
+\osans{7}{C}\osexpl DES算法是一种对称加密算法。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.008}{choice}%
+\osans{8}{C}\osexpl 一般来讲，对称加密算法的加密密钥和解密密钥相同，计算量小，加密效率高，与公钥加密算法相比运算速度快，适合大批量数据的加密。对称加密算法的安全性依赖于密钥的秘密性，安全性不高，因此A、B正确。对称加密算法的密钥需求量比非对称加密算法的密钥需求量大，因此C错误。对称加密算法无法实现数字签名，而非对称加密算法则可以实现数字签名，因此D正确。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.009}{choice}%
+\osans{9}{C}\osexpl 数字签名可以保证接收者能够核实发送者对报文的签名，发送者事后不能抵赖对报文的签名，接收者不能伪造对报文的签名，接收者能够验证接收到的信息在传输过程中是否被他人修改过。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.010}{choice}%
+\osans{10}{C；B；A}\osexpl 在计算机系统和网络中，存在多种可以进行身份认证的技术，其中口令验证技术是根据用户已知的事来进行身份认证的，IC卡是根据用户的拥有物来进行身份认证的，指纹识别技术是根据用户特征来进行身份认证的。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.011}{choice}%
+\osans{11}{D}\osexpl 文件的保护方法主要有口令机制、数据加密技术、访问控制表。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.012}{choice}%
+\osans{12}{D}\osexpl 用户是否能对某个文件进行相应的访问，这将会受到访问控制表和访问权限表的共同限制。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.013}{choice}%
+\osans{13}{A；C；B}\osexpl 逻辑炸弹只有在程序员预先设定的某个条件被满足时才会开始攻击系统；陷阱门能使攻击者避开正常的身份验证过程而直接进入系统；特洛伊木马寄生于某个看上去合法的程序中，但其要通过用户主动下载并运行才会开始攻击系统。
+\end{answer}%
+\begin{answer}{ose.p2.c12.choice.014}{choice}%
+\osans{14}{C}\osexpl 一个沙盒通常是一块虚拟地址空间区域。
+\end{answer}%
+\OSESection{12.3.2}{填空题}
+\begin{answer}{ose.p2.c12.fill.015}{fill}%
+\osans{15}{加密速度快；密钥管理简单}\osexpl 对称加密算法的优点是加密速度快，而非对称加密算法的优点则是密钥管理简单。
+\end{answer}%
+\begin{answer}{ose.p2.c12.fill.016}{fill}%
+\osans{16}{64}\osexpl DES算法是一种对称加密算法，它的密钥长度为64位。
+\end{answer}%
+\begin{answer}{ose.p2.c12.fill.017}{fill}%
+\osans{17}{A的私用密钥；B的公开密钥；B的私用密钥；A的公开密钥}
+\osexpl 为了实现发送者A和接收者B之间的保密数字签名，发送者A对要发送的信息可先用A的私用密钥、再用B的公开密钥进行加密后再进行发送，而接收者在收到信息后，则可先用B的私用密钥、再用A的公开密钥进行数据解密。
+\end{answer}%

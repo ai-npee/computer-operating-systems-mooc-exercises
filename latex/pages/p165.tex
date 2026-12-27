@@ -1,0 +1,53 @@
+\OSEPage{165}\input{pages/cn6-layout}\osesixstart
+\osline{C.\ 110、170、180、195、12、35、45、68}
+\osline{D.\ 12、35、45、68、110、170、180、195}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.019}{choice}%
+\osq{19}设磁盘的转速为$3\,000\,\mathrm{r/min}$，盘面划分成了10个扇区，则读取一个扇区的时间为\osb。
+\osfour{20ms}{3ms}{2ms}{1ms}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.020}{choice}%
+\osq{20}（名校考研真题，单项选择题，2分）从设备的共享属性角度来讲，系统设备可划分为\osb。
+\osAB{A.\ 字符设备和块设备}{B.\ 独占设备和共享设备}
+\osAB{C.\ 逻辑设备和物理设备}{D.\ 高速设备、中速设备和低速设备}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.021}{choice}%
+\osq{21}（名校考研真题，多项选择题，2分）为支持I/O设备的即插即用，OS应当能够为新的I/O设备自动查找和安装相应的\osb。
+\osAB{A.\ 文件系统}{B.\ 设备驱动程序}
+\osAB{C.\ 引导程序}{D.\ 设备独立性软件模块}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.022}{choice}%
+\osq{22}（名校考研真题，单项选择题，2分）中断处理的正确流程应为\osb。\osc{①}转入对应中断处理子程序；\osc{②}保护被中断进程的CPU现场环境；\osc{③}恢复被中断进程的CPU现场环境；\osc{④}执行中断处理子程序。
+\osAB{A.\ \osc{①}$\to$\osc{②}$\to$\osc{③}$\to$\osc{④}}{B.\ \osc{②}$\to$\osc{①}$\to$\osc{③}$\to$\osc{④}}
+\osAB{C.\ \osc{②}$\to$\osc{①}$\to$\osc{④}$\to$\osc{③}}{D.\ \osc{①}$\to$\osc{④}$\to$\osc{②}$\to$\osc{③}}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.023}{choice}%
+\osq{23}（名校考研真题，多项选择题，3分）就I/O控制方式而言，\osb 支持内存和外设之间进行直接的数据传输。
+\osAB{A.\ 程序I/O控制方式}{B.\ 中断驱动I/O控制方式}
+\osAB{C.\ 直接存储器访问I/O控制方式}{D.\ 通道I/O控制方式}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.024}{choice}%
+\osq{24}（名校考研真题，多项选择题，3分）为了实现设备的独立性，须从如下几方面着手\osb。
+\osline{A.\ 引入并区分物理设备和逻辑设备这两个概念}
+\osline{B.\ 在应用程序中须使用逻辑设备名来请求和使用某类设备}
+\osline{C.\ 在应用程序中须使用物理设备名来请求和使用有关设备}
+\osline{D.\ OS应具备把逻辑设备名转化为物理设备名的功能}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.025}{choice}%
+\osq{25}（名校考研真题，多项选择题，2分）一般而言，设备驱动程序的功能应包括\osb。
+\osline{A.\ 检查用户I/O请求的合法性，了解设备工作状态、传递操作控制参数并设置工作方式}
+\osline{B.\ 接收来自设备无关性软件层的命令和参数，并将其转化为与设备相关的低级操作序列}
+\osline{C.\ 根据设备状态阻塞请求者进程或发出I/O命令启动设备}
+\osline{D.\ 及时响应和处理源自设备控制器的中断请求}
+\end{question}%
+\begin{question}{ose.p2.c07.choice.026}{choice}%
+\osq{26}（名校考研真题，多项选择题，2分）为了方便用户使用I/O设备（如磁盘），OS对磁盘操作中的数据位置进行描述时，对\osb 进行了适当的抽象以隐藏物理设备的实现细节。
+\osfour{盘面号}{磁道号}{文件路径名}{扇区号}
+\end{question}%
+\OSESection{7.2.2}{填空题}
+\begin{question}{ose.p2.c07.fill.027}{fill}%
+\osq{27}（名校考研真题，填空题，2分）计算机I/O控制方式主要有\osb、\osb、\osb 和通道I/O控制方式等4种。
+\end{question}%
+\begin{question}{ose.p2.c07.fill.028}{fill}%
+\osq{28}设备驱动程序与\osb 密切相关，如果计算机中连有3个同种类型的彩色终端和2个同种类型的黑白终端，则可以为它们提供\osb 个设备驱动程序。
+\end{question}%

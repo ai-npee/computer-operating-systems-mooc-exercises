@@ -1,0 +1,28 @@
+\OSEPage{216}\input{pages/cn6-layout}\osesixstart
+\par\noindent\colorbox{black!11}{\begin{minipage}{.97\linewidth}\small\ttfamily
+\qquad 进餐 ;\par\qquad V(chopsticks[i]) ;\par\qquad V(chopsticks[(i+1) MOD n]) ;\par\qquad V(bowl) ;\par\quad\}\par\}\end{minipage}}
+\end{answer}%
+\begin{answer}{ose.p3.e2.application.012}{application}%
+\osq{12}（7分）\textbf{【答案解析】}
+\par（1）磁盘容量$=\left(\dfrac{300\times10\times200\times512}{1\,024}\right)\mathrm{KB}=3\times10^5\mathrm{KB}$。
+\par（2）每个柱面有$10\times200$个扇区，每个簇有2个扇区，因此每个柱面有$1\,000$个簇。
+\[
+\begin{aligned}
+\text{簇号 }100\,260\text{ 对应的柱面号}&=\left\lfloor\dfrac{100\,260}{1\,000}\right\rfloor=100;\\
+\text{簇号 }60\,005\text{ 对应的柱面号}&=\left\lfloor\dfrac{60\,005}{1\,000}\right\rfloor=60;\\
+\text{簇号 }101\,660\text{ 对应的柱面号}&=\left\lfloor\dfrac{101\,660}{1\,000}\right\rfloor=101;\\
+\text{簇号 }110\,560\text{ 对应的柱面号}&=\left\lfloor\dfrac{110\,560}{1\,000}\right\rfloor=110.
+\end{aligned}
+\]
+根据SSTF调度算法的思想，从85号柱面开始访问的簇号顺序为$100\,260$、$101\,660$、$110\,560$、$60\,005$。
+\par（3）第$100\,530$号簇在磁盘上的物理地址由其所在的柱面号、磁头号、扇区号构成。
+\[
+\begin{aligned}
+\text{柱面号}&=\left\lfloor\dfrac{100\,530}{10\times\frac{200}2}\right\rfloor=100,\\
+100\,530\bmod\left(10\times\dfrac{200}2\right)&=530,\qquad
+\text{磁头号}=\left\lfloor\dfrac{530}{\frac{200}2}\right\rfloor=5,\\
+\text{扇区号}&=(530\times2)\bmod200=60.
+\end{aligned}
+\]
+将簇号转换成磁盘物理地址的过程由磁盘驱动程序完成。
+\end{answer}%

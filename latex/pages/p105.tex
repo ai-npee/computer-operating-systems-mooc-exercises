@@ -1,0 +1,29 @@
+\OSEPage{105}\OSERDense
+\begin{answer}{ose.p2.c02.application.039}{application}%
+\OSERA{\OSEPairNumber{a}{2}{39}{100}}{}
+\OSERR{（1）是。若系统中未运行进程，则系统会选择一个就绪进程运行。只有当就绪队列中无进程时，CPU才可能处于空闲状态。}
+\OSERR{（2）不一定。因为系统中的所有进程都可能处于等待状态，或死锁状态，或因为等待的事件未发生而进入循环等待状态。}
+\OSERR{（3）不一定。因为高优先级的进程有可能正处在等待队列中，进程调度会从就绪队列中选择一个进程占用CPU，这个被选中的进程可能优先级较低。}
+\end{answer}%
+\begin{answer}{ose.p2.c02.application.040}{application}%
+\OSERA{\OSEPairNumber{a}{2}{40}{100}}{根据题意，首先由\OSEToPage{100}{图2-2-3}进行分析，\OSEPoint{②}表示进程由运行状态到就绪队列的末尾，由\OSEPoint{①}可以看出进程在就绪队列中是按照FCFS原则依次获得CPU运行的，由此可知该系统采用的是RR调度算法。由\OSEPoint{③}、\OSEPoint{④}可知，进程被阻塞时可以进入不同的阻塞队列，等待打印机输出结果和等待磁盘读文件。因此，它是一个面向多阻塞队列而采用RR调度算法的调度系统。}
+\OSERR{（1）根据题意可知，该系统应采用RR调度算法。}
+\OSERR{（2）状态变化的可能原因如\OSEToPage{105}{表2-2-3}所示。}
+\OSETable{2-2-3}{状态变化的可能原因}
+\par{\centering\footnotesize\begin{tabularx}{.98\linewidth}{>{\centering\arraybackslash}p{.23\linewidth}|X}\hline\rowcolor{black!13}状态变化编号&\centering\arraybackslash 可能原因\\\hline
+\OSEPoint{①}&进程被调度，获得CPU，进入运行状态\\\hline
+\OSEPoint{②}&进程读文件，因I/O操作而进入阻塞状态\\\hline
+\OSEPoint{③}&进程打印输出结果，因打印机未结束而阻塞\\\hline
+\OSEPoint{④}&打印机打印结束，进程重新回归就绪状态，并排到就绪队列尾部\\\hline
+\OSEPoint{⑤}&进程所需数据已从磁盘进入内存，进程回归就绪状态\\\hline
+\OSEPoint{⑥}&运行的进程因为时间片用完而让出CPU，并排到就绪队列尾部\\\hline
+\end{tabularx}\par}
+\end{answer}%
+\OSEChapter{3}{处理机调度与死锁}
+本章主要介绍OS中处理机调度与死锁的基本概念，具体包括处理机调度的层次和调度算法的目标，实时调度，死锁的定义、必要条件和处理方法等内容。\par
+\noindent\textbf{本章学习目标如下。}
+\OSERR{（1）了解OS的三级调度类型，了解调度的基本准则。}
+\OSERR{（2）熟练掌握调度算法。}
+\OSERR{（3）理解死锁的概念，了解死锁的预防方法，熟练掌握死锁的避免算法，了解死锁检测与解除的实现方法。}
+\OSESection{3.1}{知识导图}
+根据本章重要知识点而总结的知识导图如\OSEToPage{106}{图2-3-1}所示。\par\hfill{\small 第3章复习指导}

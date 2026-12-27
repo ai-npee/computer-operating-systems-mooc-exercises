@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=11mm,y=8mm,font=\fontsize{7.5bp}{9bp}\selectfont,>=latex,b/.style={draw,align=left,text width=52mm,inner sep=2pt}]
+\draw[dashed](0,.2)rectangle(10,-12.32);\foreach \y in {-3.65,-5.5,-7.9}{\draw[dashed](0,\y)--(10,\y);}
+\foreach \y/\s in {-.28/虚拟机在主机A上正常运行,-4.03/由于复制而引入的开销,-5.91/{停机时间（虚拟机停止服务）},-8.3/虚拟机在主机B上正常运行}{\node[anchor=west] at(.03,\y){\s};}
+\node[b](s0) at(7.22,-.99){步骤0：预迁移\\主机A上激活虚拟机\\备选物理主机可能被预选为迁移目标\\块设备被镜像，空闲资源被保留};
+\node[b](s1) at(7.22,-2.96){步骤1：预定\\在目的主机上初始化一个容器};
+\node[b,text width=41mm](s2) at(7.71,-4.6){步骤2：迭代预复制\\使得影子页表模式可以在接下来的循环中迭代复制脏页};
+\node[b](s3) at(7.22,-6.7){步骤3：挂起并复制\\在主机A上挂起虚拟机\\发起ARP以将网络重定向到主机B\\将虚拟机的所有其余状态同步至主机B};
+\node[b](s4) at(7.22,-8.93){步骤4：提交\\释放主机A上的虚拟机状态};
+\node[b](s5) at(7.22,-11.08){步骤5：重新激活\\在主机B上激活虚拟机\\连接本地设备\\恢复正常操作};
+\draw[->](s0)--(s1);\draw[->](s1.south)--(s1.south |- s2.north);
+\draw[->](s2.south)--(s2.south |- s3.north);\draw[->]([xshift=4mm]s1.south west)--([xshift=4mm]s3.north west);
+\draw[->](s3)--(s4);\draw[->](s4)--(s5);\end{tikzpicture}

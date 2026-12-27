@@ -1,0 +1,19 @@
+\OSEPage{32}
+\fontsize{9.75bp}{14.25bp}\selectfont
+\noindent 解目前系统中内存不足的这一情况。部分对换是将进程的一部分（页、段）换入/换出，主要用于实现虚拟存储器。
+\end{answer}\begin{question}{ose.p1.c05.short.009}{short}\OSEQuestion{9}{在对换技术中，对文件区管理的目标和对对换空间管理的目标有何不同？}
+\end{question}\begin{answer}{ose.p1.c05.short.009}{short}\OSEAnswer 对文件区管理和对对换空间管理的目标分别为：\OSEPoint{①}对文件区管理的主要目标是提高文件存储空间的利用率，然后才是提高对文件的访问速度，因此，对文件区管理采取的是离散分配方式；\OSEPoint{②}对对换空间管理的主要目标是提高进程换入/换出的速度，然后才是提高文件存储空间的利用率，因此，对对换空间管理采取的是连续分配方式，较少考虑外存中的碎片问题。
+\end{answer}\begin{question}{ose.p1.c05.short.010}{short}\OSEQuestion{10}{为什么说分段系统较分页系统更易实现信息共享与保护？}
+\end{question}\begin{answer}{ose.p1.c05.short.010}{short}\OSEAnswer \OSEPoint{①}对于分页系统，每个页面是分散存储的，为了实现信息共享与保护，页面之间需要一一对应起来，为此需要建立大量的页表项。\OSEPoint{②}对于分段系统，每个段都从0开始编址，并采用一段连续的地址空间，这样在实现信息共享与保护时，只须为所要共享与保护的程序设置一个段表项，将其中的起始地址与内存一一对应起来即可。
+\end{answer}\begin{question}{ose.p1.c05.short.011}{short}\OSEQuestion{11}{提高内存利用率的途径主要有哪些？}
+\end{question}\begin{answer}{ose.p1.c05.short.011}{short}\OSEAnswer 内存利用率不高，主要表现为4种形式：\OSEPoint{①}内存中存在大量的、分散的、难以利用的碎片；\OSEPoint{②}暂时或长期不能运行的程序和数据占据了大量的存储空间；\OSEPoint{③}当作业较大时，内存中只能装入少量作业，当它们被阻塞时，将使CPU空闲，从而降低了内存的利用率；\OSEPoint{④}内存中存在着重复的复制。\par
+针对上述问题，可采用下述方法提高内存的利用率：\OSEPoint{①}将连续分配方式改为离散分配方式，以减少内存中的碎片；\OSEPoint{②}增加对换机制，将暂时不能运行的进程或暂时不需要的程序和数据换出至外存，以腾出内存来装入可运行的进程；\OSEPoint{③}引入动态链接机制，当运行中的程序需要调用某段程序时，才将该段程序由外存装入内存；\OSEPoint{④}引入虚拟存储器机制，使更多的作业能装入内存，提高了CPU的利用率，也可避免装入本次运行中不会用到的那部分程序和数据；\OSEPoint{⑤}引入存储器共享机制，允许一个正文段或数据段被若干个进程共享，以减少内存中重复的复制。
+\end{answer}\OSESection{5.2}{计算题参考答案}
+\begin{question}{ose.p1.c05.calculation.012}{calculation}\OSEQuestion{12}{（考研真题）假设一个分页存储系统具有快表，多数活动页表项都可以存在于其中。若页表放在内存中，内存访问时间是1ns，快表的命中率是85\%，快表的访问时间为0.1ns，则有效存取时间为多少？}
+\end{question}\begin{answer}{ose.p1.c05.calculation.012}{calculation}\OSEAnswer 当快表的命中率为85\%时，执行一次访问内存操作（有效存取）需要的时间为
+\[T=0.1\times85\%+1\times(1-85\%)+1=1.235\,\mathrm{ns}\text{。}\]
+\end{answer}\begin{question}{ose.p1.c05.calculation.013}{calculation}\OSEQuestion{13}{对一个将页表存放在内存中的分页系统：\par
+（1）如果访问内存需要$0.2\,\mu\mathrm s$，则有效访问时间为多少？\par
+（2）如果加一快表，且假定在快表中找到页表项的概率高达90\%，则有效访问时间又是多少（假定查快表须花费的时间为0）？}
+\end{question}\begin{answer}{ose.p1.c05.calculation.013}{calculation}\OSEAnswer （1）有效访问时间为$2\times0.2=0.4\,\mu\mathrm s$。\par
+（2）有效访问时间为$90\%\times0.2+(1-90\%)\times2\times0.2=0.22\,\mu\mathrm s$。

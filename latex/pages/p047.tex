@@ -1,0 +1,19 @@
+\OSEPage{47}\fontsize{9.65bp}{14.05bp}\selectfont
+\end{answer}\begin{question}{ose.p1.c07.calculation.016}{calculation}\OSEQuestion{16}{某磁盘有40个柱面，查找移过每个柱面需要5\,ms，若文件信息块凌乱存放，则相邻逻辑块平均间隔9个柱面。文件信息块经优化分布后，相邻逻辑块平均间隔2个柱面。假设磁盘时延为100\,ms，传输速度为20\,ms/块，请问在信息块非优化存放和优化存放两种情况下，传输100块文件信息各需多长时间？}
+\end{question}\begin{answer}{ose.p1.c07.calculation.016}{calculation}\OSEAnswer 在两种情况下传输100块文件信息所需时间分析如下。\par
+（1）非优化存放。读1块数据需要时间：$9\times5+100+20=165\,\mathrm{ms}$，则传输100块文件信息需要时间16\,500\,ms。\par
+（2）优化存放。读1块数据需要时间：$2\times5+100+20=130\,\mathrm{ms}$，则传输100块文件信息要时间13\,000\,ms。
+\end{answer}\begin{question}{ose.p1.c07.calculation.017}{calculation}\OSEQuestion{17}{（考研真题）假设有11个进程先后提出磁盘I/O请求，当前磁头正在110号磁道处，并预向磁道序号增加的方向移动。请求队列的顺序为30、145、120、78、82、140、20、42、165、65，分别用FCFS调度算法和SCAN调度算法完成上述请求，写出磁道访问顺序和每次磁头移动的距离，并计算平均移动磁道数。}
+\end{question}\begin{answer}{ose.p1.c07.calculation.017}{calculation}\OSEAnswer 本题分步解答如下。\par
+（1）FCFS调度算法：访问顺序为30、145、120、78、82、140、20、42、165、55、65；移动距离为80、115、25、42、4、58、120、22、123、110、10；平均移动磁道数为
+\[\dfrac{80+115+25+42+4+58+120+22+123+110+10}{11}=64.45.\]
+（2）SCAN调度算法：访问顺序为120、140、145、165、82、78、65、55、42、30、20；移动距离为10、20、5、20、83、4、13、10、13、12、10；平均移动磁道数为
+\[\dfrac{10+20+5+20+83+4+13+10+13+10+10}{11}=18.18.\]
+\end{answer}\begin{question}{ose.p1.c07.calculation.018}{calculation}\OSEQuestion{18}{（考研真题）磁盘请求服务队列中要访问的磁道分别为38、6、37、100、14、124、65、67，磁头上次访问了20磁道，当前处于30磁道上，试采用FCFS、SSTF（shortest seek time first，最短寻道时间优先）和SCAN调度算法，分别计算磁头移动的磁道数。}
+\end{question}\begin{answer}{ose.p1.c07.calculation.018}{calculation}\OSEAnswer 本题分步解答如下。\par
+（1）FCFS调度算法：磁头移动顺序为30、38、6、37、100、14、124、65、67；移动磁道数为$8+32+31+63+86+10+59+2=391$。\par
+（2）SSTF调度算法：磁头移动顺序为30、37、38、14、6、65、67、100、124；移动磁道数为$7+1+24+8+59+2+33+24=158$。\par
+（3）SCAN调度算法：磁头移动顺序为30、37、38、65、67、100、124、14、6；移动磁道数为$7+1+27+2+33+24+110+8=212$。
+\end{answer}\OSESection{7.3}{综合应用题参考答案}
+\begin{question}{ose.p1.c07.application.019}{application}\OSEQuestion{19}{（考研真题）目前PC（personal computer，个人计算机）上使用的外部存储设备的速度都相当快，例如刻录一张DVD（单面单层DVD的容量通常大约为4.7\,GB）需要几分钟到十几分钟时间。与DVD相比，硬盘的速度更快。请问：这样的高速设备采用的大概是什么样的I/O控制方式？请说出你的推断理由。}
+\end{question}\begin{answer}{ose.p1.c07.application.019}{application}\OSEAnswer 程序I/O方式会使CPU陷入忙等状态，这会极大地浪费CPU的计算资源，因此程序I/O方式的效率比较低，在现代的OS中已经十分少见了。中断I/O方式对于高速设备而言，

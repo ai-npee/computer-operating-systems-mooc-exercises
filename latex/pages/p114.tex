@@ -1,0 +1,27 @@
+\OSEPage{114}\OSERDense
+\noindent 较快速的响应能使用户与计算机快速交互，改善了人机环境，满足了用户需求。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{5}{107}}{D}\OSERAnalysis FCFS调度算法对短作业不利，若当前系统中有先到达的长作业，则后到达的短作业要一直等待，直到所有先到达的长作业执行完毕后才能执行；时间片RR调度算法是一种公平的处理机分配方式，对长、短作业都有利；实时调度算法是根据进程的紧迫程度，为其设定执行的优先级，与作业的长短无关；高响应比优先调度算法综合考虑了进程的等待时间与执行时间，对长、短作业均有利。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{6}{107}}{B}\OSERAnalysis 进程切换次数越多，开销越大。当前进程的时间片用完后，其会由执行状态变为就绪状态。时钟中断是系统中特定的周期性时钟节拍，OS通过它来确定时间间隔，实现时间调节。现代OS为了保证性能最优，通常根据响应时间、系统开销、进程数量、进程运行时间、进程切换开销等因素来确定时间片大小。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{7}{108}}{B}\OSERAnalysis 平均周转时间$=\dfrac{\text{所有进程周转时间之和}}{\text{进程数量}}$。在这4种进程调度算法中，SJF调度算法具有最短的平均周转时间。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{8}{108}}{D}\OSERAnalysis 在优先级调度算法中，优先级分为静态优先级和动态优先级。静态优先级是在创建进程时确定的，在进程的整个运行期间保持不变。动态优先级会随进程的推进或等待时间的增加而改变，以便获得更好的调度性能。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{9}{108}}{A}\OSERAnalysis A中进程的时间片用完，可降低其优先级，让其他进程被调度而进入执行状态。B中进程刚完成I/O操作，进入就绪队列等待被调度；为了让其尽快处理I/O结果，应提高其优先级。C中进程长期处于就绪队列，为了不至于产生饥饿现象，也应适当提高进程优先级。D中进程的优先级不应在此时降低，而应在时间片用完后再降低。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{10}{108}}{B}\OSERAnalysis 对于优先级调度算法，一般来说，I/O型作业的优先级高于计算型作业的优先级，这是由于I/O操作没有办法长时间地保存所要输入/输出的数据，因此要及时完成。另外考虑到系统的资源利用率，因此要使I/O繁忙型作业具有更高的优先级。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{11}{108}}{D}\OSERAnalysis 由优先级可知，进程的执行顺序为$\mathrm P_2\to P_3\to P_1$。$\mathrm P_2$的周转时间为$1+15+24=40\,\mu\mathrm s$。$\mathrm P_3$的周转时间为$18+1+24+1+36=80\,\mu\mathrm s$。$\mathrm P_1$的周转时间为$30+1+24+1+36+1+12=105\,\mu\mathrm s$。因此，平均周转时间为$\dfrac{40+80+105}{3}=\dfrac{225}{3}=75\,\mu\mathrm s$。
+\end{answer}%
+\begin{answer}{ose.p2.c03.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{3}{12}{108}}{C}\OSERAnalysis 进程$\mathrm P_1$、$\mathrm P_2$依次创建后进入队列$\mathrm Q_1$，根据RR调度算法的规则，$\mathrm P_1$、$\mathrm P_2$将依次被分配10\,ms的CPU时间，分别执行完一个时间片后都会转入队列$\mathrm Q_2$；就绪队列$\mathrm Q_2$采用短进程优先调度算法，此时$\mathrm P_1$还需要20\,ms的CPU时间，$\mathrm P_2$还需要10\,ms的CPU时间，因此$\mathrm P_2$会被优先调度执行，10\,ms后$\mathrm P_2$执行完成，$\mathrm P_1$再调度执行，$\mathrm P_1$执行20\,ms后完成。进程运行时间关系如图2-3-2所示。
+\OSERR{进程$\mathrm P_1$、$\mathrm P_2$的等待时间分别为图中的虚横线部分。}\[\text{平均等待时间}=\dfrac{\mathrm P_1\text{等待时间}+\mathrm P_2\text{等待时间}}2=\dfrac{20+10}{2}=15\,\mathrm{ms}.\]

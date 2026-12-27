@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=10mm,y=6.5mm,font=\fontsize{7.5bp}{8bp}\selectfont]
+\foreach \x in {1,...,7}{\draw[dashed](\x,0)--(\x,3.1);}
+\foreach \y in {.35,1.38,2.51}{\draw[fill=black!17](0,\y)rectangle(7,\y+.55);}
+\foreach \x/\y in {4.56/2.51,6.38/2.51,4.56/1.38,1.84/.35,3.62/.35,5.82/.35}{\draw(\x,\y)--(\x,\y+.55);}
+\foreach \x/\y/\n in {1.75/2.8/1,5.48/2.8/2,1.75/1.67/2,5.76/1.67/1,.86/.63/3,2.72/.63/4,4.7/.63/5}{\node at(\x,\y){$\mathrm T_{\n}$};}
+\draw(0,3.06)--(0,0)--(7,0);\foreach \x in {0,...,7}{\node[below]at(\x,0){\x};}
+\foreach \y/\n in {2.8/1,1.67/2,.63/3}{\node[left]at(-.12,\y){$\mathrm P_{\n}$};}
+\node[rotate=90]at(-.74,1.65){处理机};\node at(3.85,-.76){$t$};\end{tikzpicture}

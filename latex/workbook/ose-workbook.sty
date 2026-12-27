@@ -1,0 +1,17 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ose-workbook}[2026/12/27 OS workbook rendering adapter]
+\input{pages/figures/ose-part2-layout}
+\input{pages/cn6-layout}
+\input{pages/cn6-exam}
+\renewcommand{\OSERQ}[2]{\noindent#2\par}
+\renewcommand{\OSEQuestion}[2]{\noindent#2\par}
+\renewcommand{\osq}[1]{\ignorespaces}
+\renewcommand{\OSEPairNumber}[4]{#3}
+% The two halves of a printed multi-page choice (e.g. 163--164) use
+% different source macros; use one indent in workbook mode only.
+\newcommand{\OSEWBOption}[1]{\par\noindent\hspace*{2em}#1\par}
+\renewcommand{\OSERR}[1]{\OSEWBOption{#1}}
+\renewcommand{\osline}[1]{\OSEWBOption{#1}}
+\let\WBOrigFig\OSEFigure \let\WBOrigTable\OSETable
+\renewcommand{\OSEFigure}[2]{\hypertarget{ose.wb.f.#1}{}\WBOrigFig{#1}{#2}}
+\renewcommand{\OSETable}[2]{\hypertarget{ose.wb.t.#1}{}\WBOrigTable{#1}{#2}}

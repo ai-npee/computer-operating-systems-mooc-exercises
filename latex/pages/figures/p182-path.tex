@@ -1,0 +1,13 @@
+{\centering\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=-1cm,font=\fontsize{8bp}{9.3bp}\selectfont]
+\newcommand{\oseDirBox}[5]{\node[align=center,anchor=south] at(#1,-.02){#2};\draw (#1-.75,0) rectangle (#1+.75,3.6);\draw(#1-.30,0)--(#1-.30,3.6);
+\foreach[count=\i from 0] \ino/\nam in {#3}{\pgfmathsetmacro{\h}{.45*\i}\ifnum\i>0\draw (#1-.75,\h)--(#1+.75,\h);\fi\node at(#1-.53,\h+.225){\ino};\node at(#1+.225,\h+.225){\nam};}
+\node[align=center,anchor=north]at(#1,3.64){#4\\#5};}
+\oseDirBox{0}{根目录}{1/.,1/..,4/bin,7/dev,14/lib,9/etc,6/usr,8/tmp}{从根目录查/usr}{得到i节点6}
+\oseDirBox{3.95}{块132存放\\目录/usr}{6/.,1/..,19/dick,30/erik,51/jim,26/ast,45/bal,71/xu}{查/usr/ast}{得到i节点26}
+\oseDirBox{7.8}{块406存放\\目录/usr/ast}{26/.,6/..,64/grants,92/books,60/mbox,81/minix,17/src,24/girs}{查/usr/ast/mbox}{得到i节点60}
+\newcommand{\osePathInode}[4]{\node[anchor=south] at(#1,-.02){i节点#2};\draw(#1-.53,0)rectangle(#1+.53,2.07);\draw(#1-.53,1.28)--(#1+.53,1.28);\draw(#1-.53,1.66)--(#1+.53,1.66);\node at(#1,.65){$\vdots$};\node at(#1,1.47){#3};\ifnum#2=6\node at(#1,1.82){$\vdots$};\fi\node[anchor=north,align=center,inner xsep=0pt]at(#1,2.10){i节点#2指出\\#4};}
+\osePathInode{1.98}{6}{132}{/usr在块132中}
+\osePathInode{5.88}{26}{406}{/usr/ast在\\406块中}
+\node[anchor=south] at(9.77,-.02){i节点60};\draw(9.21,0)rectangle(10.33,2.54);\foreach \y/\lab in {.32/{$\vdots$},.81/135,1.17/147,1.53/126,1.89/138,2.30/{$\vdots$}}{\node at(9.77,\y){\lab};}\foreach \y in {.64,1.00,1.36,1.72,2.08}{\draw(9.21,\y)--(10.33,\y);}
+\node[anchor=north,align=center]at(9.77,2.56){i节点60指出\\/usr/ast/mbox\\所占块};
+\end{tikzpicture}}\par}

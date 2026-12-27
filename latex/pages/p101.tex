@@ -1,0 +1,34 @@
+\OSEPage{101}\OSERDense
+\begin{answer}{ose.p2.c02.choice.004}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{4}{97}}{B}\OSERAnalysis 分时系统允许多个用户同时通过自己的终端以交互方式使用一台计算机，共享系统资源。分时系统通常将CPU的工作时间划分成若干个时间片，轮流为就绪队列中的进程服务。当某个进程获得时间片而进入执行状态时，就绪队列中的其他进程就会处于就绪状态，等待时间片的到来。因此在一般情况下，分时系统中处于就绪状态的进程最多。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.005}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{5}{97}}{D}\OSERAnalysis 在单处理机系统中，任何时刻最多只能有一个进程获得CPU而处于运行状态，但可以有多个进程处于就绪状态；一个进程不可以同时处于就绪状态和等待状态。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.006}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{6}{97}}{C}\OSERAnalysis 已经获得除CPU以外的运行所需所有资源的进程处于就绪状态，其获得CPU后即会进入执行状态。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.007}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{7}{97}}{B}\OSERAnalysis 进程等待协作进程的一个消息时，该进程处于阻塞状态；当进程等待的协作进程的消息到来时，该进程从阻塞状态转换为就绪状态。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.008}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{8}{97}}{A}\OSERAnalysis 进程等待读磁盘操作完成后便会从阻塞状态转换为就绪状态。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.009}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{9}{97}}{D}\OSERAnalysis A、B、C都会因为进程请求资源而进入阻塞状态；进程被高优先级进程抢占，即被剥夺了处理机资源而进入就绪状态，其一旦重新获得处理机资源便会继续执行。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.010}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{10}{97}}{C}\OSERAnalysis Ⅰ和Ⅱ中的进程都属于正在申请资源的进程，容易发生阻塞，而Ⅲ则只会让进程进入就绪队列，当高优先级进程退出CPU后，进程P仍可获得CPU。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.011}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{11}{97}}{C}\OSERAnalysis 进程的3种基本状态之间的转换如\OSEToPage{101}{图2-2-4}所示。
+\begin{center}\input{pages/figures/p101-states}\end{center}
+\OSEFigure{2-2-4}{进程状态转换图}
+由\OSEToPage{101}{图2-2-4}可知，“就绪$\to$等待”是不可能发生的。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.012}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{12}{97}}{B}\OSERAnalysis 当系统中的工作负担比较重时，为了满足执行紧迫任务的需求，OS会将暂时不紧迫的正在运行的进程挂起，使其处于静止就绪状态。
+\end{answer}%
+\begin{answer}{ose.p2.c02.choice.013}{choice}%
+\OSERA{\OSEPairNumber{a}{2}{13}{97}}{C}\OSERAnalysis \OSEPoint{①}用户登录成功后，系统要为此创建一个用户管理进程，包括管理用户桌面、环境等。所有用户进程都会在该进程下被创建和管理。\OSEPoint{②}设备分配是通过在系统中设置相应的数据结构实现的，不需要创建进程。\OSEPoint{③}启动程序执行是会导致进程被创建的。
+\end{answer}%

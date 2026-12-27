@@ -1,0 +1,51 @@
+\OSEPage{176}\input{pages/cn6-layout}\osesixstart
+\begin{question}{ose.p2.c08.choice.013}{choice}%
+\osq{13}（名校考研真题，单项选择题，2分）采用多级目录结构后，不同用户文件的文件名\osb。
+\osfour{应该相同}{应该不同}{相同或不同均可}{不受系统约束}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.014}{choice}%
+\osq{14}（名校考研真题，单项选择题，1分）如果允许不同用户的文件具有相同的文件名，则通常采用\osb 来保证按名存取的安全性。
+\osfour{一级目录结构}{重名解析}{多级目录结构}{A和C都对}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.015}{choice}%
+\osq{15}（全国统考真题，单项选择题，2分）用户在删除某文件的过程中，OS不可能执行的操作是\osb。
+\osAB{A.\ 删除此文件所在的目录}{B.\ 删除与此文件相关联的目录项}
+\osAB{C.\ 删除与此文件相对应的控制块}{D.\ 释放与此文件相关联的内存级缓冲区}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.016}{choice}%
+\osq{16}（全国统考真题，单项选择题，2分）若文件f1的硬链接为f2，两个进程分别打开f1和f2，获得对应的文件描述符为fd1和fd2，则下列叙述中，正确的是\osb。
+\osline{Ⅰ.\ f1和f2的读/写指针的位置保持相同}
+\osline{Ⅱ.\ f1和f2共享同一个内存索引节点}
+\osline{Ⅲ.\ fd1和fd2分别指向各自用户所打开文件表中的一项}
+\osfour{仅Ⅲ}{仅Ⅱ、Ⅲ}{仅Ⅰ、Ⅱ}{Ⅰ、Ⅱ、Ⅲ}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.017}{choice}%
+\osq{17}（名校考研真题，单项选择题，3分）就文件的共享方式来说，\osb 会在文件主删除其共享文件后留下悬空指针。
+\osline{A.\ 连访法\qquad B.\ 基于索引节点的共享方式\qquad C.\ 绕弯路法}
+\osline{D.\ 基于文件目录法\quad E.\ 基于符号链接的文件共享方式}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.018}{choice}%
+\osq{18}（名校考研真题，单项选择题，3分）利用\osb 实现文件共享时，只有文件主才拥有其索引节点的指针，而共享同一文件的其他用户仅拥有对应文件的路径名，故而不会造成文件主删除共享文件后遗留悬空指针的问题。
+\osfour{PCB}{共享存储器}{索引节点}{符号链接}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.019}{choice}%
+\osq{19}（全国统考真题，单项选择题，2分）若多个进程共享同一个文件F，则下列叙述中正确的是\osb。
+\osline{A.\ 各进程只能用“读”方式打开文件F}
+\osline{B.\ 在系统打开的文件表中仅有一个表项包含F的属性}
+\osline{C.\ 各进程的用户打开的文件表中关于F的表项内容相同}
+\osline{D.\ 进程关闭F时系统会删除F在系统打开文件表中的表项}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.020}{choice}%
+\osq{20}（名校考研真题，单项选择题，2分）关于文件共享方式，不论是基于索引节点的共享方式还是基于符号链接的共享方式，均存在\osb。
+\osline{A.\ 文件多次遍历时多次遍历共享文件的问题}
+\osline{B.\ 文件主删除共享文件后留下悬空指针的问题}
+\osline{C.\ 非文件主的其他用户访问共享文件时访问时间开销额外加大的问题}
+\osline{D.\ 为每个文件共享用户额外配置索引节点导致空间开销加大的问题}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.021}{choice}%
+\osq{21}在Linux系统中，设文件F1的当前链接计数为1，先建立F1的符号链接文件F2，再建立F1的硬链接文件F3，则此时文件F1、F2、F3的链接计数值分别是\osb。
+\osfour{1、1、1}{2、1、2}{2、2、2}{3、1、2}
+\end{question}%
+\begin{question}{ose.p2.c08.choice.022}{choice}%
+\osq{22}（名校考研真题，单项选择题，2分）对一个文件的访问，常由\osb 来共同限制。
+\osAB{A.\ 用户访问权限和文件属性}{B.\ 用户访问权限和用户优先级}

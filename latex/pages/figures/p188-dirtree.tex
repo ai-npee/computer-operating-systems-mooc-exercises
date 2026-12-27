@@ -1,0 +1,6 @@
+{\centering\begin{tikzpicture}[x=.66cm,y=-.58cm,font=\small]
+\newcommand{\osfolder}[3]{\begin{scope}[shift={(#1,#2)}]\draw[fill=black!16](0,0)--(.22,.05)--(.3,.15)--(.80,.35)--(.80,.60)--(.06,.30)--cycle;\draw[fill=black!7](-.12,.09)--(.59,.36)--(.80,.60)--(.06,.32)--cycle;\node[anchor=west]at(.84,.36){#3};\end{scope}}
+\newcommand{\osfile}[3]{\begin{scope}[shift={(#1,#2)}]\draw[fill=white](0,0)--(.38,.15)--(.43,.24)--(.43,.63)--(0,.45)--cycle;\foreach \y in {.16,.25,.34}{\draw(.08,\y)--(.34,\y+.10);}\node[anchor=west]at(.46,.32){#3};\end{scope}}
+\draw(.28,.36)|-(1.37,.95);\draw(1.64,1.23)--(1.64,2.68)--(2.87,2.68);\draw(1.64,1.85)--(2.88,1.85);
+\osfolder{0}{0}{dir}\osfolder{1.38}{.85}{dir1}\osfile{2.88}{1.61}{file1}\osfile{2.88}{2.46}{file2}
+\end{tikzpicture}\par}

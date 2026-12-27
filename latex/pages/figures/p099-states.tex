@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\small]
+\node[ellipse,draw,minimum width=19mm,minimum height=8mm] (a) at(0,28){[\OSEPoint{①}]};
+\node[ellipse,draw,minimum width=19mm,minimum height=8mm] (b) at(45,28){[\OSEPoint{②}]};
+\node[ellipse,draw,minimum width=19mm,minimum height=8mm] (c) at(22.5,0){[\OSEPoint{③}]};
+\draw[->](a.28)--(b.152) node[midway,above]{[\OSEPoint{④}]};
+\draw[->](b.208)--(a.332) node[midway,below]{[\OSEPoint{⑤}]};
+\draw[->](b.south)--(c.35) node[midway,right]{I/O请求};
+\draw[->](c.145)--(a.south) node[midway,left]{I/O完成};
+\end{tikzpicture}}

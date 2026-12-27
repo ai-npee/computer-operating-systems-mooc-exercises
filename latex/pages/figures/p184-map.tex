@@ -1,0 +1,20 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=-1cm,font=\fontsize{8.3bp}{10bp}\selectfont,nd/.style={draw,rounded corners=1.3pt,anchor=west,align=left,inner sep=3pt}]
+\newcommand{\ob}[4]{\node[nd](#1) at(#2,#3){#4};}\newcommand{\oseMapEdge}[3]{\foreach \j in {#3}{\draw[rounded corners=1pt](#1.east)--(#2,0 |- #1.east)|-(\j.west);}}
+\ob{root}{0}{6.9}{磁\\盘\\存\\储\\器\\管\\理}\ob{out}{1.1}{2.55}{外存的\\组织方式}\ob{space}{1.1}{6.1}{文件存储空间\\的管理}\ob{fast}{1.1}{8.45}{提高磁盘I/O\\速度的途径}\ob{reliable}{1.1}{10.55}{提高磁盘\\可靠性的技术}\ob{cons}{1.1}{11.60}{数据一致性控制}
+\ob{cont}{3.25}{.55}{连续组织}\ob{link}{3.25}{2.40}{链接组织}\ob{index}{3.25}{4.14}{索引组织}
+\ob{cp}{5.15}{.15}{优点：顺序访问容易且速度快}\ob{cm}{5.15}{.82}{缺点：要求空间连续、事先知道文件大小，增删记录不灵活，动态增长困难}
+\ob{lp}{5.02}{2.4}{优点：外存利用率\\高、增删改记录容\\易、方便文件动态\\增长\\缺点：不支持高效\\的直接存取}
+\ob{imp}{7.75}{1.83}{隐式链接：每个盘块中\\含有下一个盘块的位置\\指针}\ob{exp}{7.75}{2.85}{显式链接：各物理块的\\位置放在内存的FAT中}
+\ob{impd}{11.44}{1.83}{缺点：可靠性差}\ob{expd}{11.44}{2.85}{优点：在内存中检索速度快\\缺点：FAT会占内存空间}
+\ob{idesc}{5.16}{4.14}{优点：支持直接访问，查找速度快，外存利用率高\\缺点：索引块号会占据磁盘块，索引块利用率低，\\启动磁盘的次数会随索引级数的增加而增加}
+\ob{is}{12.00}{3.59}{单级索引}\ob{im}{12.00}{4.20}{多级索引}\ob{ii}{12.00}{4.81}{增量式索引}
+\ob{freetab}{3.82}{5.26}{空闲区表法：连续分配方式，为所有空闲区建立一张空闲表，每个空闲区对应一个表项}
+\ob{freelink}{3.82}{5.88}{空闲链表法：将所有空闲盘区连成一条空闲链}
+\ob{bitmap}{3.82}{6.53}{位示图法：利用二进制的一位来表示磁盘中一个盘块的使用情况}
+\ob{gr}{3.82}{7.22}{成组链接法：UNIX/Linux等系统的文件系统采用的文件空间管理\\方法，将空闲块分成若干组，各组之间进行链接}
+\ob{cache}{3.82}{8.00}{磁盘高速缓存}\ob{methods}{3.82}{8.58}{其他方法：提前读、延迟写、优化物理块分布、虚拟盘等}
+\ob{raid}{3.82}{9.16}{廉价磁盘冗余阵列}\ob{fault}{3.82}{10.24}{容错技术}\ob{backup}{3.82}{10.98}{后备系统}
+\ob{tOne}{6.02}{9.66}{第一级容错技术}\ob{tTwo}{6.02}{10.30}{第二级容错技术}\ob{cluster}{6.02}{10.98}{基于集群系统的容错技术}
+\oseMapEdge{root}{.79}{out,space,fast,reliable,cons}\oseMapEdge{out}{2.95}{cont,link,index}\oseMapEdge{cont}{4.91}{cp,cm}\oseMapEdge{link}{4.90}{lp}\oseMapEdge{lp}{7.51}{imp,exp}\oseMapEdge{imp}{11.18}{impd}\oseMapEdge{exp}{11.18}{expd}\oseMapEdge{index}{4.96}{idesc}\oseMapEdge{idesc}{11.8}{is,im,ii}
+\oseMapEdge{space}{3.57}{freetab,freelink,bitmap,gr}\oseMapEdge{fast}{3.57}{cache,methods,raid}\oseMapEdge{reliable}{3.57}{fault,backup}\oseMapEdge{fault}{5.77}{tOne,tTwo,cluster}
+\end{tikzpicture}}\par}
